@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>雪嶺杏花・新疆 2–3 月三語家族手帳 App V2.0</title>
+  <title>雪嶺杏花・新疆 2–3 月三語家族手帳 App V2.1</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -126,8 +126,10 @@
     .vinyl-spinning { animation: spinVinyl 9s linear infinite; }
     @media print {
       body { background: #FFFFFF !important; }
-      .no-print { display: none !important; }
-      .pumpkin-ice, .pumpkin-blossom, .pumpkin-peach, .pumpkin-lav { box-shadow: none !important; break-inside: avoid; }
+      .no-print, #appShell { display: none !important; }
+      .kusama-xj-dots::before { display: none !important; }
+      #printAllDaysBox { display: block !important; }
+      .print-day-card { break-inside: avoid; page-break-inside: avoid; border: 2px solid #CFE2F4; border-radius: 18px; padding: 14px; margin-bottom: 14px; background: #FFFFFF; }
     }
   </style>
 </head>
@@ -205,11 +207,11 @@
     <div class="no-print fixed bottom-5 right-5 z-40 flex flex-col items-end gap-2">
       <div id="bgmPanel" class="hidden w-80 max-w-[92vw] pumpkin-blossom p-4 shadow-2xl space-y-3">
         <div class="flex items-center justify-between">
-          <div class="font-extrabold text-sm text-[#8F3E61]">🎵 三合一療癒音樂盒 (BGM)</div>
+          <div id="bgmPanelTitle" class="font-extrabold text-sm text-[#8F3E61]">🎵 三合一療癒音樂盒 (BGM)</div>
           <button id="closeBgmPanelBtn" class="w-7 h-7 rounded-full bg-[#FDEEF4] text-xs font-extrabold cursor-pointer">✕</button>
         </div>
         <div class="p-3 rounded-2xl bg-[#F4FAFF] border border-[#D4E6F8] space-y-2">
-          <div class="text-xs font-extrabold text-[#325A82]">① 離線治癒鋼琴八音盒 (Offline)</div>
+          <div id="bgmOfflineLabel" class="text-xs font-extrabold text-[#325A82]">① 離線治癒鋼琴八音盒 (Offline)</div>
           <div class="grid grid-cols-1 gap-1.5">
             <button id="playTrackMononoke" class="px-3 py-2 rounded-xl text-xs font-extrabold text-left bg-white border border-[#C9E1F6] hover:bg-[#EAF4FD] cursor-pointer">🌲 幽靈公主・雪山空靈氛圍</button>
             <button id="playTrackSakamoto" class="px-3 py-2 rounded-xl text-xs font-extrabold text-left bg-white border border-[#F2C9DA] hover:bg-[#FFF3F8] cursor-pointer">✨ Merry Christmas Mr. Lawrence・金沙夜色</button>
@@ -220,14 +222,14 @@
           </div>
         </div>
         <div class="p-3 rounded-2xl bg-[#FFF7F0] border border-[#F6D7BC] space-y-1.5">
-          <div class="text-xs font-extrabold text-[#8A542B]">② 正版原曲串流 (Official YouTube)</div>
+          <div id="bgmYoutubeLabel" class="text-xs font-extrabold text-[#8A542B]">② 正版原曲串流 (Official YouTube)</div>
           <div class="flex flex-wrap gap-1.5">
             <a href="https://www.youtube.com/results?search_query=Princess+Mononoke+Theme+Piano+Instrumental+Joe+Hisaishi" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#F2CCA9] text-xs font-bold text-[#7C4B27] hover:underline">▶ Princess Mononoke</a>
             <a href="https://www.youtube.com/results?search_query=Merry+Christmas+Mr+Lawrence+Ryuichi+Sakamoto+Piano" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded-full bg-white border border-[#F2CCA9] text-xs font-bold text-[#7C4B27] hover:underline">▶ Sakamoto Piano</a>
           </div>
         </div>
         <div class="p-3 rounded-2xl bg-[#F5FBF7] border border-[#C9E5D2] space-y-1.5">
-          <div class="text-xs font-extrabold text-[#326447]">③ 匯入本機 MP3 / M4A</div>
+          <div id="bgmLocalLabel" class="text-xs font-extrabold text-[#326447]">③ 匯入本機 MP3 / M4A</div>
           <input id="localAudioInput" type="file" accept="audio/*" class="text-xs w-full text-[#54627A]" />
           <audio id="localAudioPlayer" controls class="hidden w-full h-8 mt-1"></audio>
         </div>
@@ -263,6 +265,7 @@
     </div>
 
   </div>
+  <div id="printAllDaysBox" class="hidden max-w-4xl mx-auto p-6 text-[#334059]"></div>
 
   <script>
     // =========================================================
@@ -303,14 +306,22 @@
     };
 
     const DRIVE_MAP = {
-      "urc:tianchi": 1.5, "urc:turpan": 2.2, "urc:sayram": 5.5, "urc:altay": 6.5, "urc:burqin": 6.8, "urc:yining": 6.5, "urc:kashgar": 2.0,
+      "urc:tianchi": 1.5, "urc:turpan": 2.2, "urc:sayram": 5.5, "urc:altay": 6.5, "urc:burqin": 6.8, "urc:yining": 6.5,
+      "urc:kashgar": 2.0, "urc:taxkorgan": 6.5,
       "tianchi:turpan": 2.8,
       "altay:burqin": 1.8, "altay:hemu": 3.5, "altay:kanas": 3.8,
       "burqin:hemu": 3.0, "burqin:kanas": 2.8,
       "hemu:kanas": 1.8,
       "sayram:yining": 2.0,
-      "kashgar:taxkorgan": 4.5
+      "kashgar:taxkorgan": 4.5,
+      "yining:kashgar": 2.2, "altay:kashgar": 3.0, "turpan:kashgar": 2.5
     };
+    const FLIGHT_HOP_KEYS = new Set([
+      "urc:kashgar","kashgar:urc","urc:taxkorgan","taxkorgan:urc",
+      "yining:kashgar","kashgar:yining","altay:kashgar","kashgar:altay",
+      "turpan:kashgar","kashgar:turpan"
+    ]);
+    function isFlightHop(h1, h2) { return !!(h1 && h2 && FLIGHT_HOP_KEYS.has(`${h1}:${h2}`)); }
 
     function getDriveHours(h1, h2) {
       if (!h1 || !h2 || h1 === h2) return 0.3;
@@ -327,7 +338,11 @@
       return 5.5;
     }
 
-    function fmtDrive(hrs) {
+    function fmtDrive(hrs, fromHub, toHub) {
+      if (fromHub && toHub && isFlightHop(fromHub, toHub)) {
+        const h = Math.round(hrs * 10) / 10;
+        return state.lang === "th" ? `✈️ บินภายใน ~${h} ชม.` : state.lang === "en" ? `✈️ Domestic Flight ~${h}h` : `✈️ 內陸機約 ${h} 小時`;
+      }
       if (hrs <= 0.4) return state.lang === "th" ? "🚗 ~15-25 นาที" : state.lang === "en" ? "🚗 ~15-25 min" : "🚗 ~15–25 分鐘";
       const h = Math.round(hrs * 10) / 10;
       return state.lang === "th" ? `🚗 ~${h} ชม.` : state.lang === "en" ? `🚗 ~${h}h` : `🚗 ~${h} 小時`;
@@ -388,75 +403,85 @@
     ];
 
     const RESTAURANTS = [
-      // Urumqi & Tianchi
-      { id: "f_loulan", hub: "urc", cat: "bbq", cny: 105, parking: true, mild: true, cn: "樓蘭秘烤（烏魯木齊總店）", name: { zh: "樓蘭秘烤・紅柳大串西域館", en: "Loulan Secret BBQ", th: "บาร์บีคิวโหลวหลาน (ไม้หลิว)" }, dish: { zh: "紅柳木烤羊肉・烤包子・手工酸奶", en: "Willow-Skewer Lamb BBQ & Artisanal Yogurt", th: "เนื้อแกะย่างไม้หลิว & โยเกิร์ตโฮมเมด" } },
-      { id: "f_pomegranate", hub: "urc", cat: "fish", cny: 95, parking: true, mild: true, cn: "紅石榴餐廳（烏魯木齊）", name: { zh: "紅石榴西域宴客館（可免辣）", en: "Red Pomegranate Family Kitchen", th: "ร้านทับทิมแดง (สั่งไม่เผ็ดได้)" }, dish: { zh: "免辣大盤雞・手抓羊排・石榴汁", en: "Mild Big Plate Chicken & Pomegranate Juice", th: "ไก่จานใหญ่ไม่เผ็ด & น้ำทับทิมสด" } },
-      { id: "f_lingguan", hub: "urc", cat: "staple", cny: 45, parking: false, mild: true, cn: "領館巷·愷撒烤包子＆伊孜海迩雪糕", name: { zh: "領館巷愷撒烤包子＆老巷食街", en: "Lingguan Lane Samsa & Pilaf", th: "ถนนของกินหลิ่งก่วนเซี่ยง & ซาลาเปาอบ" }, dish: { zh: "金黃酥脆烤包子・手抓飯・手工酸奶雪糕", en: "Crispy Lamb Samsa, Pilaf & Yogurt Ice Cream", th: "ซาลาเปาอบกรอบ ข้าวหมก & ไอติมโยเกิร์ต" } },
-      { id: "f_urc_tea", hub: "urc", cat: "tea", cny: 42, parking: true, mild: true, cn: "大巴扎·和田玫瑰茶室＆雪糕館", name: { zh: "大巴扎玫瑰花茶＆手工雪糕屋", en: "Grand Bazaar Rose Tea & Ice Cream", th: "ร้านชากุหลาบ & ไอศกรีม แกรนด์บาซาร์" }, dish: { zh: "和田玫瑰茶・核桃瑪仁糖・鮮奶雪糕", en: "Hotan Rose Tea, Walnut Nougat & Milk Gelato", th: "ชากุหลาบโฮตัน & ไอศกรีมนมสด" } },
-      { id: "f_tianchi_pot", hub: "tianchi", cat: "hotpot", cny: 85, parking: true, mild: true, cn: "阜康天池·瑤池暖心土火鍋", name: { zh: "天池腳下暖胃銅鍋土火鍋", en: "Tianchi Foothills Copper Hotpot", th: "หม้อไฟทองแดงอุ่นๆ เชิงเขาเทียนฉือ" }, dish: { zh: "清湯牛羊肉土火鍋・野蘑菇蔬菜", en: "Clear Broth Lamb/Beef Hotpot & Mushrooms", th: "หม้อไฟซุปใสเนื้อแกะ/วัว & เห็ดป่า" } },
-      // Turpan
-      { id: "f_turpan_bbq", hub: "turpan", cat: "bbq", cny: 68, parking: true, mild: true, cn: "吐魯番·葡萄架下饢坑烤肉館", name: { zh: "吐魯番地道饢坑烤肉＆架子肉", en: "Turpan Tandoor Roast & Skewers", th: "เนื้อย่างเตาโอ่งใต้ซุ้มองุ่น ถูลู่ฟาน" }, dish: { zh: "外酥內嫩饢坑羊排・甜脆哈密瓜", en: "Juicy Tandoor Lamb Ribs & Sweet Melon", th: "ซี่โครงแกะอบโอ่ง & เมลอนหวาน" } },
-      { id: "f_turpan_noodle", hub: "turpan", cat: "staple", cny: 42, parking: true, mild: true, cn: "托克遜·本地人氣拌麵館", name: { zh: "托克遜第一家手拉拌麵（拉條子）", en: "Toksun Authentic Hand-Pulled Noodles", th: "บะหมี่ดึงมือเจ้าดัง โทเค่อซุ่น" }, dish: { zh: "過油肉拌麵・番茄雞蛋麵（小朋友必愛）", en: "Hand-Pulled Noodles w/ Tomato Egg or Beef", th: "บะหมี่ดึงมือผัดไข่มะเขือเทศ (เด็กทานง่าย)" } },
+      // Urumqi & Turpan
+      { id: "f_urc_pomegranate", hub: "urc", cat: "staple", cny: 72, parking: true, mild: true, halal: true, noLamb: true, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "石榴紅了（烏魯木齊友好店）", name: { zh: "石榴紅了・絲路親子手抓飯", en: "Pomegranate Red Family Pilaf", th: "ร้านทับทิมแดง ข้าวหมกครอบครัว" }, dish: { zh: "沙灣大盤雞（可走辣）・大羊排抓飯・玫瑰饢", en: "Dapanji Chicken (Non-Spicy), Lamb Pilaf & Naan", th: "ไก่จานใหญ่ไม่เผ็ด & ข้าวหมกเนื้อแกะนุ่ม" } },
+      { id: "f_urc_tea", hub: "urc", cat: "tea", cny: 45, parking: false, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: false, allergen: { zh: "含核桃堅果仁", en: "Contains walnuts/nuts", th: "มีส่วนผสมของวอลนัท/ถั่ว" }, cn: "烏魯木齊大巴扎美食街·阿凡提茶屋", name: { zh: "大巴扎阿凡提鹹奶茶＆核桃甜品屋", en: "Grand Bazaar Afanti Tea & Dessert", th: "โรงน้ำชาอาฟานถี ตลาดแกรนด์บาซาร์" }, dish: { zh: "哈薩克熱鹹奶茶・巴哈利糕・玫瑰酸奶", en: "Warm Savory Milk Tea, Walnut Cake & Yogurt", th: "ชานมร้อนเค็มกลมกล่อม เค้กวอลนัท & โยเกิร์ต" } },
+      { id: "f_urc_bbq", hub: "urc", cat: "bbq", cny: 78, parking: true, mild: true, halal: true, noLamb: false, noBeef: false, vegFriendly: false, nutFreeOption: true, cn: "烏魯木齊領館巷·伊犁羅布人烤羊排", name: { zh: "領館巷炭火紅柳烤肉（免辣版）", en: "Consulate Lane Salt Roast Skewers", th: "ปิ้งย่างกิ่งทามาริสก์ (สั่งไม่เผ็ดได้)" }, dish: { zh: "紅柳大串羊肉・鹽味烤羊排（可走孜然辣粉）", en: "Willow Skewers & Mild Sea-Salt Roasted Ribs", th: "เนื้อแกะเสียบกิ่งทามาริสก์ & ซี่โครงย่างเกลือ" } },
+      { id: "f_urc_hotpot", hub: "urc", cat: "hotpot", cny: 95, parking: true, mild: true, halal: true, noLamb: false, noBeef: true, vegFriendly: true, nutFreeOption: true, cn: "烏魯木齊·樓蘭秘烤菌菇羊肉清湯鍋", name: { zh: "樓蘭秘烤暖身菌菇羊湯鍋", en: "Loulan Mushroom & Clear Broth Hotpot", th: "หม้อไฟซุปเห็ดใสสไตล์โหลวหลาน" }, dish: { zh: "全菇骨清湯底配鮮切羊肉・可單點蔬菜拼盤", en: "Mild Mushroom Clear Broth w/ Lamb & Greens", th: "ซุปเห็ดน้ำใสกลมกล่อม พร้อมชุดผักสด" } },
+      { id: "f_urc_dapanji", hub: "urc", cat: "staple", cny: 68, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "烏魯木齊柴窩堡·老牌清真辣子雞與沙灣大盤雞", name: { zh: "清真沙灣大盤雞＆皮帶麵（無牛羊）", en: "Halal Big Plate Chicken & Belt Noodles (No Lamb/Beef)", th: "ไก่จานใหญ่ฮาลาล & บะหมี่เส้นแบน (ไม่ใส่เนื้อวัว/แกะ)" }, dish: { zh: "走辣薯仔燉土雞・手扯寬皮帶麵", en: "Mild Braised Farm Chicken w/ Potatoes & Wide Noodles", th: "ไก่บ้านตุ๋นมันฝรั่งไม่เผ็ด & บะหมี่เส้นใหญ่" } },
+      { id: "f_urc_veg", hub: "urc", cat: "tea", cny: 58, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: false, allergen: { zh: "部分素點含松子核桃（可選無堅果粥品）", en: "Optional nut-free millet porridge available", th: "มีเมนูโจ๊กไร้ถั่วให้เลือกสั่งแยกได้" }, cn: "烏魯木齊水磨溝·西域靜心素食茶膳", name: { zh: "西域溫熱素食茶膳館（純素友善）", en: "Xinjiang Pure-Veg Herbal Tea House", th: "ร้านอาหารมังสวิรัติและชาสมุนไพร (Vegan Friendly)" }, dish: { zh: "天山菌菇雜蔬煲・小米南瓜粥・現蒸素餃", en: "Mountain Mushroom Claypot, Pumpkin Porridge & Veg Dumplings", th: "หม้อดินเห็ดเทียนซาน โจ๊กฟักทอง & เกี๊ยวผัก" } },
+      { id: "f_tianchi_farm", hub: "tianchi", cat: "hotpot", cny: 85, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: true, cn: "阜康天池腳·哈薩克暖心雪水雞煲", name: { zh: "天池腳下哈薩克雪水土雞鍋（無牛羊）", en: "Tianchi Foothill Alpine Chicken Hotpot (No Lamb/Beef)", th: "หม้อไฟไก่บ้านน้ำหิมะ เชิงเขาเทียนฉือ (ไร้เนื้อวัว/แกะ)" }, dish: { zh: "雪水燉走地雞湯・烤饢・奶豆腐蔬菜煲", en: "Snowmelt Farm Chicken Soup & Creamy Tofu Hotpot", th: "ซุปไก่บ้านต้มน้ำหิมะ & เต้าหู้นมสด" } },
+      { id: "f_turpan_noodle", hub: "turpan", cat: "staple", cny: 42, parking: true, mild: true, halal: true, noLamb: true, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "托克遜·本地人氣清真拌麵館", name: { zh: "托克遜第一家手拉拌麵（拉條子）", en: "Toksun Authentic Hand-Pulled Noodles", th: "บะหมี่ดึงมือเจ้าดัง โทเค่อซุ่น (ไม่ใส่แกะ)" }, dish: { zh: "過油肉拌麵・純素番茄雞蛋拌麵（可免肉）", en: "Hand-Pulled Noodles w/ Tomato Egg (Veg option) or Beef", th: "บะหมี่ดึงมือผัดไข่มะเขือเทศ (สั่งแบบมังสวิรัติได้)" } },
       // Altay / Burqin / Hemu / Kanas
-      { id: "f_burqin_fish", hub: "burqin", cat: "fish", cny: 108, parking: true, mild: true, cn: "印府·一個吃冷水魚的地方（布爾津總店）", name: { zh: "印府冷水狗魚專門館（布爾津）", en: "Yinfu Irtysh Cold-Water Fish", th: "ร้านปลาแม่น้ำเย็น Yinfu (ปู้เอ่อร์จิน)" }, dish: { zh: "香煎無骨冷水狗魚・紅燒五道黑・鹹奶茶", en: "Pan-Seared Cold-Water Pike & Savory Milk Tea", th: "ปลาแม่น้ำเย็นย่าง/ผัดซอส (เนื้อแน่นไร้กลิ่นโคลน)" } },
-      { id: "f_hemu_hotpot", hub: "hemu", cat: "hotpot", cny: 98, parking: true, mild: true, cn: "禾木桃源風味 / 一德堡炭燒土火鍋", name: { zh: "禾木雪屋炭燒銅鍋土火鍋", en: "Hemu Snow-Village Copper Hotpot", th: "หม้อไฟทองแดงเตาถ่าน หมู่บ้านเหอมู่" }, dish: { zh: "滾燙炭燒牛肉土火鍋・包爾薩克配果醬", en: "Sizzling Charcoal Hotpot & Fried Dough w/ Jam", th: "หม้อไฟเนื้อร้อนๆ & ขนมปังทอดจิ้มแยม" } },
-      { id: "f_hemu_tea", hub: "hemu", cat: "tea", cny: 48, parking: true, mild: true, cn: "禾木百年老屋·圖瓦熱奶茶咖啡館", name: { zh: "禾木百年木屋圖瓦奶茶下午茶", en: "Hemu Century Cabin Tuva Milk Tea", th: "จิบชานมอุ่นๆ บ้านไม้ร้อยปี เหอมู่" }, dish: { zh: "現煮熱鹹奶茶・雪景手沖咖啡・烤奶皮", en: "Hot Tuva Milk Tea, Snow-View Coffee & Milk Skin", th: "ชานมทูวาร้อนๆ & กาแฟชมวิวหิมะ" } },
-      { id: "f_altay_pilaf", hub: "altay", cat: "staple", cny: 55, parking: true, mild: true, cn: "阿勒泰市·本地人氣胡蘿蔔手抓飯", name: { zh: "阿勒泰清甜羊排手抓飯", en: "Altay Sweet Carrot Lamb Pilaf", th: "ข้าวหมกแครอทหวานซี่โครงแกะ อัลไต" }, dish: { zh: "完全唔辣羊排抓飯・清爽小菜・熱紅茶", en: "Non-Spicy Lamb Rib Pilaf & Hot Black Tea", th: "ข้าวหมกซี่โครงแกะไม่เผ็ด & ชาร้อน" } },
-      { id: "f_kanas_pot", hub: "kanas", cat: "hotpot", cny: 92, parking: true, mild: true, cn: "喀納斯老村·暖身清燉羊肉湯館", name: { zh: "喀納斯景區暖胃清燉手抓肉", en: "Kanas Village Clear Lamb Stew", th: "ซุปเนื้อแกะตุ๋นน้ำใสอุ่นท้อง คานาสือ" }, dish: { zh: "雪山清燉羊肉湯・家常炒時蔬", en: "Warm Alpine Clear Lamb Stew & Veggies", th: "ซุปแกะตุ๋นน้ำใส & ผัดผักร้อนๆ" } },
+      { id: "f_burqin_fish", hub: "burqin", cat: "fish", cny: 108, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "印府·一個吃冷水魚的地方（布爾津清真總店）", name: { zh: "印府冷水狗魚專門館（清真無牛羊）", en: "Yinfu Cold-Water Pike Fish (Halal · No Lamb/Beef)", th: "ร้านปลาแม่น้ำเย็น Yinfu (ฮาลาล ไม่ใส่เนื้อวัว/แกะ)" }, dish: { zh: "香煎無骨冷水狗魚・紅燒五道黑・鹹奶茶", en: "Pan-Seared Cold-Water Pike & Savory Milk Tea", th: "ปลาแม่น้ำเย็นย่างเนยเนื้อแน่นไร้ก้าง" } },
+      { id: "f_hemu_hotpot", hub: "hemu", cat: "hotpot", cny: 98, parking: true, mild: true, halal: true, noLamb: false, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "禾木桃源風味 / 一德堡炭燒土火鍋", name: { zh: "禾木雪屋炭燒銅鍋土火鍋", en: "Hemu Snow-Village Copper Hotpot", th: "หม้อไฟทองแดงเตาถ่าน หมู่บ้านเหอมู่" }, dish: { zh: "滾燙炭燒牛肉／雜菌蔬菜鍋・包爾薩克配果醬", en: "Charcoal Beef or Mushroom Hotpot & Fried Dough", th: "หม้อไฟเนื้อหรือเห็ดรวมร้อนๆ & ขนมปังทอด" } },
+      { id: "f_hemu_tea", hub: "hemu", cat: "tea", cny: 48, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: true, cn: "禾木百年老屋·圖瓦熱奶茶咖啡館", name: { zh: "禾木百年木屋圖瓦奶茶下午茶", en: "Hemu Century Cabin Tuva Milk Tea", th: "จิบชานมอุ่นๆ บ้านไม้ร้อยปี เหอมู่" }, dish: { zh: "現煮熱鹹奶茶・雪景手沖咖啡・烤奶皮（無堅果）", en: "Hot Tuva Milk Tea, Coffee & Milk Skin (Nut-Free)", th: "ชานมทูวาร้อนๆ & กาแฟชมวิวหิมะ (ไร้ถั่ว)" } },
+      { id: "f_altay_pilaf", hub: "altay", cat: "staple", cny: 55, parking: true, mild: true, halal: true, noLamb: false, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "阿勒泰市·本地人氣清真胡蘿蔔手抓飯", name: { zh: "阿勒泰清甜羊排手抓飯（清真）", en: "Altay Sweet Carrot Lamb Pilaf (Halal)", th: "ข้าวหมกแครอทหวานซี่โครงแกะ อัลไต (ฮาลาล)" }, dish: { zh: "完全唔辣羊排抓飯・清爽小菜・熱紅茶", en: "Non-Spicy Lamb Rib Pilaf & Hot Black Tea", th: "ข้าวหมกซี่โครงแกะไม่เผ็ด & ชาร้อน" } },
+      { id: "f_altay_chicken", hub: "altay", cat: "hotpot", cny: 82, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: true, cn: "阿勒泰樺林公園旁·松茸烏雞暖心燉鍋", name: { zh: "阿勒泰雪山松茸菌菇雞煲（無牛羊）", en: "Altay Pine Mushroom & Chicken Pot (No Lamb/Beef)", th: "หม้อไฟไก่ตุ๋นเห็ดสน อัลไต (ไม่ใส่เนื้อวัว/แกะ)" }, dish: { zh: "黃金菌菇鮮雞湯底・高原有機時蔬・暖身零腥味", en: "Mild Golden Mushroom Chicken Stew & Fresh Veggies", th: "ซุปไก่เห็ดหอมรสละมุน & ผักสด" } },
+      { id: "f_kanas_pot", hub: "kanas", cat: "hotpot", cny: 92, parking: true, mild: true, halal: true, noLamb: false, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "喀納斯老村·暖身清燉羊肉湯館", name: { zh: "喀納斯景區暖胃清燉手抓肉", en: "Kanas Village Clear Lamb Stew", th: "ซุปเนื้อแกะตุ๋นน้ำใสอุ่นท้อง คานาสือ" }, dish: { zh: "雪山清燉羊肉湯・家常炒時蔬", en: "Warm Alpine Clear Lamb Stew & Veggies", th: "ซุปแกะตุ๋นน้ำใส & ผัดผักร้อนๆ" } },
+      { id: "f_kanas_noodle", hub: "kanas", cat: "staple", cny: 46, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: true, cn: "喀納斯換乘中心旁·溫暖番茄麵與素菜炒餅", name: { zh: "喀納斯木屋番茄蛋湯麵（無牛羊／素食友善）", en: "Kanas Warm Tomato Noodle Soup (No Lamb/Veg-Friendly)", th: "ก๋วยเตี๋ยวซุปมะเขือเทศอุ่นๆ (มังสวิรัติทานได้)" }, dish: { zh: "熱呼呼番茄雞蛋手工麵・清炒西蘭花・零堅果", en: "Warm Tomato Egg Hand-Noodles & Greens (Nut-Free)", th: "บะหมี่ไข่ซุปมะเขือเทศร้อนๆ & ผัดผัก (ไร้ถั่ว)" } },
       // Sayram & Yining
-      { id: "f_sayram_fish", hub: "sayram", cat: "fish", cny: 115, parking: true, mild: true, cn: "賽里木湖東門·高白鮭鮮魚餐廳", name: { zh: "賽里木湖冷水高白鮭鮮魚宴", en: "Sayram Lake Coregonus Whitefish", th: "ร้านปลาแซลมอนน้ำเย็น ทะเลสาบไซ่หลี่มู่" }, dish: { zh: "清蒸／香煎高白鮭魚・奶白鮮魚湯", en: "Steamed / Pan-Seared Lake Whitefish & Soup", th: "ปลาแม่น้ำเย็นนึ่ง/ย่าง & ซุปปลาสีขาว" } },
-      { id: "f_yining_pilaf", hub: "yining", cat: "staple", cny: 50, parking: true, mild: true, cn: "伊寧喀贊其·本地手抓飯烤包子館", name: { zh: "喀贊其地道手抓飯＆烤包子", en: "Kazanqi Traditional Pilaf & Samsa", th: "ข้าวหมก & ซาลาเปาอบ คาจ้านฉี" }, dish: { zh: "碎肉胡蘿蔔抓飯・現烤酥皮包子", en: "Carrot Lamb Pilaf & Fresh Baked Samsa", th: "ข้าวหมกแครอทหวาน & ซาลาเปาอบร้อน" } },
-      { id: "f_yining_icecream", hub: "yining", cat: "tea", cny: 40, parking: true, mild: true, cn: "六星街·古蘭丹姆百年手工雪糕＆俄式烘焙", name: { zh: "六星街古蘭丹姆手工鮮奶雪糕", en: "Six-Star Street Gulandam Gelato & Bakery", th: "ไอศกรีมนมสดโฮมเมด & เบเกอรี่ ถนนหกดาว" }, dish: { zh: "百款自選果醬堅果雪糕・熱羅宋湯麵包", en: "Fresh Milk Ice Cream w/ Nuts & Warm Borscht", th: "ไอศกรีมนมสดท็อปปิ้งถั่วผลไม้ & ซุปอุ่น" } },
+      { id: "f_sayram_fish", hub: "sayram", cat: "fish", cny: 115, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "賽里木湖東門·清真高白鮭鮮魚餐廳", name: { zh: "賽里木湖冷水高白鮭鮮魚宴（無牛羊）", en: "Sayram Lake Whitefish Feast (Halal · No Lamb/Beef)", th: "ปลาแซลมอนน้ำเย็น ทะเลสาบไซ่หลี่มู่ (ฮาลาล ไร้เนื้อ)" }, dish: { zh: "清蒸／香煎高白鮭魚・奶白鮮魚湯", en: "Steamed / Pan-Seared Lake Whitefish & Soup", th: "ปลาแม่น้ำเย็นนึ่ง/ย่าง & ซุปปลาสีขาว" } },
+      { id: "f_yining_pilaf", hub: "yining", cat: "staple", cny: 50, parking: true, mild: true, halal: true, noLamb: false, noBeef: false, vegFriendly: false, nutFreeOption: true, cn: "伊寧喀贊其·清真手抓飯烤包子館", name: { zh: "喀贊其地道手抓飯＆烤包子（清真）", en: "Kazanqi Traditional Pilaf & Samsa (Halal)", th: "ข้าวหมก & ซาลาเปาอบ คาจ้านฉี (ฮาลาล)" }, dish: { zh: "碎肉胡蘿蔔抓飯・現烤酥皮包子", en: "Carrot Lamb Pilaf & Fresh Baked Samsa", th: "ข้าวหมกแครอทหวาน & ซาลาเปาอบร้อน" } },
+      { id: "f_yining_chicken", hub: "yining", cat: "bbq", cny: 64, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "伊寧漢賓鄉·清真果木脆皮烤雞與南瓜飯", name: { zh: "伊寧果木香烤脆皮全雞（免辣無牛羊）", en: "Yining Halal Roast Chicken & Sweet Pumpkin Pilaf", th: "ไก่อบไม้ผลไม้ฮาลาล & ข้าวฟักทองหวาน อีหนิง" }, dish: { zh: "果木烤雞（多汁免辣）・金黃甜南瓜飯", en: "Juicy Wood-Roasted Chicken & Golden Pumpkin Rice", th: "ไก่อบหอมฉ่ำไม่เผ็ด & ข้าวหมกฟักทองหวาน" } },
+      { id: "f_yining_icecream", hub: "yining", cat: "tea", cny: 40, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: false, allergen: { zh: "配料台含巴旦木與核桃堅果，過敏者請指明純牛奶口味", en: "Topping bar has nuts/almonds — ask for Plain Milk Cup!", th: "มีท็อปปิ้งถั่ว/อัลมอนด์ แพ้ถั่วให้เลือกรสนมล้วน" }, cn: "六星街·古蘭丹姆百年手工雪糕＆俄式烘焙", name: { zh: "六星街古蘭丹姆手工鮮奶雪糕", en: "Six-Star Street Gulandam Gelato & Bakery", th: "ไอศกรีมนมสดโฮมเมด & เบเกอรี่ ถนนหกดาว" }, dish: { zh: "純鮮奶雪糕（配果醬可走堅果）・熱羅宋湯麵包", en: "Fresh Milk Gelato (Nut-free cups avail) & Warm Bread", th: "ไอศกรีมนมสด (เลือกไม่ใส่ถั่วได้) & ซุปอุ่น" } },
       // Kashgar & Taxkorgan
-      { id: "f_kashgar_pilaf", hub: "kashgar", cat: "staple", cny: 38, parking: true, mild: true, cn: "阿爾茶抓飯（喀什古城）", name: { zh: "喀什阿爾茶本地人氣抓飯", en: "Kashgar Aercha Famous Pilaf", th: "ข้าวหมกเจ้าดัง อาเอ่อร์ฉา คัชการ์" }, dish: { zh: "黃蘿蔔手抓飯・酸奶粽子（極溫和）", en: "Sweet Yellow Carrot Pilaf & Yogurt Zongzi", th: "ข้าวหมกแครอทเหลือง & บ๊ะจ่างโยเกิร์ต" } },
-      { id: "f_kashgar_soup", hub: "kashgar", cat: "hotpot", cny: 42, parking: false, mild: true, cn: "吾斯塘博依路·阿布爺爺清燉缸子肉", name: { zh: "喀什古城清燉缸子肉專門店", en: "Old Town Mug-Stewed Clear Lamb Soup", th: "ซุปแกะตุ๋นแก้วโบราณ คัชการ์" }, dish: { zh: "清甜無膻缸子羊肉湯・現烤芝麻饢", en: "Clear Sweet Stewed Lamb Mug Soup & Naan", th: "ซุปแกะตุ๋นน้ำใสหวานคล่องคอ & นานงา" } },
-      { id: "f_kashgar_tea", hub: "kashgar", cat: "tea", cny: 38, parking: false, mild: true, cn: "喀什百年老茶館（古城中心）", name: { zh: "喀什百年老茶館・玫瑰花茶下午茶", en: "Kashgar 100-Year Teahouse Rose Tea", th: "โรงน้ำชาร้อยปีคัชการ์ (ชากุหลาบ)" }, dish: { zh: "養顏玫瑰紅棗茶・核桃乾果・現場彈唱", en: "Rose Jujube Tea, Walnuts & Live Folk Music", th: "ชากุหลาบพุทราจีน วอลนัท & ดนตรีสด" } },
-      { id: "f_tax_yak", hub: "taxkorgan", cat: "hotpot", cny: 110, parking: true, mild: true, cn: "塔什庫爾干·帕米爾高原犛牛肉火鍋", name: { zh: "塔縣帕米爾暖身犛牛肉清湯鍋", en: "Taxkorgan Pamir Yak Beef Clear Hotpot", th: "หม้อไฟเนื้อจามรีซุปใส ปามีร์" }, dish: { zh: "溫補高原犛牛肉湯鍋・塔吉克熱奶茶", en: "Warming Plateau Yak Hotpot & Tajik Milk Tea", th: "หม้อไฟเนื้อจามรีอุ่นร่างกาย & ชานมทาจิก" } }
+      { id: "f_kashgar_pilaf", hub: "kashgar", cat: "staple", cny: 38, parking: true, mild: true, halal: true, noLamb: false, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "阿爾茶清真抓飯（喀什古城）", name: { zh: "喀什阿爾茶本地人氣抓飯（清真）", en: "Kashgar Aercha Famous Pilaf (Halal)", th: "ข้าวหมกเจ้าดัง อาเอ่อร์ฉา คัชการ์ (ฮาลาล)" }, dish: { zh: "黃蘿蔔手抓飯・酸奶粽子（極溫和）", en: "Sweet Yellow Carrot Pilaf & Yogurt Zongzi", th: "ข้าวหมกแครอทเหลือง & บ๊ะจ่างโยเกิร์ต" } },
+      { id: "f_kashgar_soup", hub: "kashgar", cat: "hotpot", cny: 42, parking: false, mild: true, halal: true, noLamb: false, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "吾斯塘博依路·清真阿布爺爺缸子肉", name: { zh: "喀什古城清燉缸子肉專門店（清真）", en: "Old Town Mug-Stewed Clear Lamb Soup (Halal)", th: "ซุปแกะตุ๋นแก้วโบราณ คัชการ์ (ฮาลาล)" }, dish: { zh: "清甜無膻缸子羊肉湯・現烤芝麻饢", en: "Clear Sweet Stewed Lamb Mug Soup & Naan", th: "ซุปแกะตุ๋นน้ำใสหวานคล่องคอ & นานงา" } },
+      { id: "f_kashgar_veg", hub: "kashgar", cat: "staple", cny: 36, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: true, cn: "喀什古城東門·絲路鷹嘴豆燉蔬菜＆熱烤饢鋪", name: { zh: "喀什鷹嘴豆雜蔬＆芝麻花饢小館（純素無牛羊）", en: "Kashgar Chickpea Stew & Warm Sesame Naan (Vegan)", th: "สตูว์ถั่วลูกไก่ผักรวม & ขนมปังนานงา (วีแกน)" }, dish: { zh: "暖心鷹嘴豆番茄雜蔬・玫瑰花瓣烤饢・無肉零羊膻", en: "Warm Spiced Chickpea Veggie Pot & Baked Rose Naan", th: "สตูว์ถั่วลูกไก่มะเขือเทศ & นานอบกลีบกุหลาบ (ไร้เนื้อ)" } },
+      { id: "f_kashgar_tea", hub: "kashgar", cat: "tea", cny: 38, parking: false, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: false, allergen: { zh: "果盤含核桃及巴旦木，過敏者請點純玫瑰紅棗茶＋熱饢", en: "Dried fruit tray contains walnuts — request Plain Rose Tea!", th: "ถาดผลไม้แห้งมีวอลนัท แพ้ถั่วให้สั่งเฉพาะชากุหลาบ" }, cn: "喀什百年老茶館（古城中心）", name: { zh: "喀什百年老茶館・玫瑰花茶下午茶", en: "Kashgar 100-Year Teahouse Rose Tea", th: "โรงน้ำชาร้อยปีคัชการ์ (ชากุหลาบ)" }, dish: { zh: "養顏玫瑰紅棗茶・核桃乾果（可另走果盤）・彈唱", en: "Rose Jujube Tea (Nut tray optional) & Live Folk Music", th: "ชากุหลาบพุทราจีน (แยกถาดถั่วได้) & ดนตรีสด" } },
+      { id: "f_tax_yak", hub: "taxkorgan", cat: "hotpot", cny: 110, parking: true, mild: true, halal: true, noLamb: true, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "塔什庫爾干·帕米爾清真高原犛牛肉火鍋", name: { zh: "塔縣帕米爾暖身犛牛肉清湯鍋（無羊）", en: "Taxkorgan Pamir Yak Clear Hotpot (Halal · No Lamb)", th: "หม้อไฟเนื้อจามรีซุปใส ปามีร์ (ฮาลาล ไม่มีแกะ)" }, dish: { zh: "高原犛牛肉（或菌菇素鍋）配塔吉克熱奶茶", en: "Yak Beef or Plateau Mushroom Veg Pot w/ Milk Tea", th: "หม้อไฟเนื้อจามรีหรือเห็ดรวม & ชานมทาจิก" } }
     ];
 
     // =========================================================
     // 5. 全疆 35 個主景點＋Backup 後備旅遊點庫（全部綁定 Hub！）
     // =========================================================
     const ALL_SPOTS = [
-      // Altay / Burqin / Hemu / Kanas (9)
-      { id: "a1", hub: "hemu", core: true, cat: "snow", cny: 100, cn: "禾木村（雪蘑菇木屋・哈登平台・馬拉爬犁）", title: { zh: "禾木村雪蘑菇＆馬拉爬犁", en: "Hemu Village Snow Cabins & Sled", th: "หมู่บ้านเหอมู่ บ้านเห็ดหิมะ & เลื่อนม้า" }, desc: { zh: "24H地暖木屋睇清晨炊煙日出，坐馬拉爬犁漫遊白樺林。", en: "Fairytale snow cabins, misty sunrise & horse sled ride.", th: "ชมหมอกเช้าเหนือบ้านเห็ดหิมะ และนั่งเลื่อนม้าชมป่าเบิร์ช" } },
-      { id: "a2", hub: "hemu", core: true, cat: "snow", cny: 280, cn: "禾木吉克普林國際滑雪度假區（雲霄峰纜車）", title: { zh: "吉克普林滑雪場＆雲霄峰纜車", en: "Jikepulin Ski & Yunxiao Gondola", th: "ลานสกีจี๋เค่อผู่หลิน & กระเช้าชมวิว" }, desc: { zh: "唔滑雪都可搭纜車登頂睇千山雪浪，親子度假超讚。", en: "Gondola panorama for non-skiers plus vast powder slopes.", th: "ไม่เล่นสกีก็ขึ้นกระเช้าชมวิวหิมะสุดอลังการได้" } },
-      { id: "a3", hub: "kanas", core: true, cat: "snow", cny: 100, cn: "喀納斯景區（神仙灣晨霧・月亮灣藍冰・臥龍灣）", title: { zh: "喀納斯三灣藍冰晨霧", en: "Kanas Three Bays Blue Ice", th: "ทะเลสาบคานาสือ น้ำแข็งสีฟ้า & หมอกเช้า" }, desc: { zh: "冬日淡季清幽似水墨畫，賞神仙灣霧凇與藍冰河道。", en: "Serene frosted birch bays and icy turquoise rivers.", th: "บรรยากาศเงียบสงบ ชมน้ำค้างแข็งและโค้งน้ำสีฟ้า" } },
-      { id: "a4", hub: "altay", core: true, cat: "snow", cny: 260, cn: "阿勒泰將軍山國際滑雪度假區", title: { zh: "將軍山城邊夕陽滑雪場", en: "Jiangjunshan Sunset Ski Resort", th: "ลานสกีเจียงจวินซาน ชมอาทิตย์ตก" }, desc: { zh: "離市區10分鐘！新手緩坡闊落，山頂粉紫晚霞絕美。", en: "10 mins from Altay city with iconic pastel-pink sunsets.", th: "ใกล้เมืองแค่ 10 นาที วิวอาทิตย์ตกสีพาสเทลสุดโรแมนติก" } },
-      { id: "a5", hub: "altay", core: false, cat: "snow", cny: 180, cn: "可可托海國際滑雪度假區＆白樺林木棧道", title: { zh: "可可托海春雪＆白樺林漫步", en: "Koktokay Spring Snow & Birch Walk", th: "เค่อเค่อทัวไห่ หิมะฤดูใบไม้ผลิ & ป่าเบิร์ช" }, desc: { zh: "3月雪質依然頂級，白樺林木棧道平緩好行。", en: "Top snow quality into March with an easy forest boardwalk.", th: "มี.ค. หิมะยังนุ่มมาก มีทางเดินไม้เรียบๆ เดินสบาย" } },
-      { id: "a6", hub: "burqin", core: false, cat: "culture", cny: 45, cn: "布爾津五彩灘雪原雅丹", title: { zh: "布爾津五彩灘冬日雪原", en: "Burqin Colorful Beach in Snow", th: "หาดห้าสีปู้เอ่อร์จินในฤดูหิมะ" }, desc: { zh: "彩色岩石蓋白雪配冰封河流，日落色澤震撼。", en: "Snow-dusted multicolor rocks beside the frozen Irtysh.", th: "หินหลากสีปกคลุมหิมะขาว สวยมากยามเย็น" } },
-      { id: "a7", hub: "burqin", core: false, cat: "indoor", cny: 62, cn: "烏爾禾世界魔鬼城（景區小火車）", title: { zh: "世界魔鬼城雪景小火車", en: "Ghost City Scenic Mini-Train", th: "เมืองปีศาจอูเอ่อร์เหอ (นั่งรถไฟเล็ก)" }, desc: { zh: "全程坐小火車穿梭雪谷，零步行疲勞最啱長輩。", en: "Zero heavy walking — tour snowy canyons by mini-train!", th: "นั่งรถไฟเล็กชมหุบเขาหินหิมะ สบายไม่เหนื่อย" } },
-      { id: "a8", hub: "altay", core: false, cat: "snow", cny: 0, cn: "阿禾公路雪景景觀大道", title: { zh: "阿禾公路雪松霧凇秘境", en: "A-He Scenic Snow Pine Road", th: "ถนนชมวิวป่าสนหิมะ อา-เหอ" }, desc: { zh: "免費絕美雪路！沿途觀景台隨時停低影雪松林。", en: "Free alpine winter highway with frosted pine photo stops.", th: "ถนนหิมะสวยฟรี จอดถ่ายรูปป่าสนและน้ำค้างแข็งได้" } },
-      { id: "a9", hub: "altay", core: false, cat: "snow", cny: 160, cn: "青格里狼山國際滑雪場", title: { zh: "青格里狼山親子新手雪場", en: "Qinggeli Family Beginner Ski", th: "ลานสกีชิงเก๋อหลี่ (มือใหม่และเด็ก)" }, desc: { zh: "人流極少平緩雪道，避開節日排隊人潮最佳 Backup。", en: "Uncrowded gentle ski slopes ideal during busy dates.", th: "ลานคนน้อย สโลปนุ่มนวล เหมาะหลบคนเยอะ" } },
-      // Sayram & Yining (8)
-      { id: "y1", hub: "sayram", core: true, cat: "snow", cny: 110, cn: "賽里木湖（藍冰・氣泡冰・點將台環湖）", title: { zh: "賽里木湖藍冰＆氣泡冰環湖", en: "Sayram Lake Blue Ice Loop", th: "ทะเลสาบไซ่หลี่มู่ น้ำแข็งสีฟ้า" }, desc: { zh: "車可開入90km環湖路，隨時落車影寶石藍冰氣泡。", en: "Drive right up to sparkling blue ice & frozen bubbles.", th: "ขับรถวนรอบทะเลสาบ จอดถ่ายรูปฟองน้ำแข็งสีฟ้าได้ตลอด" } },
-      { id: "y2", hub: "yining", core: true, cat: "snow", cny: 40, cn: "伊寧天鵝泉濕地公園（冬日晨霧野天鵝）", title: { zh: "伊犁天鵝泉・晨霧野天鵝", en: "Yili Swan Spring Wild Swans", th: "บึงหงส์ขาวอีหลี ท่ามกลางหมอกเช้า" }, desc: { zh: "不凍溫泉河面清晨仙霧＋過百隻野天鵝起舞，親子滿分。", en: "Hundreds of wild white swans dancing in frosty morning mist.", th: "หงส์ขาวป่านับร้อยในไอหมอกยามเช้า เด็กๆ ตื่นตาสุดๆ" } },
-      { id: "y3", hub: "yining", core: true, cat: "culture", cny: 60, cn: "伊寧喀贊其民俗旅遊區（藍色老城馬車）", title: { zh: "喀贊其藍色老城＆彩繪馬車", en: "Kazanqi Blue Old Town Carriage", th: "เมืองเก่าสีฟ้าคาจ้านฉี & รถม้า" }, desc: { zh: "坐特色馬車穿梭蒂芙尼藍巷弄，睇歌舞食手工雪糕。", en: "Ride colorful carriages through Tiffany-blue heritage lanes.", th: "นั่งรถม้าชมบ้านสีฟ้าทิฟฟานี แวะชิมไอติมโฮมเมด" } },
-      { id: "y4", hub: "sayram", core: true, cat: "snow", cny: 0, cn: "果子溝大橋雪峽觀景台", title: { zh: "果子溝大橋・雪谷雲橋", en: "Guozigou Snowy Canyon Bridge", th: "สะพานกั่วจื่อโกว กลางหุบเขาหิมะ" }, desc: { zh: "賽湖去伊寧必經震撼雪橋，雙塔配雪松似歐洲阿爾卑斯。", en: "Dramatic alpine suspension bridge between Sayram & Yili.", th: "สะพานแขวนสุดอลังการกลางป่าสนหิมะ ระหว่างทางไปอีหนิง" } },
-      { id: "y5", hub: "yining", core: false, cat: "indoor", cny: 0, cn: "伊寧六星街歷史文化街區（手風琴館）", title: { zh: "伊寧六星街＆室內手風琴館", en: "Six-Star Street & Accordion Hall", th: "ถนนหกดาว & พิพิธภัณฑ์หีบเพลง" }, desc: { zh: "免費平路好行！室內手風琴館暖氣足，大雪天最佳備案。", en: "Warm indoor accordion museum & cafes — top snowy backup!", th: "เดินเรียบสบาย พิพิธภัณฑ์หีบเพลงในร่มอุ่นๆ เหมาะวันหิมะตก" } },
-      { id: "y6", hub: "yining", core: false, cat: "blossom", cny: 95, cn: "那拉提哈茵賽雪場／早春頂冰花谷", title: { zh: "那拉提雪谷＆3月底頂冰花", en: "Nalati Snow Valley & Early Crocus", th: "หุบเขาหิมะน่าลาถี & ดอกไม้ปลาย มี.ค." }, desc: { zh: "2月滑河谷緩坡，3月底可尋覓破雪盛放野生頂冰花！", en: "Gentle valley snow in Feb; wild crocus blooming late March.", th: "ก.พ. เล่นหิมะ ปลาย มี.ค. ชมดอกไม้ป่าแหวกหิมะบาน" } },
-      { id: "y7", hub: "sayram", core: false, cat: "snow", cny: 30, cn: "獨山子大峽谷（冰雪奇峻峽谷）", title: { zh: "獨山子大峽谷冬日雪景", en: "Dushanzi Grand Canyon Winter", th: "แกรนด์แคนยอนตู๋ซานจื่อ" }, desc: { zh: "烏市往賽里木湖順路壯闊雪峽，影相極具氣勢。", en: "Epic snow-lined gorge along the Urumqi–Sayram corridor.", th: "หุบเขายักษ์ปกคลุมหิมะ แวะได้ระหว่างทางไปไซ่หลี่มู่" } },
-      { id: "y8", hub: "yining", core: false, cat: "indoor", cny: 30, cn: "霍爾果斯國門文化景區", title: { zh: "霍爾果斯中哈國門＆免稅館", en: "Khorgos Border Gate & Hall", th: "ด่านพรมแดนจีน-คาซัคสถาน" }, desc: { zh: "睇絲路百年國門界碑＋室內免稅手信館，暖笠笠唔怕風。", en: "Historic border landmark paired with warm indoor shopping.", th: "ชมประตูพรมแดนเส้นทางสายไหมและช้อปในอาคารอุ่นๆ" } },
-      // Urumqi / Tianchi / Turpan (9)
-      { id: "u1", hub: "tianchi", core: true, cat: "snow", cny: 105, cn: "天山天池風景區（瑤池冰湖・博格達峰）", title: { zh: "天山天池瑤池冰湖＆纜車", en: "Heavenly Lake (Tianchi) Ice Lake", th: "ทะเลสาบเทียนฉือ (สระสวรรค์น้ำแข็ง)" }, desc: { zh: "距烏市1.5h，藍白冰湖倒映博格達雪峰，搭纜車輕鬆睇景。", en: "Frozen alpine lake 1.5h from Urumqi with easy cable car.", th: "ทะเลสาบน้ำแข็งห่างอุรุมชี 1.5 ชม. ขึ้นกระเช้าสบาย" } },
-      { id: "u2", hub: "urc", core: true, cat: "snow", cny: 220, cn: "新疆絲綢之路山地度假區滑雪場", title: { zh: "絲綢之路陽光親子滑雪場", en: "Silk Road Sunny Family Ski", th: "ลานสกีเส้นทางสายไหม (แดดอุ่น)" }, desc: { zh: "距烏市1h，陽光充沛唔凍手，設完善兒童戲雪園。", en: "1h from Urumqi with warm sunshine & kids snow park.", th: "ห่างอุรุมชี 1 ชม. แดดอุ่น มีลานเล่นหิมะสำหรับเด็ก" } },
-      { id: "u3", hub: "urc", core: true, cat: "indoor", cny: 0, cn: "新疆維吾爾自治區博物館＆國際大巴扎", title: { zh: "新疆博物館＆國際大巴扎", en: "Xinjiang Museum & Grand Bazaar", th: "พิพิธภัณฑ์ซินเจียง & แกรนด์บาซาร์" }, desc: { zh: "全室內暖氣免費睇樓蘭絲路文物，順逛大巴扎買乾果。", en: "Free warm museum + lively Silk Road bazaar for dried fruits.", th: "พิพิธภัณฑ์ในร่มเข้าฟรี & เดินช้อปตลาดแกรนด์บาซาร์" } },
-      { id: "u4", hub: "turpan", core: true, cat: "blossom", cny: 30, cn: "吐魯番托克遜萬畝杏花園（3月中下旬）", title: { zh: "托克遜萬畝早春杏花海（3月）", en: "Toksun Apricot Blossom Valley (Mar)", th: "ทุ่งดอกแอปริคอตโทเค่อซุ่น (มี.ค.)" }, desc: { zh: "3月中下旬新疆第一波春天！萬畝粉白杏花暖陽綻放。", en: "Xinjiang's earliest spring blossoms in mid–late March!", th: "ดอกแอปริคอตบานแรกของซินเจียงกลาง-ปลาย มี.ค.!" } },
-      { id: "u5", hub: "urc", core: false, cat: "culture", cny: 0, cn: "烏魯木齊紅山公園（冬季全景）", title: { zh: "紅山公園雪景城市全景", en: "Hongshan Park City Panorama", th: "สวนหงซาน ชมวิวเมืองอุรุมชี" }, desc: { zh: "免費市中心地標！15分鐘輕鬆俯瞰博格達雪峰與城市。", en: "Free central hill park — ideal gentle arrival-day walk.", th: "สวนกลางเมืองเข้าฟรี เหมาะเดินเล่นเบาๆ วันแรก" } },
-      { id: "u6", hub: "turpan", core: false, cat: "culture", cny: 40, cn: "吐魯番火焰山景區（冬春最涼爽）", title: { zh: "火焰山景區（西遊記地標）", en: "Flaming Mountains (Mild Winter)", th: "ภูเขาไฟฮั่วเหยียนซาน (ตามรอยไซอิ๋ว)" }, desc: { zh: "2–3月涼爽極舒服！帶小朋友影巨型金箍棒溫度計。", en: "Cool & pleasant in Feb–Mar; kids love the giant thermometer.", th: "ก.พ.–มี.ค. อากาศเย็นสบาย เด็กๆ ชอบปรอทกระบองหงอคงยักษ์" } },
-      { id: "u7", hub: "turpan", core: false, cat: "indoor", cny: 40, cn: "吐魯番坎兒井樂園", title: { zh: "吐魯番坎兒井古代水利奇蹟", en: "Karez Underground Water Park", th: "ระบบชลประทานใต้ดินคานเอ่อร์จิ่ง" }, desc: { zh: "室內展館配地下清澈雪水暗渠，長輩睇得津津有味。", en: "Ancient underground snowmelt canals with indoor exhibits.", th: "ภูมิปัญญาน้ำใต้ดินโบราณ เดินสบายมีโซนในร่ม" } },
-      { id: "u8", hub: "turpan", core: false, cat: "culture", cny: 70, cn: "吐魯番交河故城（世界文化遺產）", title: { zh: "交河故城（2000年絲路遺址）", en: "Jiaohe Ancient City (UNESCO)", th: "เมืองโบราณเจียวเหอ (มรดกโลก)" }, desc: { zh: "備景區電瓶車免行太多路，日落金光映生土古城超震撼。", en: "Electric shuttle available; golden sunset over 2,000-yr ruins.", th: "มีรถกอล์ฟชมซากเมืองดินโบราณ สวยขลังยามเย็น" } },
-      { id: "u9", hub: "urc", core: false, cat: "indoor", cny: 120, cn: "新疆古生態園（汗血寶馬基地）", title: { zh: "古生態園・近距離睇汗血寶馬", en: "Akhal-Teke Horse Ecological Park", th: "อุทยานม้าเหงื่อโลหิต อุรุมชี" }, desc: { zh: "烏魯木齊市內近距離接觸世界頂級汗血寶馬，小朋友最愛！", en: "Meet golden Akhal-Teke horses & shows right inside Urumqi!", th: "ชมม้าสายพันธุ์หายากใจกลางเมืองอุรุมชี เด็กๆ ชอบมาก!" } },
-      // Kashgar & Taxkorgan (9)
-      { id: "k1", hub: "kashgar", core: true, cat: "culture", cny: 0, cn: "喀什千年古城（東門開城儀式・彩虹巷）", title: { zh: "喀什千年古城＆開城歌舞", en: "Kashgar Ancient City & Welcome", th: "เมืองเก่าคัชการ์พันปี & ระบำเปิดเมือง" }, desc: { zh: "免費5A西域古城，10:30東門迎賓舞超熱鬧，巷弄超好影。", en: "Free living Silk Road old town with lively morning welcome.", th: "เมืองเก่าเข้าฟรี ชมระบำต้อนรับตอนเช้า เดินถ่ายรูปสุดเพลิน" } },
-      { id: "k2", hub: "kashgar", core: true, cat: "indoor", cny: 38, cn: "喀什百年老茶館（都塔爾彈唱・玫瑰茶）", title: { zh: "百年老茶館・嘆玫瑰茶聽琴", en: "100-Year Teahouse & Folk Music", th: "โรงน้ำชาร้อยปี จิบชากุหลาบฟังเพลง" }, desc: { zh: "二樓暖陽陽台嘆玫瑰花茶配熱饢，長輩歇腳一流。", en: "Sunny vintage balcony with rose tea, naan & live dutar.", th: "นั่งระเบียงไม้จิบชากุหลาบฟังดนตรีสด ผู้ใหญ่ชอบมาก" } },
-      { id: "k3", hub: "taxkorgan", core: true, cat: "snow", cny: 40, cn: "帕米爾白沙山—白沙湖（冰湖雪峰）", title: { zh: "白沙山與白沙湖・高原冰湖", en: "Baisha White Sand Lake", th: "ทะเลสาบทรายขาวไป๋ซาหู" }, desc: { zh: "銀白沙山倒映藍綠冰湖，平緩木棧道安全影震撼大片。", en: "Silver dunes mirrored in turquoise icy alpine lake.", th: "ภูเขาทรายสีเงินสะท้อนน้ำสีฟ้า มีทางเดินไม้เรียบชมวิว" } },
-      { id: "k4", hub: "taxkorgan", core: true, cat: "blossom", cny: 0, cn: "帕米爾杏花谷（大同鄉／塔爾鄉・3月下旬）", title: { zh: "帕米爾百年峽谷杏花村（3月）", en: "Pamir Canyon Apricot Villages (Mar)", th: "หุบเขาดอกแอปริคอตปามีร์ (ปลาย มี.ค.)" }, desc: { zh: "崑崙雪峰下百年粉紅古杏樹怒放，拜訪純樸塔吉克人家。", en: "Century-old pink apricot canopies under Kunlun snow peaks.", th: "ต้นแอปริคอตโบราณบานใต้ยอดเขาหิมะ พบชาวทาจิกสุดอบอุ่น" } },
-      { id: "k5", hub: "taxkorgan", core: false, cat: "snow", cny: 45, cn: "喀拉庫勒湖（近眺冰山之父慕士塔格峰）", title: { zh: "喀拉庫勒湖・慕士塔格冰川", en: "Karakul Lake · Mt. Muztagh Ata", th: "ทะเลสาบคาราคูล ธารน้ำแข็งมูซตากาตา" }, desc: { zh: "近距離仰望7,546m冰山之父慕士塔格峰，震撼心靈。", en: "Face the 7,546m 'Father of Ice Mountains' right by the lake.", th: "ชมยอดเขาหิมะสูง 7,546 ม. ใกล้ชิดริมทะเลสาบน้ำแข็ง" } },
-      { id: "k6", hub: "taxkorgan", core: false, cat: "culture", cny: 0, cn: "帕米爾盤龍古道（3月下旬視雪況開放）", title: { zh: "盤龍古道・走盡人生彎路", en: "Panlong Dragon Road (600+ Curves)", th: "ถนนมังกรผานหลง (600 โค้ง)" }, desc: { zh: "經典祈福打卡牌，3月下旬除雪通車後最值得一走。", en: "Iconic winding plateau road opening as late-Mar snow clears.", th: "ถนนโค้งในตำนาน เปิดเมื่อหิมะละลายช่วงปลาย มี.ค." } },
-      { id: "k7", hub: "taxkorgan", core: false, cat: "snow", cny: 60, cn: "塔什庫爾干石頭城＆金草灘濕地", title: { zh: "石頭城＆金草灘平緩木棧道", en: "Stone Fort & Golden Grasslands", th: "ป้อมหินโบราณ & ทุ่งหญ้าทองคำ" }, desc: { zh: "平緩木棧道零爬山壓力，黃昏雪山倒影極治癒。", en: "Flat wetland boardwalk reflecting snowy peaks at dusk.", th: "ทางเดินไม้เรียบไม่เหนื่อย ชมเงาภูเขาหิมะยามเย็น" } },
-      { id: "k8", hub: "kashgar", core: false, cat: "indoor", cny: 0, cn: "喀什高台民居＆非遺土陶手作坊", title: { zh: "高台民居＆親子土陶拉胚", en: "Gaotai Old Quarter & Pottery", th: "บ้านดินโบราณ & ปั้นดินเผาสำหรับเด็ก" }, desc: { zh: "免費古土屋區＋室內體驗親手拉胚製陶，小朋友至愛！", en: "Free heritage clay lanes + indoor hands-on pottery for kids!", th: "เดินชมบ้านดินโบราณและลองปั้นดินเผาในร่มสนุกๆ!" } },
-      { id: "k9", hub: "kashgar", core: false, cat: "indoor", cny: 45, cn: "艾提尕爾清真寺＆喀什博物館", title: { zh: "艾提尕爾清真寺＆喀什博物館", en: "Id Kah Mosque & Kashgar Museum", th: "มัสยิดอิดคาห์ & พิพิธภัณฑ์คัชการ์" }, desc: { zh: "唔上高原或想慢活嘅長輩家庭最佳低海拔文化 Backup！", en: "Easy low-altitude cultural backup right in Kashgar city.", th: "ตัวเลือกสำรองในเมืองสบายๆ ไม่ต้องขึ้นที่สูง" } }
+      // Altay / Burqin / Hemu / Kanas (11)
+      { id: "a1", hub: "altay", core: true, cat: "snow", cny: 260, altM: 1320, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰將軍山國際滑雪度假區", title: { zh: "將軍山粉雪・夕陽魔毯與纜車", en: "Jiangjunshan Ski Resort & Sunset", th: "ลานสกีเจียงจวินซาน ชมอาทิตย์ตก" }, desc: { zh: "全國唯一市區高山雪場，長輩可搭暖廂纜車上山頂影日落。", en: "Rare urban ski resort with heated gondola views for seniors.", th: "ลานสกีในเมือง มีกระเช้าชมวิวพระอาทิตย์ตกสุดอลังการ" } },
+      { id: "a2", hub: "hemu", core: true, cat: "snow", cny: 100, altM: 1180, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰禾木村哈登觀景平台・晨霧雪屋", title: { zh: "禾木哈登晨霧＆童話雪蘑菇", en: "Hemu Village Snow Cabins & Mist", th: "หมู่บ้านเหอมู่ ชมหมอกเช้าและบ้านหิมะ" }, desc: { zh: "住暖氣木屋早起睇圖瓦村落炊煙晨霧，全村雪屋如奶油蛋糕。", en: "Wake to frosted wooden cabins, morning smoke & snow domes.", th: "หมู่บ้านไม้ท่ามกลางหิมะฟูราวกับเทพนิยายและหมอกยามเช้า" } },
+      { id: "a3", hub: "hemu", core: true, cat: "snow", cny: 320, altM: 1900, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "吉克普林國際滑雪度假區（觀光雲霄纜車）", title: { zh: "吉克普林・雲霄觀光纜車", en: "Jikepulin Cloud-Top Gondola", th: "กระเช้าชมทิวเขาหิมะ จี๋เค่อผู่หลิน" }, desc: { zh: "亞洲頂級雪山雲海，唔滑雪都可坐全封閉纜車上山嘆熱飲！", en: "Take the enclosed scenic gondola straight to snowy peaks & cafe!", th: "ไม่ต้องเล่นสกีก็ขึ้นกระเช้าปิดกระจกชมทะเลหมอกบนยอดเขาได้" } },
+      { id: "a4", hub: "hemu", core: false, cat: "culture", cny: 80, altM: 1120, easyWalk: true, wheelchair: false, heatedWc: false, permit: false, bestSeason: "snow", cn: "禾木村雪地馬拉爬犁體驗", title: { zh: "禾木雪地馬拉爬犁（古早雪橇）", en: "Hemu Traditional Horse Sleigh", th: "นั่งรถเลื่อนม้าโบราณบนหิมะ เหอมู่" }, desc: { zh: "長輩免走路坐毛毯馬拉木橇穿林海，小朋友興奮到尖叫。", en: "Zero-effort fur-lined horse sleigh ride through snow forest.", th: "นั่งรถเลื่อนหิมะคลุมผ้าห่มอุ่น ชมป่าสนโดยไม่ต้องเดิน" } },
+      { id: "a5", hub: "kanas", core: true, cat: "snow", cny: 160, altM: 1375, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "喀納斯景區（三灣雪原・神仙灣晨霧）", title: { zh: "喀納斯三灣冬雪奇觀", en: "Kanas Lake Winter Three Bays", th: "ทะเลสาบคานาสือ ช่วงหิมะขาวโพลน" }, desc: { zh: "景區暖氣區間車直達三灣平緩觀景點，冰藍河灣極清靜。", en: "Heated shuttle drops you right at calm snowy river viewpoints.", th: "รถอุทยานมีฮีตเตอร์ส่งถึงจุดชมวิว 3 อ่าว หิมะสวยสงบ" } },
+      { id: "a6", hub: "kanas", core: false, cat: "snow", cny: 40, altM: 1360, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰喀納斯白哈巴村（邊境雪村）", title: { zh: "西北第一雪村・白哈巴", en: "Baihaba Snow Village (Border Gem)", th: "หมู่บ้านหิมะไป๋ฮาปา (ชายแดน)" }, desc: { zh: "比禾木更清靜嘅雪地木屋群，需順道辦簡便邊境通行。", en: "Quiet snowy frontier cabins; peaceful alternative for photographers.", th: "หมู่บ้านไม้เงียบสงบริมชายแดน เหมาะแก่การถ่ายภาพมาก" } },
+      { id: "a7", hub: "burqin", core: false, cat: "indoor", cny: 62, altM: 480, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "克拉瑪依世界魔鬼城（小火車懶人遊）", title: { zh: "世界魔鬼城小火車遊（備案）", en: "Urho Ghost City Tourist Train", th: "นั่งรถไฟเล็กชมหุบเขาปีศาจ" }, desc: { zh: "全程坐景區觀光小火車免行山，避開雪峰大風極適合全家。", en: "Sightseeing train covers wind-carved canyons effortlessly.", th: "นั่งรถไฟชมหุบเขาหินลมปั้นทั้งเส้นทาง ไม่ต้องเดินตากลม" } },
+      { id: "a8", hub: "burqin", core: false, cat: "snow", cny: 50, altM: 500, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "布爾津五彩灘日落棧道（零階梯）", title: { zh: "五彩灘粉紫日落棧道（無障礙平路）", en: "Colorful Beach Pastel Sunset Walk", th: "หาดห้าสีชมวิวพระอาทิตย์ตก" }, desc: { zh: "無障礙平緩木棧道望額爾齊斯河夕陽，配暖氣出口茶點。", en: "Wheelchair-friendly flat boardwalk overlooking the sunset river.", th: "ทางเดินไม้เรียบชมวิวแม่น้ำยามเย็น สวยละมุนตา" } },
+      { id: "a9", hub: "altay", core: false, cat: "snow", cny: 90, altM: 1250, easyWalk: false, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰可可托海白樺林（離市區約3.5小時車程）", title: { zh: "可可托海冰封白樺與山谷", en: "Koktokay Frozen Birch Valley (~3.5h Drive)", th: "หุบเขาป่าเบิร์ชหิมะ เคอเค่อทัวไห่" }, desc: { zh: "純白樺林與額爾齊斯冰河（提示：距阿勒泰市約3.5小時，建議排全日）。", en: "Quiet frozen birch forest (~3.5h from Altay city — best as full day).", th: "ป่าเบิร์ชขาวริมแม่น้ำน้ำแข็ง (ห่างจากเมืองอัลไต ~3.5 ชม.)" } },
+      { id: "a10", hub: "altay", core: false, cat: "indoor", cny: 0, altM: 890, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "阿勒泰中國雪都博物館（室內恆溫無障礙）", title: { zh: "人類滑雪起源地博物館（雪天暖氣備案）", en: "Altay Ski History Museum (Warm Indoor Backup)", th: "พิพิธภัณฑ์ประวัติศาสตร์สกีอัลไต (ในร่ม/วีลแชร์เข้าได้)" }, desc: { zh: "暴雪大風最佳免費室內 Backup！全館電梯無障礙兼暖氣極足。", en: "Warm elevator-equipped free indoor backup on heavy snow days!", th: "แผนสำรองในร่มอบอุ่นฟรี มีลิฟต์และทางลาดวีลแชร์ครบ" } },
+      { id: "a11", hub: "hemu", core: false, cat: "indoor", cny: 35, altM: 1120, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "all", cn: "禾木非遺圖瓦木屋茶室與毛皮雪板手作坊", title: { zh: "禾木木屋手作與熱奶茶暖屋", en: "Hemu Heated Tuva Craft & Tea Cabin", th: "บ้านไม้อบอุ่นงานคราฟต์และชานม เหอมู่" }, desc: { zh: "低溫大雪日唔想出雪地時，留喺暖氣老木屋 DIY 木刻飲奶茶。", en: "Cozy snowstorm shelter to stay warm indoors with crafts & milk tea.", th: "หลบหิมะในบ้านไม้ฮีตเตอร์ จิบชานมและทำเวิร์กช็อปอุ่นๆ" } },
+      // Sayram & Yining (10)
+      { id: "i1", hub: "sayram", core: true, cat: "snow", cny: 145, altM: 2073, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "賽里木湖冬季藍冰・冰推奇觀（自駕包車環湖）", title: { zh: "賽里木湖藍冰＆氣泡冰", en: "Sayram Lake Blue Ice & Bubbles", th: "ทะเลสาบไซ่หลี่มู่ น้ำแข็งสีฟ้า & ฟองอากาศ" }, desc: { zh: "車直接開入環湖公路免行辛苦，冰面如巨型Tiffany藍寶石。", en: "Private car circles the lake comfortably; turquoise ice bubbles.", th: "นั่งรถเที่ยวรอบทะเลสาบได้ไม่ต้องเดินไกล ชมน้ำแข็งสีฟ้าคริสตัล" } },
+      { id: "i2", hub: "yining", core: true, cat: "snow", cny: 0, altM: 660, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "伊寧伊犁河天鵝泉（晨霧野生疣鼻天鵝）", title: { zh: "伊犁天鵝泉・晨霧疣鼻天鵝", en: "Yili Swan Spring Morning Mist", th: "บึงหงส์ขาวอีหลี ยามหมอกยามเช้า" }, desc: { zh: "冬季限定霧凇與優雅天鵝同框，無障礙平地觀鳥完全零難度。", en: "Flat lakeside paths framed by wild white swans & frosty rime.", th: "ทางเดินริมบึงเรียบ ชมหงส์ขาวและน้ำค้างแข็งสุดโรแมนติก" } },
+      { id: "i3", hub: "yining", core: true, cat: "culture", cny: 0, altM: 640, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "伊寧六星街粉藍糖果小屋（手風琴館）", title: { zh: "伊寧六星街（馬卡龍藍色小屋）", en: "Six-Star Street Pastel Blue Houses", th: "ถนนหกดาว บ้านสีพาสเทล อีหนิง" }, desc: { zh: "全平地波點手風琴街區、地道烘焙同雪糕店林立，最似手帳！", en: "Flat pastel alleyways with accordion music, bakeries & gelato.", th: "ย่านบ้านสีฟ้าพาสเทลสุดน่ารัก พื้นเรียบเดินง่ายมีคาเฟ่เพียบ" } },
+      { id: "i4", hub: "yining", core: false, cat: "culture", cny: 0, altM: 640, easyWalk: true, wheelchair: true, heatedWc: false, permit: false, bestSeason: "all", cn: "伊寧喀贊其民俗區（藍色門廊馬車）", title: { zh: "喀贊其藍牆老巷（馬車漫遊）", en: "Kazanqi Old Lanes (Horse Carriage)", th: "ย่านโบราณคาจ้านฉี (นั่งรถม้าชมบ้านสีฟ้า)" }, desc: { zh: "搭傳統彩繪馬車穿越藍牆民居，小朋友同長輩都零負擔。", en: "Hop on a painted horse carriage through vivid cobalt doorways.", th: "นั่งรถม้าลวดลายโบราณชมประตูบ้านสีน้ำเงินสดใส ไม่ต้องเดินเมื่อย" } },
+      { id: "i5", hub: "yining", core: false, cat: "blossom", cny: 0, altM: 1200, easyWalk: false, wheelchair: false, heatedWc: false, permit: false, bestSeason: "blossom", cn: "伊犁大西溝／吐爾根百年野杏花坡（3月下旬限定）", title: { zh: "伊犁百年野杏花谷（3月下旬限定）", en: "Yili Wild Apricot Valley (Late Mar)", th: "หุบเขาดอกแอปริคอตป่าอีหลี (ปลาย มี.ค.)" }, desc: { zh: "粉白野杏漫山盛開配牧羊群（提示：含小山坡步道；2月為雪原）。", en: "Rolling hillsides carpeted in wild pink blossoms (late-Mar peak).", th: "เนินเขาปกคลุมด้วยดอกแอปริคอตสีชมพูบานสะพรั่งปลาย มี.ค." } },
+      { id: "i6", hub: "sayram", core: false, cat: "snow", cny: 60, altM: 1550, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "果子溝大橋觀景台（高架雪峰奇觀）", title: { zh: "果子溝雪山高架大橋全景", en: "Guozigou Bridge Snowy Viaduct", th: "จุดชมวิวสะพานกั่วจื่อโกวกลางหุบเขาหิมะ" }, desc: { zh: "停車即達木棧觀景台，巨龍般高架橋盤旋雪山極壯觀。", en: "Park-and-view boardwalk facing the sweeping mountain viaduct.", th: "จุดจอดรถชมวิวสะพานลอยฟ้าท่ามกลางหุบเขาหิมะ" } },
+      { id: "i7", hub: "yining", core: false, cat: "indoor", cny: 50, altM: 640, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "伊寧錫伯族古城與伊犁州博物館", title: { zh: "伊犁州博物館＆錫伯古城（暖氣備案）", en: "Yili Museum & Folk Craft Hall", th: "พิพิธภัณฑ์อีหลี & เมืองโบราณซีป๋อ (ในร่ม)" }, desc: { zh: "落雪或風大時最佳室內文化行程，看烏孫古物飲熱茶。", en: "Heated indoor backup exploring Silk Road tribal heritage.", th: "ตัวเลือกในร่มมีฮีตเตอร์หลบหิมะ ชมโบราณวัตถุเส้นทางสายไหม" } },
+      { id: "i8", hub: "yining", core: false, cat: "snow", cny: 110, altM: 1850, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "那拉提草原冬雪哈薩克民俗村", title: { zh: "那拉提雪原＆毛氈房熱茶", en: "Nalati Snowy Meadow & Yurt Tea", th: "ทุ่งหิมะนาลาถี & จิบชาร้อนในกระโจม" }, desc: { zh: "冬日寧靜白雪草原，圍爐飲鮮奶茶體驗遊牧人家暖意。", en: "Peaceful winter white steppe with warm yurt hospitality.", th: "ทุ่งหิมะสงบเงียบ จิบชานมร้อนในกระโจมอบอุ่นกับชาวคาซัค" } },
+      { id: "i9", hub: "yining", core: false, cat: "indoor", cny: 0, altM: 640, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "伊寧六星街亞歷山大手風琴博物館＆暖屋麵包房", title: { zh: "六星街手風琴博物館（輪椅全平層）", en: "Six-Star Accordion Museum (Step-Free Indoor)", th: "พิพิธภัณฑ์หีบเพลงถนนหกดาว (ในร่ม พื้นเรียบ)" }, desc: { zh: "室內珍藏逾 800 台古董手風琴兼現場演奏，零階梯超適合長輩。", en: "800+ antique accordions, live music & warm indoor step-free rooms.", th: "หีบเพลงโบราณกว่า 800 ตัวพร้อมดนตรีสด พื้นเรียบไร้บันได" } },
+      { id: "i10", hub: "sayram", core: false, cat: "snow", cny: 70, altM: 2073, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "賽里木湖恆溫玻璃觀湖驛站＆月亮灣平地棧道", title: { zh: "賽湖恆溫玻璃咖啡長廊（免吹風）", en: "Sayram Heated Glass Lakeside Pavilion", th: "ศาลาชมวิวกระจกอุ่น ริมทะเลสาบไซ่หลี่มู่" }, desc: { zh: "怕凍長輩同幼兒可直接坐恆溫落地玻璃屋嘆熱飲望藍冰！", en: "Stay cozy inside floor-to-ceiling heated glass overlooking the lake!", th: "นั่งจิบเครื่องดื่มอุ่นๆ ชมทะเลสาบน้ำแข็งผ่านกระจกบานใหญ่" } },
+      // Urumqi, Tianchi & Turpan (10)
+      { id: "u1", hub: "urc", core: true, cat: "indoor", cny: 0, altM: 820, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "新疆維吾爾自治區博物館（五星樓蘭木乃伊）", title: { zh: "新疆維吾爾自治區博物館", en: "Xinjiang Regional Museum (Free)", th: "พิพิธภัณฑ์ซินเจียง (ชมฟรี)" }, desc: { zh: "免費必睇「五星出東方利中國」織錦與樓蘭展，全館恆溫電梯無障礙。", en: "Must-see Silk Road treasures & Loulan exhibits; warm & accessible.", th: "พิพิธภัณฑ์ติดแอร์/ฮีตเตอร์ เดินสบาย ชมมัมมี่โบราณโหลวหลาน" } },
+      { id: "u2", hub: "urc", core: true, cat: "culture", cny: 0, altM: 840, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "新疆國際大巴扎步行街（夜市小吃與阿凡提樂園）", title: { zh: "國際大巴扎＆夜景市集", en: "Xinjiang Grand Bazaar Night Stroll", th: "ตลาดแกรนด์บาซาร์อุรุมชี ยามค่ำคืน" }, desc: { zh: "落機當晚首選！買新鮮核桃、飲石榴汁、睇民族風高塔。", en: "Vibrant arrival-night stroll for pomegranate juice & Silk Road crafts.", th: "เดินเล่นคืนวันแรกหลังลงเครื่อง ชิมน้ำทับทิมสดและของพื้นเมือง" } },
+      { id: "u3", hub: "tianchi", core: true, cat: "snow", cny: 155, altM: 1910, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "天山天池景區（冬季冰湖雪松・區間車直達）", title: { zh: "天山天池・瑤池冬雪鏡湖", en: "Heavenly Lake (Tianchi) Alpine Ice", th: "ทะเลสาบสวรรค์เทียนฉือ กลางหุบเขาหิมะ" }, desc: { zh: "烏魯木齊僅1.5小時車程，區間車＋電瓶車輕鬆到湖邊。", en: "Just 1.5h from Urumqi; effortless park bus right to lakefront.", th: "ห่างจากอุรุมชีเพียง 1.5 ชม. รถอุทยานส่งถึงริมทะเลสาบน้ำแข็ง" } },
+      { id: "u4", hub: "turpan", core: true, cat: "blossom", cny: 30, altM: 20, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "blossom", cn: "吐魯番托克遜萬畝杏花村（新疆第一春・3月中下旬）", title: { zh: "托克遜第一春・粉紅萬畝杏花園", en: "Turpan Toksun First Spring Blossoms (Mid-Late Mar)", th: "ทุ่งดอกแอปริคอตแรกแห่งซินเจียง โทเค่อซุ่น (กลาง มี.ค.)" }, desc: { zh: "全疆最早開花！高鐵1小時直達，3月中下旬整片花海平地好影。", en: "Earliest blooms in Xinjiang (1h HSR)! Flat orchards peak mid-late Mar.", th: "บานเร็วที่สุดในซินเจียง (รถไฟ 1 ชม.) พีคช่วงกลาง–ปลาย มี.ค." } },
+      { id: "u5", hub: "urc", core: false, cat: "culture", cny: 0, altM: 910, easyWalk: false, wheelchair: false, heatedWc: true, permit: false, bestSeason: "all", cn: "烏魯木齊紅山公園（瞰烏市雪頂夜景・含上山台階）", title: { zh: "紅山公園眺望博格達雪峰（含階梯）", en: "Hongshan Park City & Peak View (Has Stairs)", th: "สวนหงซาน ชมวิวเมืองและยอดเขาป๋อเก๋อต๋า (มีบันได)" }, desc: { zh: "免費市民公園（提示：登上古塔需行石階，長輩可在山腳廣場留影）。", en: "Free park skyline view (note: uphill stairs — lower plaza is flat).", th: "สวนสาธารณะฟรี วิวสวย (หมายเหตุ: ทางขึ้นยอดมีบันได)" } },
+      { id: "u6", hub: "turpan", core: false, cat: "culture", cny: 40, altM: 50, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "吐魯番火焰山景區（冬春最涼爽・地宮恆溫電梯）", title: { zh: "火焰山景區（西遊記地標）", en: "Flaming Mountains (Mild Winter · Accessible)", th: "ภูเขาไฟฮั่วเหยียนซาน (ตามรอยไซอิ๋ว)" }, desc: { zh: "2–3月涼爽極舒服！帶小朋友影巨型金箍棒溫度計，地宮全平地。", en: "Cool & pleasant in Feb–Mar; kids love the giant thermometer & lift.", th: "ก.พ.–มี.ค. อากาศเย็นสบาย เด็กๆ ชอบปรอทกระบองหงอคงยักษ์" } },
+      { id: "u7", hub: "turpan", core: false, cat: "indoor", cny: 40, altM: 40, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "all", cn: "吐魯番坎兒井樂園（地下暗渠展館）", title: { zh: "吐魯番坎兒井古代水利奇蹟", en: "Karez Underground Water Park", th: "ระบบชลประทานใต้ดินคานเอ่อร์จิ่ง" }, desc: { zh: "室內展館配地下清澈雪水暗渠（下暗渠有少許斜坡，地面展區平緩）。", en: "Ancient underground snowmelt canals with gentle indoor exhibits.", th: "ภูมิปัญญาน้ำใต้ดินโบราณ เดินสบายมีโซนพิพิธภัณฑ์ในร่ม" } },
+      { id: "u8", hub: "turpan", core: false, cat: "culture", cny: 70, altM: 120, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "吐魯番交河故城（世界遺產・全程電瓶車）", title: { zh: "交河故城（電瓶車友善 UNESCO）", en: "Jiaohe Ancient City (Shuttle Accessible)", th: "เมืองโบราณเจียวเหอ (มรดกโลก・มีรถกอล์ฟ)" }, desc: { zh: "備景區電瓶車免行太多路，日落金光映生土古城超震撼。", en: "Electric shuttle available; golden sunset over 2,000-yr ruins.", th: "มีรถกอล์ฟชมซากเมืองดินโบราณ ไม่ต้องเดินไกล" } },
+      { id: "u9", hub: "urc", core: false, cat: "indoor", cny: 120, altM: 850, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "新疆古生態園（汗血寶馬基地・暖氣馬房）", title: { zh: "古生態園・近距離睇汗血寶馬", en: "Akhal-Teke Horse Ecological Park", th: "อุทยานม้าเหงื่อโลหิต อุรุมชี" }, desc: { zh: "烏魯木齊市內近距離接觸世界頂級汗血寶馬，設無障礙步道與暖棚！", en: "Meet golden Akhal-Teke horses & indoor arena right inside Urumqi!", th: "ชมม้าสายพันธุ์หายากใจกลางเมืองอุรุมชี มีโรงฝึกในร่มอบอุ่น!" } },
+      { id: "u10", hub: "urc", core: false, cat: "indoor", cny: 0, altM: 810, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "烏魯木齊紅光山恆溫花室與親子茶歇園", title: { zh: "紅光山恆溫熱帶花室（免費無障礙）", en: "Urumqi Heated Floral Dome & Family Lounge", th: "เรือนกระจกดอกไม้และพื้นที่พักผ่อนสำหรับครอบครัว" }, desc: { zh: "低溫寒流最正嘅免費室內暖氣玻璃花房，長輩推車零壓力！", en: "Warm accessible floral greenhouse right in Urumqi for cold afternoons.", th: "เรือนกระจกอุ่นๆ สำหรับวันอากาศหนาว พื้นเรียบเหมาะกับรถเข็น" } },
+      // Kashgar & Taxkorgan (10)
+      { id: "k1", hub: "kashgar", core: true, cat: "culture", cny: 0, altM: 1290, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "喀什千年古城（東門開城儀式・彩虹巷）", title: { zh: "喀什千年古城＆開城歌舞", en: "Kashgar Ancient City & Welcome", th: "เมืองเก่าคัชการ์พันปี & ระบำเปิดเมือง" }, desc: { zh: "免費5A西域古城，10:30東門迎賓舞超熱鬧，主街石板路平緩好行。", en: "Free living Silk Road old town with lively morning welcome & wide lanes.", th: "เมืองเก่าเข้าฟรี ชมระบำต้อนรับตอนเช้า ถนนสายหลักเดินสบาย" } },
+      { id: "k2", hub: "kashgar", core: true, cat: "indoor", cny: 38, altM: 1290, easyWalk: false, wheelchair: false, heatedWc: true, permit: false, bestSeason: "all", cn: "喀什百年老茶館（二樓木樓梯・都塔爾彈唱）", title: { zh: "百年老茶館・嘆玫瑰茶聽琴（二樓含樓梯）", en: "100-Year Teahouse Balcony (Stairs to 2F)", th: "โรงน้ำชาร้อยปีคัชการ์ (ชั้น 2 มีบันได)" }, desc: { zh: "二樓暖陽陽台嘆玫瑰花茶配熱饢（提示：上二樓為木樓梯，下層亦設座）。", en: "Sunny vintage 2F balcony with rose tea (note: stairs to 2F; 1F tables avail).", th: "ระเบียงไม้ชั้น 2 จิบชากุหลาบฟังดนตรี (หมายเหตุ: ขึ้นชั้น 2 ต้องเดินบันได)" } },
+      { id: "k3", hub: "taxkorgan", core: true, cat: "snow", cny: 40, altM: 3300, easyWalk: true, wheelchair: true, heatedWc: true, permit: true, bestSeason: "all", cn: "帕米爾白沙山—白沙湖（海拔3300m・木棧道）", title: { zh: "白沙山與白沙湖・高原冰湖", en: "Baisha White Sand Lake (3,300m)", th: "ทะเลสาบทรายขาวไป๋ซาหู (สูง 3,300 ม.)" }, desc: { zh: "銀白沙山倒映藍綠冰湖，平緩無障礙木棧道安全影震撼大片（需邊防證）。", en: "Flat boardwalk by turquoise lake (3,300m alt · Border Pass required).", th: "ทางเดินไม้เรียบริมทะเลสาบสีฟ้า (สูง 3,300 ม. ต้องใช้ใบผ่านแดน)" } },
+      { id: "k4", hub: "taxkorgan", core: true, cat: "blossom", cny: 0, altM: 2800, easyWalk: true, wheelchair: false, heatedWc: false, permit: true, bestSeason: "blossom", cn: "帕米爾杏花谷（大同鄉／塔爾鄉・3月下旬）", title: { zh: "帕米爾百年峽谷杏花村（3月下旬）", en: "Pamir Canyon Apricot Villages (Late Mar)", th: "หุบเขาดอกแอปริคอตปามีร์ (ปลาย มี.ค.)" }, desc: { zh: "崑崙雪峰下百年粉紅古杏樹怒放（需邊防證・3月下旬花期最強）。", en: "Pink apricot canopies under Kunlun peaks (Border Pass · Late-Mar peak).", th: "ต้นแอปริคอตโบราณบานใต้ยอดเขาหิมะ (ใช้ใบผ่านแดน · บานปลาย มี.ค.)" } },
+      { id: "k5", hub: "taxkorgan", core: false, cat: "snow", cny: 45, altM: 3600, easyWalk: true, wheelchair: true, heatedWc: true, permit: true, bestSeason: "all", cn: "喀拉庫勒湖（海拔3600m・近眺慕士塔格峰）", title: { zh: "喀拉庫勒湖・慕士塔格冰川 (3,600m)", en: "Karakul Lake · Mt. Muztagh Ata (3,600m)", th: "ทะเลสาบคาราคูล (สูง 3,600 ม.)" }, desc: { zh: "平緩湖岸近望7,546m冰山之父（提示：3600m高海拔請備氧氣樽及邊防證）。", en: "3,600m lakeside view of 7,546m snowy giant (Border Pass & oxygen advised).", th: "ชมยอดเขา 7,546 ม. ริมทะเลสาบ (สูง 3,600 ม. ควรพกออกซิเจน)" } },
+      { id: "k6", hub: "taxkorgan", core: false, cat: "culture", cny: 0, altM: 4200, easyWalk: false, wheelchair: false, heatedWc: false, permit: true, bestSeason: "blossom", cn: "帕米爾盤龍古道（海拔4200m・多彎道3月下旬雪況後開）", title: { zh: "盤龍古道・600彎奇觀 (4,200m)", en: "Panlong Dragon Road (4,200m · Curves)", th: "ถนนมังกรผานหลง 600 โค้ง (สูง 4,200 ม.)" }, desc: { zh: "4200m高海拔逾600個髮夾彎（易暈車及高反者慎選・需邊防證）。", en: "600+ hairpin turns at 4,200m (motion sickness/altitude caution + Border Pass).", th: "โค้งกว่า 600 โค้งที่ความสูง 4,200 ม. (ไม่เหมาะผู้แพ้ความสูง/เมารถ)" } },
+      { id: "k7", hub: "taxkorgan", core: false, cat: "snow", cny: 60, altM: 3100, easyWalk: true, wheelchair: true, heatedWc: true, permit: true, bestSeason: "all", cn: "塔什庫爾干石頭城＆金草灘平緩木棧道", title: { zh: "石頭城＆金草灘濕地平路棧道 (3,100m)", en: "Stone Fort & Golden Grasslands Boardwalk (3,100m)", th: "ป้อมหินโบราณ & ทางเดินไม้ทุ่งหญ้าทองคำ" }, desc: { zh: "全平緩寬闊木棧道零爬山壓力，黃昏雪山倒影極治癒（需邊防證）。", en: "Step-free wetland boardwalk facing snowy sunset peaks (Border Pass req).", th: "ทางเดินไม้เรียบไม่มีขั้นบันได ชมเงาภูเขาหิมะยามเย็น" } },
+      { id: "k8", hub: "kashgar", core: false, cat: "indoor", cny: 0, altM: 1290, easyWalk: false, wheelchair: false, heatedWc: true, permit: false, bestSeason: "all", cn: "喀什高台民居＆非遺土陶手作坊（含石級巷弄）", title: { zh: "高台民居＆親子土陶拉胚（含台階）", en: "Gaotai Old Quarter & Pottery (Has Steps)", th: "บ้านดินโบราณ & ปั้นดินเผาสำหรับเด็ก (มีขั้นบันได)" }, desc: { zh: "古土屋斜坡台階＋室內親子拉胚製陶（輪椅建議轉去平地絲路館 k10）。", en: "Clay lanes with steps + fun kids pottery indoors (use k10 for wheelchairs).", th: "ซอยบ้านดินโบราณมีขั้นบันได สนุกกับเวิร์กช็อปปั้นดินเผาในร่ม" } },
+      { id: "k9", hub: "kashgar", core: false, cat: "indoor", cny: 45, altM: 1290, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "艾提尕爾清真寺廣場＆喀什博物館（無障礙平地）", title: { zh: "艾提尕爾清真寺＆喀什博物館", en: "Id Kah Mosque & Kashgar Museum (Step-Free)", th: "มัสยิดอิดคาห์ & พิพิธภัณฑ์คัชการ์ (พื้นเรียบ)" }, desc: { zh: "唔上高原或輪椅長輩家庭最佳低海拔文化 Backup！全平層無障礙。", en: "Low-altitude step-free cultural backup right inside Kashgar city.", th: "ตัวเลือกสำรองในเมืองระดับต่ำ พื้นเรียบวีลแชร์เข้าสะดวก" } },
+      { id: "k10", hub: "kashgar", core: false, cat: "indoor", cny: 0, altM: 1290, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "喀什絲路恆溫手工藝展覽館（電梯無障礙）", title: { zh: "喀什絲路手工藝無障礙暖館", en: "Kashgar Silk Road Heated Craft Hall (Elevator)", th: "หอศิลป์หัตถกรรมคัชการ์ (มีลิฟต์/อบอุ่น)" }, desc: { zh: "全平地配升降電梯與暖氣洗手間，極適合輪椅長輩與小朋友睇維族花帽織錦。", en: "Flat indoor cultural market with elevators & heated restrooms for elders.", th: "อาคารในร่มมีลิฟต์และห้องน้ำอุ่น ชมงานผ้าไหมและหมวกอุยกูร์สบายๆ" } }
     ];
 
     // =========================================================
@@ -501,6 +526,18 @@
         visa: { zh: "✅ 日本護照享 30 日免簽（至2028）", en: "✅ 30-day visa-free through 2028", th: "✅ พาสปอร์ตญี่ปุ่นฟรีวีซ่า 30 วัน" },
         flights: [{ label: { zh: "國航 CA（東京→北京→烏魯木齊）", en: "Air China (TYO→PEK→URC)", th: "Air China (โตเกียว→ปักกิ่ง→อุรุมชี)" }, outNo: "CA926/CA1293", outDep: "09:30", outArr: "19:45", inNo: "CA1294/CA925", inDep: "09:00", inArr: "19:20", dur: "10.5h" }]
       },
+      { id: "LON", flag: "🇬🇧", code: "LHR", name: { zh: "英國倫敦", en: "London", th: "ลอนดอน" }, estCny: [4900, 8200],
+        visa: { zh: "✅ 英國護照享 30 日免簽（請核對最新通知）", en: "✅ UK/EU passports: check 30-day visa-free or TWOV", th: "✅ พาสปอร์ตสหราชอาณาจักร/ยุโรป: เช็กสิทธิ์ฟรีวีซ่า 30 วัน" },
+        flights: [{ label: { zh: "國航 CA / 南航 CZ（經北京或廣州）", en: "Air China / China Southern (1 Stop)", th: "Air China / China Southern (1 แวะพัก)" }, outNo: "CA938/CA1293", outDep: "17:40", outArr: "19:30", inNo: "CA1294/CA937", inDep: "08:40", inArr: "17:50", dur: "14h+" }]
+      },
+      { id: "SYD", flag: "🇦🇺", code: "SYD", name: { zh: "澳洲雪梨", en: "Sydney", th: "ซิดนีย์" }, estCny: [4500, 7600],
+        visa: { zh: "✅ 澳洲護照享 30 日單方面免簽至2028", en: "✅ Australian passport: 30-day visa-free entry", th: "✅ พาสปอร์ตออสเตรเลียฟรีวีซ่าจีน 30 วัน" },
+        flights: [{ label: { zh: "南航 CZ（雪梨→廣州→烏魯木齊）", en: "China Southern (SYD→CAN→URC)", th: "China Southern (SYD→กวางโจว→อุรุมชี)" }, outNo: "CZ326/CZ6886", outDep: "11:25", outArr: "21:40", inNo: "CZ6885/CZ325", inDep: "09:20", inArr: "20:50", dur: "15h+" }]
+      },
+      { id: "DXB", flag: "🇦🇪", code: "DXB", name: { zh: "阿聯酋杜拜", en: "Dubai", th: "ดูไบ" }, estCny: [3900, 6900],
+        visa: { zh: "✅ 阿聯酋等中東護照享免簽便利", en: "✅ UAE & GCC mutual visa-free / check rules", th: "✅ ฟรีวีซ่าจีน–ยูเออี (เช็กสิทธิ์ตามสัญชาติ)" },
+        flights: [{ label: { zh: "南航 CZ（杜拜→烏魯木齊直飛／轉機）", en: "China Southern (DXB→URC Direct/Stop)", th: "China Southern (ดูไบ→อุรุมชี บินตรง/ต่อเครื่อง)" }, outNo: "CZ6070", outDep: "20:30", outArr: "06:45", inNo: "CZ6069", inDep: "16:10", inArr: "20:40", dur: "6.5h Direct" }]
+      },
       { id: "CUSTOM", flag: "🌏", code: "INTL", name: { zh: "其他國家自訂", en: "Other Country", th: "ประเทศอื่น" }, estCny: [3500, 6500],
         visa: { zh: "ℹ️ 49國護照享30日免簽至2028年底，請核實最新政策", en: "ℹ️ 49 countries visa-free 30 days through 2028", th: "ℹ️ 49 ประเทศฟรีวีซ่า 30 วันถึงสิ้นปี 2028" },
         flights: [{ label: { zh: "自由輸入航班號與抵離時間", en: "Manual Flight Input", th: "กรอกเที่ยวบินเอง" }, outNo: "INTL-URC", outDep: "09:00", outArr: "18:00", inNo: "URC-INTL", inDep: "11:00", inArr: "20:30", dur: "10h+" }]
@@ -512,91 +549,269 @@
     // =========================================================
     const UI = {
       zh: {
-        brandTitle: "雪嶺杏花・新疆家族手帳 V2.0",
-        brandSub: "多酒店順路 × 早午晚 Multi-Task (HK$)",
-        backMap: "🗺️ 回地圖首頁",
+        brandTitle: "雪嶺杏花・新疆家族手帳 V2.1",
+        brandSub: "多酒店轉場 × Multi-Task 早午晚日程 (HK$)",
+        backMap: "🗺️ 返回地圖首頁",
         editPass: "✏️ 修改出發地・人數・個人資料",
-        resumeLast: "↩️ 返回上次行程畫面",
-        quickEdit: "⚙️ 重新輸入／修改個人資料",
-        restoredMsg: "👋 歡迎返嚟！已即時還原你上次離開前睇緊嘅畫面（右上角隨時可修改出發地與人數）",
-        elderOn: "A- 標準",
-        elderOff: "A+ 護眼大字",
-        exportBtn: "📸 匯出長圖",
-        step1: "1. 出發國與機票行情",
-        step2: "2. 每日多酒店轉場",
-        step3: "3. 人數日期與步調",
+        resumeLast: "↩️ 返回上次畫面",
+        quickEdit: "⚙️ 重新輸入出發地／人數",
+        restoredMsg: "👋 已為你打開上次瀏覽嘅頁面！隨時按右上角「修改出發地・人數」重新設定。",
+        elderOn: "A- 標準字體",
+        elderOff: "A+ 長輩大字",
+        exportBtn: "📸 匯出手帳長圖 / 列印",
+        step1: "1. 出發地與航班",
+        step2: "2. 逐晚多酒店轉場",
+        step3: "3. 人數與日期設定",
         next: "下一步 →",
         prev: "← 上一步",
-        genV2: "✨ 生成 V2.0 順路多酒店手帳！",
+        genV2: "✨ 生成／更新 V2.1 順路多酒店手帳！",
         morning: "🌅 上午時段 (09:30–13:00)",
         afternoon: "☀️ 下午時段 (14:00–18:30)",
         evening: "🌙 晚上時段 (19:00–22:00)",
-        addSpot: "➕ 選擇景點",
-        addFood: "🍽️ 選擇餐廳",
+        addSpot: "➕ 揀景點／備案",
+        addFood: "🍽️ 揀餐廳",
         replace: "✏️ 更換",
         remove: "移除",
-        lockDay: "🔓 未鎖定（會隨改動自動順路聯動）",
-        lockedDay: "🔒 已鎖定（保護今日唔被自動覆蓋）",
-        flightBufIn: "✈️ 航班抵埗緩衝時段（建議留空避免趕夜路塞車）",
-        flightBufOut: "✈️ 趕機出發緩衝時段（建議提早去機場免塞車）",
-        unlockSlot: "🔓 手動解鎖加項目",
-        changeHotel: "🏨 換酒店 / 手打自訂",
-        stayNight: "今晚下榻酒店：",
-        returnDayHotel: "✈️ 回程返屋企日（無需酒店）",
-        xjOffsetTip: "⏰ 新疆錯峰小貼士：當地日照比香港慢約 2 小時，建議 13:30 前食午飯、19:30 前入餐廳避開本地人晚市塞車高峰！",
-        loadEasy: "🌿 輕鬆悠閒（最啱長輩小朋友）",
-        loadGood: "✨ 剛好充實（地理順路流暢）",
-        loadHeavy: "🚦 今日拉車較長／略趕，建議減項或換近酒店 Backup 景點！",
-        driverCn: "俾司機睇中文名：",
-        alreadyAt: "✓ 已於 Day ",
-        alreadyEnd: " 安排",
-        budgetTitle: "💰 家族旅費預算小帳本（HK$）",
-        budgetSub: "已根據你揀嘅出發航班、每晚多酒店、交通同每日食玩自動估算，亦可直接修改實價！"
+        lockDay: "🔓 自動順路聯動 (會隨前日酒店調整)",
+        lockedDay: "🔒 已鎖定本日 (不受前日調整影響)",
+        flightBufIn: "✈️ 抵埗入境／取行李緩衝（避免塞車直奔景點）",
+        flightBufOut: "✈️ 回程赴機場緩衝時段（建議預留 3 小時）",
+        unlockSlot: "🔓 強制解鎖該時段",
+        changeHotel: "🏨 換酒店 / 手打酒店",
+        stayNight: "今晚入住酒店：",
+        returnDayHotel: "✈️ 回程返國日（不設住宿）",
+        xjOffsetTip: "⏰ 新疆時差錯峰貼士：日照比香港／北京慢約 2 小時，建議 13:30 前午飯、19:30 前晚飯避開塞車！",
+        loadEasy: "🌿 輕鬆慢活節奏（適合長輩與小朋友）",
+        loadGood: "✨ 順路均衡節奏（幾何順序連貫）",
+        loadHeavy: "🚦 車程較長／項目較多，建議將部分景點轉為鄰近 Backup 備案！",
+        driverCn: "給司機睇（中文）：",
+        alreadyAt: "✓ 已排於 Day ",
+        alreadyEnd: "",
+        budgetTitle: "💰 家族旅遊預算總表 (HK$)",
+        budgetSub: "按機票、各晚自訂多酒店、交通與每日活動自動計價，亦可即時改數！",
+        defaultTripName: "雪嶺杏花・新疆家族之旅",
+        selectOriginLbl: "選擇出發城市或國家（或手動自訂）：",
+        customOriginPh: "輸入出發城市（例如：多倫多 / 溫哥華 / 馬尼拉…）",
+        flightPresetsLbl: "推薦參考航班（點擊即套用，亦可手動微調）：",
+        outboundLbl: "去程航班（飛往烏魯木齊 URC）",
+        inboundLbl: "回程航班（離開新疆）",
+        flightNoPh: "航班號",
+        depLbl: "起飛",
+        arrLbl: "抵達",
+        multiHotelDesc: "先揀一條熱門轉場路線範本，再逐晚獨立微調或直接輸入你自己訂好嘅酒店名稱！",
+        nightWord: "Night",
+        nightsCountWord: "晚",
+        editShort: "✏️ 改",
+        adultsLbl: "🧑 成人 (Adults)",
+        kidsLbl: "🧒 小童 (Kids)",
+        seniorsLbl: "👴 長輩 (Seniors)",
+        roomsLbl: "🛏️ 房間數 (Rooms)",
+        startDateLbl: "出發日期",
+        endDateLbl: "回程日期",
+        carTitle: "🚙 4WD 雪胎當地包車",
+        carDesc: "極配合多酒店轉場、行李上車即走、隨時切換備案！",
+        railTitle: "🚄 雪都號軟臥＋高鐵",
+        railDesc: "烏市⇄阿勒泰夜臥暖氣火車＋高鐵直達吐魯番杏花園！",
+        tripTitleLbl: "手帳標題",
+        originSummaryArrow: "烏魯木齊 (URC)",
+        paxUnit: "人",
+        adultShort: "大",
+        kidShort: "小",
+        seniorShort: "長輩",
+        dayWord: "日",
+        nightShort: "夜",
+        notePh: "寫低家族小備忘、預約時間、長輩／小朋友／飲食敏感需要…",
+        pickerSpotTitle: "🗺️ 精準選擇景點 / Backup（由近到遠）",
+        pickerFoodTitle: "🍽️ 細分菜系＆忌口過濾選擇餐廳（由近到遠）",
+        pickerAnchorLbl: "📍 出發錨點：",
+        hotelPickerTitle: "酒店選擇 / 直接輸入自訂酒店",
+        hotelPickerSub: "換酒店後系統會自動按新地理位置聯動翌日順路行程！",
+        custHotelTitle: "✏️ 直接輸入自己訂咗嘅酒店（Custom Hotel）",
+        custHotelPh: "輸入酒店名稱（例：禾木某某山莊）",
+        custHotelPriceLbl: "每晚參考價 (CNY ¥)：",
+        custHotelApply: "✓ 套用自訂酒店",
+        featuredHotelTitle: "⭐ 或直接揀選精選新疆酒店：",
+        perNight: "/晚",
+        vaultTitle: "🎒 新疆全區景點＆無障礙 Backup 寶庫",
+        vaultSub: "按冰雪／花期／室內備案／無障礙或低海拔篩選，直接插去指定日子早午晚時段！",
+        foodLibTitle: "🐪 細分菜系＆忌口安心美食庫",
+        transportTitle: "🦢 交通攻略與出發必備清單",
+        transportDetails: "• <strong>4WD 雪胎當地包車</strong>：最配合多酒店轉場與隨時改去 Backup 景點。<br/>• <strong>雪都號軟臥＋蘭新高鐵</strong>：烏市⇄阿勒泰夜臥恆溫 22℃、烏市⇄吐魯番高鐵 1 小時。",
+        bgmTitle: "🎵 三合一療癒音樂盒 (BGM)",
+        bgmOfflineTitle: "① 離線治癒鋼琴八音盒 (Offline)",
+        bgmTrack1: "🌲 幽靈公主・雪山空靈氛圍",
+        bgmTrack2: "✨ Merry Christmas Mr. Lawrence・金沙夜色",
+        bgmYoutubeTitle: "② 正版原曲串流 (Official YouTube)",
+        bgmLocalTitle: "③ 匯入本機 MP3 / M4A",
+        bgmStop: "⏹ 停止",
+        bgmPaused: "已暫停",
+        exportModalTitle: "📸 匯出 V2.1 新疆手帳長圖與全行程列印",
+        exportModalSub: "動態高度防截斷！完整收錄早午晚 Multi-Task、多酒店與家族預算！",
+        printPdfBtnTxt: "🖨️ 列印整份行程 (PDF)",
+        pngBtnTxt: "⬇️ 下載手帳長圖 (PNG)",
+        perPersonLbl: "每位約",
+        flightsBoxTitle: "✈️ 國際／跨區機票",
+        hotelsBoxTitle: "🏨 各晚多酒店合計",
+        transBoxTitle: "🚙 / 🚄 當地交通",
+        diningBoxTitle: "🍜 美食預算 ＋ 🎫 景點門票",
+        basedOnDays: "已按目前全部 {N} 日行程項目實時加總",
+        filterAll: "全部",
+        filterSnow: "❄️ 冰雪藍冰",
+        filterBlossom: "🌸 3月杏花",
+        filterIndoor: "🏛️ 室內/Backup",
+        filterCulture: "🐪 古城/人文",
+        filterEasy: "♿ 無障礙/平路",
+        filterLowAlt: "⛰️ 低海拔(<2500m)",
+        dietAll: "全部餐廳",
+        dietHalal: "🕌 清真 Halal",
+        dietNoLamb: "🚫🐑 無羊/不食羊",
+        dietNoBeef: "🚫🐄 無牛",
+        dietVeg: "🥬 素食友善",
+        dietMild: "🌶️✕ 免辣小童",
+        dietNutFree: "🌰✕ 安心無堅果",
+        addPinBtn: "➕ 加入行程",
+        febBlossomWarn: "🌸 花期提示：此點主要3月下旬盛開，2月前往以雪景為主",
+        highAltWarn: "高海拔注意",
+        borderPassLbl: "🪪 需邊防證",
+        stairsWarnLbl: "⚠️ 含斜坡/階梯",
+        wheelchairOkLbl: "♿ 無障礙/電瓶車",
+        heatedWcLbl: "🚻 暖氣洗手間",
+        dietStickyHint: "目前飲食偏好篩選：",
+        noMatchMsg: "此篩選條件暫無吻合餐廳，請放寬條件試試～"
       },
       en: {
-        brandTitle: "Snow & Apricot · Xinjiang V2.0",
-        brandSub: "Multi-Hotel Routing × Multi-Task (HK$)",
+        brandTitle: "Snow & Apricot · Xinjiang Techo V2.1",
+        brandSub: "Multi-Hotel × Multi-Task Planner (HK$)",
         backMap: "🗺️ Map Home",
-        editPass: "✏️ Edit Origin · Pax · Profile",
-        resumeLast: "↩️ Back to Last Screen",
-        quickEdit: "⚙️ Edit Personal Setup",
-        restoredMsg: "👋 Welcome back! Resumed right where you left off (tap top-right anytime to edit origin or travelers)",
-        elderOn: "A- Normal",
-        elderOff: "A+ Large",
-        exportBtn: "📸 Export",
+        editPass: "✏️ Edit Origin · Group · Profile",
+        resumeLast: "↩️ Resume Last Page",
+        quickEdit: "⚙️ Edit Profile / Origin",
+        restoredMsg: "👋 Welcome back! Reopened your last viewed page. Tap top-right anytime to edit origin or travelers.",
+        elderOn: "A- Standard Text",
+        elderOff: "A+ Large Text",
+        exportBtn: "📸 Long Card / Print All",
         step1: "1. Origin & Flights",
-        step2: "2. Multi-Hotel Plan",
-        step3: "3. Family & Dates",
-        next: "Next →",
+        step2: "2. Multi-Night Hotels",
+        step3: "3. Group & Dates",
+        next: "Next Step →",
         prev: "← Back",
-        genV2: "✨ Generate V2.0 Smart Route Techo!",
+        genV2: "✨ Build / Update Smooth V2.1 Techo!",
         morning: "🌅 Morning (09:30–13:00)",
         afternoon: "☀️ Afternoon (14:00–18:30)",
         evening: "🌙 Evening (19:00–22:00)",
-        addSpot: "➕ Pick Spot",
-        addFood: "🍽️ Pick Dining",
-        replace: "✏️ Change",
+        addSpot: "➕ Add Spot / Backup",
+        addFood: "🍽️ Add Restaurant",
+        replace: "✏️ Swap",
         remove: "Remove",
-        lockDay: "🔓 Auto-Sync (updates smoothly on earlier edits)",
-        lockedDay: "🔒 Locked (protected from auto-ripple)",
-        flightBufIn: "✈️ Flight Arrival Buffer (kept free to avoid night traffic)",
-        flightBufOut: "✈️ Departure Airport Buffer (leave early to avoid traffic)",
-        unlockSlot: "🔓 Unlock Slot",
-        changeHotel: "🏨 Change / Type Hotel",
+        lockDay: "🔓 Auto-Sync (ripples with previous day)",
+        lockedDay: "🔒 Day Locked (protected from ripple)",
+        flightBufIn: "✈️ Flight Arrival Buffer (rest & baggage transfer)",
+        flightBufOut: "✈️ Departure Airport Buffer (leave 3h early)",
+        unlockSlot: "🔓 Unlock Slot Manually",
+        changeHotel: "🏨 Change / Custom Hotel",
         stayNight: "Tonight's Hotel:",
         returnDayHotel: "✈️ Departure Day (Homeward Bound)",
-        xjOffsetTip: "⏰ Xinjiang Time Tip: Daylight runs ~2 hrs behind HK/Beijing — dine before 13:30 & 19:30 to beat local rush-hour traffic!",
-        loadEasy: "🌿 Relaxed Pace (Great for Seniors & Kids)",
+        xjOffsetTip: "⏰ Xinjiang Time Tip: Daylight runs ~2 hrs behind Beijing time — dine before 13:30 & 19:30 to beat local rush-hour!",
+        loadEasy: "🌿 Relaxed Pace (Great for Seniors & Toddlers)",
         loadGood: "✨ Balanced & Smooth Geographic Flow",
-        loadHeavy: "🚦 Long winter drive / busy day — consider swapping to a nearby Backup spot!",
+        loadHeavy: "🚦 Long winter drive / packed day — try swapping to an indoor or nearby Backup spot!",
         driverCn: "Show Driver (CN):",
         alreadyAt: "✓ Planned on Day ",
         alreadyEnd: "",
         budgetTitle: "💰 Family Trip Budget Ledger (HK$)",
-        budgetSub: "Auto-calculated from flights, multi-night hotels, transport & scheduled meals/tickets. Editable anytime!"
+        budgetSub: "Auto-calculated from flights, multi-night hotels, transport & scheduled tasks. Editable anytime!",
+        defaultTripName: "Xinjiang Snow & Apricot Family Techo",
+        selectOriginLbl: "Choose your departure country/city (or type a custom origin):",
+        customOriginPh: "Type departure city (e.g., Toronto / Paris / Manila...)",
+        flightPresetsLbl: "Suggested Flight Presets (tap to apply, or edit times below):",
+        outboundLbl: "Outbound Flight (to Urumqi URC)",
+        inboundLbl: "Return Flight (Leaving Xinjiang)",
+        flightNoPh: "Flight No.",
+        depLbl: "Dep",
+        arrLbl: "Arr",
+        multiHotelDesc: "Pick a multi-hotel loop template below, then customize any night or type your own booked hotel!",
+        nightWord: "Night",
+        nightsCountWord: "Nights",
+        editShort: "✏️ Edit",
+        adultsLbl: "🧑 Adults",
+        kidsLbl: "🧒 Kids",
+        seniorsLbl: "👴 Seniors",
+        roomsLbl: "🛏️ Rooms",
+        startDateLbl: "Start Date",
+        endDateLbl: "End Date",
+        carTitle: "🚙 4WD Snow-Tire Private Charter",
+        carDesc: "Best for multi-hotel luggage hops, door-to-door elderly comfort & quick weather backups!",
+        railTitle: "🚄 Snow Sleeper Train + HSR",
+        railDesc: "Heated overnight Altay sleeper + 1-hour HSR straight to Turpan apricot orchards!",
+        tripTitleLbl: "Journal Title",
+        originSummaryArrow: "Urumqi (URC)",
+        paxUnit: "Pax",
+        adultShort: "A",
+        kidShort: "K",
+        seniorShort: "S",
+        dayWord: "D",
+        nightShort: "N",
+        notePh: "Add family notes, dietary alerts, stroller/wheelchair needs, or booking times...",
+        pickerSpotTitle: "🗺️ Pick Attraction / Backup (Sorted Nearest → Farthest)",
+        pickerFoodTitle: "🍽️ Pick Restaurant w/ Dietary Filters (Nearest → Farthest)",
+        pickerAnchorLbl: "📍 Hotel Anchor:",
+        hotelPickerTitle: "Select or Type Custom Hotel",
+        hotelPickerSub: "Changing a hotel automatically updates next day's geographic flow!",
+        custHotelTitle: "✏️ Type Your Already-Booked Hotel (Custom)",
+        custHotelPh: "Hotel name (e.g., Hemu Cozy Timber Lodge)",
+        custHotelPriceLbl: "Est. Nightly Rate (CNY ¥):",
+        custHotelApply: "✓ Apply Custom Hotel",
+        featuredHotelTitle: "⭐ Or pick from curated Xinjiang hotels:",
+        perNight: "/night",
+        vaultTitle: "🎒 Xinjiang Attractions & Accessible Backup Vault",
+        vaultSub: "Filter Snow, Mar Blossoms, Indoor Backups, Wheelchair/Easy-Walk & Low Altitude — pin directly to any slot!",
+        foodLibTitle: "🐪 Xinjiang Culinary & Dietary-Safe Guide",
+        transportTitle: "🦢 Transport Strategy & Pre-Trip Checklist",
+        transportDetails: "• <strong>4WD Snow-Tire Charter</strong>: Ideal for multi-hotel luggage moves and instant snowstorm backups.<br/>• <strong>Snow Sleeper + High-Speed Rail</strong>: Warm 22°C overnight sleeper (URC⇄Altay) & 1h HSR (URC⇄Turpan).",
+        bgmTitle: "🎵 3-in-1 Healing Music Box (BGM)",
+        bgmOfflineTitle: "① Offline Gentle Synth Music Box",
+        bgmTrack1: "🌲 Princess Mononoke · Alpine Vibe",
+        bgmTrack2: "✨ Merry Christmas Mr. Lawrence · Night Piano",
+        bgmYoutubeTitle: "② Official Streams (YouTube)",
+        bgmLocalTitle: "③ Play Local MP3 / M4A File",
+        bgmStop: "⏹ Stop",
+        bgmPaused: "Paused",
+        exportModalTitle: "📸 Export Dynamic Techo Card & Full-Trip PDF",
+        exportModalSub: "Dynamic card height never clips multi-task lists! Print outputs every day of your trip.",
+        printPdfBtnTxt: "🖨️ Print Full Trip (PDF)",
+        pngBtnTxt: "⬇️ Download Long PNG",
+        perPersonLbl: "Per Person ≈",
+        flightsBoxTitle: "✈️ Flights",
+        hotelsBoxTitle: "🏨 Multi-Night Hotels",
+        transBoxTitle: "🚙 / 🚄 Local Transport",
+        diningBoxTitle: "🍜 Dining & 🎫 Attractions",
+        basedOnDays: "Calculated across all {N} scheduled days",
+        filterAll: "All",
+        filterSnow: "❄️ Snow & Ice",
+        filterBlossom: "🌸 Mar Blossoms",
+        filterIndoor: "🏛️ Indoor Backup",
+        filterCulture: "🐪 Old Town/Culture",
+        filterEasy: "♿ Step-Free/Easy",
+        filterLowAlt: "⛰️ Low Alt (<2500m)",
+        dietAll: "All Dining",
+        dietHalal: "🕌 Halal",
+        dietNoLamb: "🚫🐑 No Lamb",
+        dietNoBeef: "🚫🐄 No Beef",
+        dietVeg: "🥬 Veg-Friendly",
+        dietMild: "🌶️✕ Kids Mild",
+        dietNutFree: "🌰✕ Nut-Safe",
+        addPinBtn: "➕ Pin to Day",
+        febBlossomWarn: "🌸 Seasonal Tip: Blooms peak late March; Feb visits feature snowscapes",
+        highAltWarn: "High Alt",
+        borderPassLbl: "🪪 Border Pass Req.",
+        stairsWarnLbl: "⚠️ Stairs/Slopes",
+        wheelchairOkLbl: "♿ Accessible/Shuttle",
+        heatedWcLbl: "🚻 Heated WC",
+        dietStickyHint: "Active dietary filters:",
+        noMatchMsg: "No restaurants match all active dietary filters — try unchecking one."
       },
       th: {
-        brandTitle: "หิมะสีฟ้า & แอปริคอต · ซินเจียง V2.0",
+        brandTitle: "หิมะสีฟ้า & แอปริคอต · ซินเจียง V2.1",
         brandSub: "เปลี่ยนโรงแรมหลายคืน × Multi-Task (บาท ฿)",
         backMap: "🗺️ หน้าแผนที่",
         editPass: "✏️ แก้ไขต้นทาง・จำนวนคน・ข้อมูล",
@@ -605,24 +820,24 @@
         restoredMsg: "👋 ยินดีต้อนรับกลับ! เปิดหน้าล่าสุดที่คุณดูค้างไว้ให้ทันที (กดปุ่มมุมขวาบนเพื่อแก้ต้นทางหรือจำนวนคนได้ตลอด)",
         elderOn: "A- ปกติ",
         elderOff: "A+ ตัวใหญ่",
-        exportBtn: "📸 ภาพยาว",
+        exportBtn: "📸 ภาพยาว / พิมพ์ทั้งหมด",
         step1: "1. ต้นทางและเที่ยวบิน",
         step2: "2. เลือกโรงแรมแต่ละคืน",
         step3: "3. สมาชิกและวันเดินทาง",
         next: "ถัดไป →",
         prev: "← ย้อนกลับ",
-        genV2: "✨ สร้างไดอารี่ซินเจียง V2.0 เส้นทางลื่นไหล!",
+        genV2: "✨ สร้างไดอารี่ซินเจียง V2.1 เส้นทางลื่นไหล!",
         morning: "🌅 ช่วงเช้า (09:30–13:00)",
         afternoon: "☀️ ช่วงบ่าย (14:00–18:30)",
         evening: "🌙 ช่วงเย็น/ค่ำ (19:00–22:00)",
-        addSpot: "➕ เลือกที่เที่ยว",
+        addSpot: "➕ เลือกที่เที่ยว / Backup",
         addFood: "🍽️ เลือกร้านอาหาร",
         replace: "✏️ เปลี่ยน",
         remove: "ลบ",
         lockDay: "🔓 ซิงก์อัตโนมัติ (ปรับตามวันก่อนหน้า)",
         lockedDay: "🔒 ล็อกวันนี้ไว้ (ไม่ปรับทับอัตโนมัติ)",
         flightBufIn: "✈️ เผื่อเวลารับกระเป๋า/เดินทางจากสนามบิน (เลี่ยงรถติดตอนค่ำ)",
-        flightBufOut: "✈️ เผื่อเวลาเดินทางไปสนามบินขากลับ (เลี่ยงรถติด)",
+        flightBufOut: "✈️ เผื่อเวลาเดินทางไปสนามบินขากลับ (แนะนำเผื่อ 3 ชม.)",
         unlockSlot: "🔓 ปลดล็อกเพื่อเพิ่มรายการ",
         changeHotel: "🏨 เปลี่ยน / พิมพ์ชื่อโรงแรมเอง",
         stayNight: "โรงแรมคืนนี้:",
@@ -630,12 +845,101 @@
         xjOffsetTip: "⏰ เคล็ดลับเวลาซินเจียง: แดดช้ากว่าเวลาปักกิ่ง ~2 ชม. แนะนำทานมื้อเที่ยงก่อน 13:30 และมื้อเย็นก่อน 19:30 เพื่อเลี่ยงรถติด!",
         loadEasy: "🌿 สบายๆ ชิลล์มาก (เหมาะผู้สูงอายุและเด็ก)",
         loadGood: "✨ กำลังดี เส้นทางเรียงลำดับลื่นไหล",
-        loadHeavy: "🚦 วันนี้นั่งรถนานหรือแน่นไปหน่อย แนะนำเปลี่ยนเป็นจุด Backup ใกล้โรงแรม!",
+        loadHeavy: "🚦 วันนี้นั่งรถนานหรือแน่นไปหน่อย แนะนำเปลี่ยนเป็นจุด Backup ในร่มหรือใกล้โรงแรม!",
         driverCn: "ชื่อจีนให้คนขับดู:",
         alreadyAt: "✓ อยู่ใน Day ",
         alreadyEnd: " แล้ว",
         budgetTitle: "💰 สมุดคำนวณงบครอบครัว (เงินบาท ฿)",
-        budgetSub: "คำนวณอัตโนมัติจากตั๋วเครื่องบิน โรงแรมทุกคืน รถเหมา และอาหาร/ค่าเข้า (แก้ไขราคาจริงเองได้!)"
+        budgetSub: "คำนวณอัตโนมัติจากตั๋วเครื่องบิน โรงแรมทุกคืน รถเหมา และอาหาร/ค่าเข้า (แก้ไขราคาจริงเองได้!)",
+        defaultTripName: "สมุดบันทึกครอบครัวซินเจียง ก.พ.–มี.ค.",
+        selectOriginLbl: "เลือกเมือง/ประเทศต้นทาง (หรือกรอกเมืองเอง):",
+        customOriginPh: "กรอกเมืองต้นทาง (เช่น เชียงใหม่ / ภูเก็ต / โซล...)",
+        flightPresetsLbl: "ตัวอย่างเที่ยวบินแนะนำ (กดเลือกแล้วปรับเวลาด้านล่างได้):",
+        outboundLbl: "เที่ยวบินขาไป (ถึงอุรุมชี URC)",
+        inboundLbl: "เที่ยวบินขากลับ (ออกจากซินเจียง)",
+        flightNoPh: "รหัสเที่ยวบิน",
+        depLbl: "ออก",
+        arrLbl: "ถึง",
+        multiHotelDesc: "เลือกเส้นทางยอดนิยมด้านล่าง แล้วปรับแก้โรงแรมรายคืนหรือพิมพ์ชื่อโรงแรมที่จองเองได้ทันที!",
+        nightWord: "คืนที่",
+        nightsCountWord: "คืน",
+        editShort: "✏️ แก้ไข",
+        adultsLbl: "🧑 ผู้ใหญ่ (Adults)",
+        kidsLbl: "🧒 เด็ก (Kids)",
+        seniorsLbl: "👴 ผู้สูงอายุ (Seniors)",
+        roomsLbl: "🛏️ จำนวนห้องพัก",
+        startDateLbl: "วันเดินทางไป",
+        endDateLbl: "วันเดินทางกลับ",
+        carTitle: "🚙 รถเหมายางหิมะ 4WD พร้อมคนขับ",
+        carDesc: "สะดวกสุดสำหรับย้ายโรงแรมหลายคืน ขนกระเป๋า และเปลี่ยนแผน Backup หน้างาน!",
+        railTitle: "🚄 รถไฟตู้นอนหิมะ + รถไฟความเร็วสูง",
+        railDesc: "ตู้นอนอุ่นไปอัลไต + รถไฟความเร็วสูง 1 ชม. ถึงทุ่งดอกแอปริคอตถูลู่ฟาน!",
+        tripTitleLbl: "ชื่อสมุดทริป",
+        originSummaryArrow: "อุรุมชี (URC)",
+        paxUnit: "ท่าน",
+        adultShort: "ผู้ใหญ่",
+        kidShort: "เด็ก",
+        seniorShort: "ผู้สูงวัย",
+        dayWord: "วัน",
+        nightShort: "คืน",
+        notePh: "จดบันทึกครอบครัว เช่น แพ้ถั่ว ไม่ทานเนื้อแกะ เวลาจองรถ หรือความต้องการผู้สูงอายุ...",
+        pickerSpotTitle: "🗺️ เลือกที่เที่ยว / Backup (เรียงจากใกล้ → ไกล)",
+        pickerFoodTitle: "🍽️ เลือกร้านอาหารตามหมวด & ข้อจำกัดอาหาร",
+        pickerAnchorLbl: "📍 จุดอ้างอิงโรงแรม:",
+        hotelPickerTitle: "เลือกโรงแรม / พิมพ์ชื่อโรงแรมเอง",
+        hotelPickerSub: "เมื่อเปลี่ยนโรงแรม ระบบจะอัปเดตเส้นทางวันถัดไปให้อัตโนมัติ!",
+        custHotelTitle: "✏️ พิมพ์ชื่อโรงแรมที่จองเอง (Custom Hotel)",
+        custHotelPh: "กรอกชื่อโรงแรม (เช่น กระท่อมไม้เหอมู่)",
+        custHotelPriceLbl: "ราคาอ้างอิง/คืน (CNY ¥):",
+        custHotelApply: "✓ ใช้โรงแรมนี้",
+        featuredHotelTitle: "⭐ หรือเลือกจากโรงแรมแนะนำในซินเจียง:",
+        perNight: "/คืน",
+        vaultTitle: "🎒 คลังที่เที่ยว & จุด Backup ทั่วซินเจียง",
+        vaultSub: "กรองหิมะ/ดอกแอปริคอต/ในร่ม/วีลแชร์/ความสูงต่ำ แล้วใส่ลงตารางวันและช่วงเวลาที่ต้องการได้ทันที!",
+        foodLibTitle: "🐪 คลังร้านอาหารท้องถิ่น & กรองตามข้อจำกัด",
+        transportTitle: "🦢 คู่มือเดินทาง & เช็กลิสต์เตรียมตัวก่อนบิน",
+        transportDetails: "• <strong>รถเหมายางหิมะ 4WD</strong>: คล่องตัวสูงสุดสำหรับเปลี่ยนโรงแรมทุกคืนและปรับจุด Backup หน้างาน<br/>• <strong>รถไฟตู้นอน + ความเร็วสูง</strong>: ตู้นอนอุ่น 22°C ไปอัลไต & รถไฟ 1 ชม. ไปถูลู่ฟาน",
+        bgmTitle: "🎵 กล่องดนตรีบำบัด 3-in-1 (BGM)",
+        bgmOfflineTitle: "① เสียงเปียโนสังเคราะห์ (เล่นออฟไลน์ได้)",
+        bgmTrack1: "🌲 Princess Mononoke · ฟีลภูเขาหิมะ",
+        bgmTrack2: "✨ Merry Christmas Mr. Lawrence · เปียโนยามค่ำ",
+        bgmYoutubeTitle: "② ฟังต้นฉบับถูกลิขสิทธิ์ (YouTube)",
+        bgmLocalTitle: "③ เปิดไฟล์ MP3 / M4A ในเครื่อง",
+        bgmStop: "⏹ หยุด",
+        bgmPaused: "หยุดชั่วคราว",
+        exportModalTitle: "📸 ส่งออกภาพยาวไดอารี่ V2.1 & พิมพ์ทั้งทริป",
+        exportModalSub: "ปรับความสูงอัตโนมัติไม่ตัดข้อความ! ครบทั้งตาราง Multi-Task โรงแรม และงบประมาณ",
+        printPdfBtnTxt: "🖨️ พิมพ์ทั้งทริป (PDF)",
+        pngBtnTxt: "⬇️ ดาวน์โหลดภาพ PNG",
+        perPersonLbl: "เฉลี่ย/คน ≈",
+        flightsBoxTitle: "✈️ ตั๋วเครื่องบินไป-กลับ",
+        hotelsBoxTitle: "🏨 รวมโรงแรมทุกคืน",
+        transBoxTitle: "🚙 / 🚄 เดินทางในพื้นที่",
+        diningBoxTitle: "🍜 อาหาร & 🎫 ค่าเข้าสถานที่",
+        basedOnDays: "คำนวณจากแผนจริงทั้งหมด {N} วัน",
+        filterAll: "ทั้งหมด",
+        filterSnow: "❄️ หิมะ/น้ำแข็ง",
+        filterBlossom: "🌸 ดอกไม้ มี.ค.",
+        filterIndoor: "🏛️ ในร่ม/Backup",
+        filterCulture: "🐪 เมืองเก่า/วัฒนธรรม",
+        filterEasy: "♿ ทางเรียบ/วีลแชร์",
+        filterLowAlt: "⛰️ ที่ต่ำ (<2500ม.)",
+        dietAll: "ร้านทั้งหมด",
+        dietHalal: "🕌 ฮาลาล (Halal)",
+        dietNoLamb: "🚫🐑 ไม่ทานแกะ",
+        dietNoBeef: "🚫🐄 ไม่ทานวัว",
+        dietVeg: "🥬 มังสวิรัติ/วีแกน",
+        dietMild: "🌶️✕ เด็ก/ไม่เผ็ด",
+        dietNutFree: "🌰✕ ไร้ถั่ว (Nut-Safe)",
+        addPinBtn: "➕ ใส่ลงวัน",
+        febBlossomWarn: "🌸 เคล็ดลับฤดูกาล: ดอกไม้บานพีคปลาย มี.ค. (ก.พ. จะเน้นวิวหิมะ)",
+        highAltWarn: "ความสูง",
+        borderPassLbl: "🪪 ต้องมีใบผ่านแดน",
+        stairsWarnLbl: "⚠️ มีบันได/ทางลาด",
+        wheelchairOkLbl: "♿ วีลแชร์/รถกอล์ฟ",
+        heatedWcLbl: "🚻 ห้องน้ำอุ่น",
+        dietStickyHint: "ตัวกรองอาหารที่เลือกอยู่:",
+        noMatchMsg: "ไม่พบร้านที่ตรงกับทุกเงื่อนไข ลองปลดตัวกรองบางข้อดูนะคะ"
       }
     };
 
@@ -671,6 +975,7 @@
       selectedDayIdx: 0,
       vaultFilter: "all",
       foodLibFilter: "all",
+      dietaryPrefs: { halal: false, noLamb: false, noBeef: false, vegFriendly: false, mild: false, nutFreeOption: false },
       elderMode: false,
       dayPlans: [], // [{ hotel: {...}, locked: false, unlockedBuf: {}, slots: { morning:[], afternoon:[], evening:[] }, note: "" }]
       checklist: {}
@@ -712,7 +1017,49 @@
 
     function t(k) { return UI[state.lang][k] || UI.zh[k] || k; }
     function loc(o) { return typeof o === "string" ? o : (o[state.lang] || o.zh); }
+    function getOriginDisplay() {
+      const o = ORIGINS.find(x => x.id === state.originId) || ORIGINS[0];
+      const lbl = (state.originId === "CUSTOM" && state.customOrigin && state.customOrigin.trim())
+        ? state.customOrigin.trim()
+        : loc(o.name);
+      const code = (state.originId === "CUSTOM" && state.customOrigin && state.customOrigin.trim())
+        ? state.customOrigin.trim().slice(0, 14)
+        : o.code;
+      return { flag: o.flag, label: lbl, code, originObj: o };
+    }
     function mapsUrl(q) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`; }
+    function matchesDietary(f) {
+      const dp = state.dietaryPrefs || {};
+      if (dp.halal && !f.halal) return false;
+      if (dp.noLamb && !f.noLamb) return false;
+      if (dp.noBeef && !f.noBeef) return false;
+      if (dp.vegFriendly && !f.vegFriendly) return false;
+      if (dp.mild && !f.mild) return false;
+      if (dp.nutFreeOption && !f.nutFreeOption) return false;
+      return true;
+    }
+    function renderSpotBadges(s, dayIso) {
+      const chips = [];
+      if (s.altM >= 3000) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#FFF0E2] text-[#A24E18]">⛰️ ${t("highAltWarn")} ${s.altM}m</span>`);
+      if (s.permit) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#FEF3C7] text-[#92400E]">${t("borderPassLbl")}</span>`);
+      if (s.wheelchair) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#E3F5EC] text-[#246141]">${t("wheelchairOkLbl")}</span>`);
+      else if (!s.easyWalk) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#FCE8F0] text-[#9E3563]">${t("stairsWarnLbl")}</span>`);
+      if (s.heatedWc) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#EEF6FE] text-[#325A82]">${t("heatedWcLbl")}</span>`);
+      if (dayIso && dayIso < "2027-03-01" && s.bestSeason === "blossom") {
+        chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#FFF0F6] text-[#B1396D] border border-[#F5C5DA]">${t("febBlossomWarn")}</span>`);
+      }
+      return chips.length ? `<div class="flex flex-wrap gap-1 mt-1 text-[11px] font-extrabold">${chips.join("")}</div>` : "";
+    }
+    function renderFoodBadges(f) {
+      const chips = [];
+      if (f.halal) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#E3F5EC] text-[#246141]">🕌 Halal</span>`);
+      if (f.noLamb) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#EEF6FE] text-[#325A82]">🚫🐑 No-Lamb</span>`);
+      if (f.noBeef) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#F2ECFE] text-[#5B4188]">🚫🐄 No-Beef</span>`);
+      if (f.vegFriendly) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#E9F7EF] text-[#1E6B43]">🥬 Veg</span>`);
+      if (f.allergen) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#FEE2E2] text-[#991B1B]">⚠️🌰 ${loc(f.allergen)}</span>`);
+      else if (f.nutFreeOption) chips.push(`<span class="px-2 py-0.5 rounded-full bg-[#F5F8FB] text-[#4E607D]">🌰✕ Nut-Safe</span>`);
+      return `<div class="flex flex-wrap gap-1 mt-1 text-[11px] font-extrabold">${chips.join("")}</div>`;
+    }
 
     function getTripDays() {
       const s = new Date(state.startDate + "T00:00:00");
@@ -825,7 +1172,9 @@
     }
 
     function pickBestFood(targetHub, usedSet, preferredCats = []) {
-      const candidates = RESTAURANTS
+      const prefPool = RESTAURANTS.filter(matchesDietary);
+      const sourcePool = prefPool.length > 0 ? prefPool : RESTAURANTS;
+      const candidates = sourcePool
         .filter(f => !usedSet.has(f.id))
         .map(f => {
           const dist = getDriveHours(targetHub, f.hub);
@@ -834,7 +1183,7 @@
         })
         .sort((a, b) => a.score - b.score);
       if (candidates[0]) return candidates[0].f;
-      return RESTAURANTS.slice().sort((a, b) => getDriveHours(targetHub, a.hub) - getDriveHours(targetHub, b.hub))[0];
+      return sourcePool.slice().sort((a, b) => getDriveHours(targetHub, a.hub) - getDriveHours(targetHub, b.hub))[0];
     }
 
     // 為指定日子生成順路早・午・晚排程
@@ -986,7 +1335,7 @@
     function computeBudget() {
       const fx = FX[state.lang];
       const pax = state.adults + state.kids + state.seniors;
-      const origin = ORIGINS.find(o => o.id === state.originId) || ORIGINS[0];
+      const od = getOriginDisplay();
       const defaultFlightPerPaxCur = Math.round(((origin.estCny[0] + origin.estCny[1]) / 2) * fx.rate);
       const flightPerPaxCur = state.customFlightPricePerPaxCur !== null ? Number(state.customFlightPricePerPaxCur) : defaultFlightPerPaxCur;
       const flightTotalCur = flightPerPaxCur * pax;
@@ -1037,16 +1386,29 @@
       document.getElementById("elderToggleBtn").textContent = state.elderMode ? t("elderOn") : t("elderOff");
       document.getElementById("openExportBtn").textContent = t("exportBtn");
 
-      const origin = ORIGINS.find(o => o.id === state.originId) || ORIGINS[0];
-      const oLabel = state.originId === "CUSTOM" && state.customOrigin ? state.customOrigin : `${origin.flag} ${loc(origin.name)}`;
+      const od = getOriginDisplay();
       const paxTotal = state.adults + state.kids + state.seniors;
       const daysLen = getTripDays().length;
       const profileTxt = state.lang === "th"
-        ? `👤 ข้อมูลทริปของคุณ：${oLabel} → อุรุมชี (URC) ｜ ${paxTotal} ท่าน (${state.adults}ผู้ใหญ่ ${state.kids}เด็ก ${state.seniors}ผู้สูงอายุ) ｜ ${daysLen} วัน`
+        ? `👤 ข้อมูลปัจจุบัน: ${od.label} → ${t("originSummaryArrow")} ｜ ${paxTotal} ${t("paxUnit")} (${t("adultShort")} ${state.adults} · ${t("kidShort")} ${state.kids} · ${t("seniorShort")} ${state.seniors}) ｜ ${daysLen} ${t("dayWord")} ${Math.max(0, daysLen - 1)} ${t("nightShort")}`
         : state.lang === "en"
-        ? `👤 Your Profile: ${oLabel} → URC ｜ ${paxTotal} Pax (${state.adults}A ${state.kids}K ${state.seniors}S) ｜ ${daysLen}D (${state.startDate})`
-        : `👤 目前個人設定：${oLabel} → 烏魯木齊 (URC) ｜ 共 ${paxTotal} 人（${state.adults}大 ${state.kids}小 ${state.seniors}長輩）｜ ${daysLen}日${Math.max(0, daysLen - 1)}夜`;
+        ? `👤 Active Profile: ${od.label} → ${t("originSummaryArrow")} ｜ ${paxTotal} ${t("paxUnit")} (${state.adults}A ${state.kids}K ${state.seniors}S) ｜ ${daysLen}D${Math.max(0, daysLen - 1)}N`
+        : `👤 目前個人設定：${od.label} → ${t("originSummaryArrow")} ｜ 共 ${paxTotal} 人（${state.adults}大 ${state.kids}小 ${state.seniors}長輩）｜ ${daysLen}日${Math.max(0, daysLen - 1)}夜`;
       document.getElementById("quickProfileText").textContent = profileTxt;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt("bgmPanelTitle", t("bgmTitle"));
+      setTxt("bgmOfflineLabel", t("bgmOfflineTitle"));
+      setTxt("playTrackMononoke", t("bgmTrack1"));
+      setTxt("playTrackSakamoto", t("bgmTrack2"));
+      setTxt("bgmYoutubeLabel", t("bgmYoutubeTitle"));
+      setTxt("bgmLocalLabel", t("bgmLocalTitle"));
+      setTxt("stopAudioBtn", t("bgmStop"));
+      const bgmSt = document.getElementById("bgmStatusText");
+      if (bgmSt && (bgmSt.textContent === "Paused" || bgmSt.textContent === "已暫停" || bgmSt.textContent === "หยุดชั่วคราว")) bgmSt.textContent = t("bgmPaused");
+      setTxt("exportModalTitle", t("exportModalTitle"));
+      setTxt("exportModalSub", t("exportModalSub"));
+      setTxt("downloadPngBtn", t("pngBtnTxt"));
+      setTxt("printPdfBtn", t("printPdfBtnTxt"));
 
       document.querySelectorAll(".lang-switch").forEach(btn => {
         const active = btn.dataset.setlang === state.lang;
@@ -1118,8 +1480,9 @@
         <!-- STEP 1: 出發國家＋機票行情選擇（或手動輸入） -->
         <div class="${state.step===1 ? '' : 'hidden'} pumpkin-blossom p-5 sm:p-6 space-y-5">
           <div>
-            <h2 class="text-lg font-extrabold text-[#334059] mb-2">🌍 ${t("step1")}</h2>
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <h2 class="text-lg font-extrabold text-[#334059]">🌍 ${t("step1")}</h2>
+            <p class="text-xs font-bold text-[#6E7C96] mb-2">${t("selectOriginLbl")}</p>
+            <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
               ${ORIGINS.map(o => `
                 <button type="button" data-origin="${o.id}" class="origin-btn p-2.5 rounded-2xl border-2 text-left cursor-pointer ${state.originId===o.id ? 'bg-[#FFF3F8] border-[#EC9BC0]' : 'bg-white border-[#E4EDF7]'}">
                   <div class="font-extrabold text-sm">${o.flag} ${loc(o.name)}</div>
@@ -1127,7 +1490,7 @@
                 </button>
               `).join("")}
             </div>
-            ${state.originId === "CUSTOM" ? `<input id="customOriginInput" type="text" value="${state.customOrigin}" placeholder="Sydney / London / Seoul..." class="mt-2.5 w-full px-3.5 py-2 rounded-2xl bg-white border-2 border-[#F5C5DA] text-xs font-bold" />` : ''}
+            ${state.originId === "CUSTOM" ? `<input id="customOriginInput" type="text" value="${state.customOrigin}" placeholder="${t("customOriginPh")}" class="mt-2.5 w-full px-3.5 py-2 rounded-2xl bg-white border-2 border-[#F5C5DA] text-xs font-bold" />` : ''}
           </div>
 
           <div class="p-4 rounded-3xl bg-[#F4FAFF] border-2 border-[#D4E6F8] space-y-2.5 text-xs">
@@ -1135,6 +1498,7 @@
               <span class="font-extrabold text-[#325A82]">${loc(origin.visa)}</span>
               <span class="px-2.5 py-1 rounded-full bg-white border border-[#C9E1F6] font-extrabold text-[#944466]">✈️ ${fmtRange(origin.estCny[0], origin.estCny[1])}</span>
             </div>
+            <div class="text-[11px] font-bold text-[#6E7C96]">${t("flightPresetsLbl")}</div>
             <div class="space-y-2">
               ${origin.flights.map((fl, idx) => `
                 <div class="p-2.5 rounded-2xl bg-white border-2 ${state.selectedFlightIdx===idx ? 'border-[#8CC3F0]' : 'border-[#E2EDF7]'} flex flex-wrap items-center justify-between gap-2">
@@ -1143,7 +1507,7 @@
                     <div class="text-[#697690]">🛫 ${fl.outNo} (${fl.outDep}–${fl.outArr}) ｜ 🛬 ${fl.inNo} (${fl.inDep}–${fl.inArr})</div>
                   </div>
                   <button type="button" data-fl="${idx}" class="fl-btn px-3 py-1 rounded-full font-extrabold cursor-pointer ${state.selectedFlightIdx===idx ? 'bg-[#8CC3F0] text-white' : 'bg-[#EEF6FE] text-[#325A82]'}">
-                    ${state.selectedFlightIdx===idx ? '✓' : 'Apply'}
+                    ${state.selectedFlightIdx===idx ? '✓' : (state.lang==="th" ? "เลือก" : state.lang==="zh" ? "套用" : "Apply")}
                   </button>
                 </div>
               `).join("")}
@@ -1153,19 +1517,19 @@
           <!-- 手動直接輸入航班號、時間與實價 -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <div class="p-3.5 rounded-2xl bg-white border-2 border-[#D4E6F8] space-y-2">
-              <div class="font-extrabold text-[#325A82]">🛫 Outbound (→ URC)</div>
-              <input id="outFlightNo" type="text" value="${state.outFlightNo}" class="w-full px-3 py-1.5 rounded-xl bg-[#F8FBFF] border border-[#CFE2F4] font-bold" />
+              <div class="font-extrabold text-[#325A82]">🛫 ${t("outboundLbl")}</div>
+              <input id="outFlightNo" type="text" value="${state.outFlightNo}" placeholder="${t("flightNoPh")}" class="w-full px-3 py-1.5 rounded-xl bg-[#F8FBFF] border border-[#CFE2F4] font-bold" />
               <div class="grid grid-cols-2 gap-2">
-                <label>Dep <input id="outDepTime" type="time" value="${state.outDepTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#CFE2F4] font-bold" /></label>
-                <label>Arr <input id="outArrTime" type="time" value="${state.outArrTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#CFE2F4] font-bold" /></label>
+                <label>${t("depLbl")} <input id="outDepTime" type="time" value="${state.outDepTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#CFE2F4] font-bold" /></label>
+                <label>${t("arrLbl")} <input id="outArrTime" type="time" value="${state.outArrTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#CFE2F4] font-bold" /></label>
               </div>
             </div>
             <div class="p-3.5 rounded-2xl bg-white border-2 border-[#F5D0E0] space-y-2">
-              <div class="font-extrabold text-[#944466]">🛬 Return (URC → Home)</div>
-              <input id="inFlightNo" type="text" value="${state.inFlightNo}" class="w-full px-3 py-1.5 rounded-xl bg-[#FFF9FC] border border-[#F2C7DA] font-bold" />
+              <div class="font-extrabold text-[#944466]">🛬 ${t("inboundLbl")}</div>
+              <input id="inFlightNo" type="text" value="${state.inFlightNo}" placeholder="${t("flightNoPh")}" class="w-full px-3 py-1.5 rounded-xl bg-[#FFF9FC] border border-[#F2C7DA] font-bold" />
               <div class="grid grid-cols-2 gap-2">
-                <label>Dep <input id="inDepTime" type="time" value="${state.inDepTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#F2C7DA] font-bold" /></label>
-                <label>Arr <input id="inArrTime" type="time" value="${state.inArrTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#F2C7DA] font-bold" /></label>
+                <label>${t("depLbl")} <input id="inDepTime" type="time" value="${state.inDepTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#F2C7DA] font-bold" /></label>
+                <label>${t("arrLbl")} <input id="inArrTime" type="time" value="${state.inArrTime}" class="mt-0.5 w-full px-2 py-1 rounded-xl border border-[#F2C7DA] font-bold" /></label>
               </div>
             </div>
           </div>
@@ -1179,7 +1543,7 @@
         <div class="${state.step===2 ? '' : 'hidden'} pumpkin-ice p-5 sm:p-6 space-y-5">
           <div>
             <h2 class="text-lg font-extrabold text-[#334059] mb-1">🏨 ${t("step2")}</h2>
-            <p class="text-xs text-[#6B7994] mb-3">${state.lang==="th" ? "เลือกเส้นทางโรงแรมยอดนิยมด้านล่าง แล้วกดเปลี่ยนหรือพิมพ์ชื่อโรงแรมเองได้ทุกคืน!" : state.lang==="en" ? "Pick a popular multi-hotel route template below, then customize or type your own hotel for any night!" : "先揀一款熱門多酒店路線範本，下面每一晚都可以再個別改選，或者直接手打輸入自己訂咗嘅酒店名！"}</p>
+            <p class="text-xs text-[#6B7994] mb-3">${t("multiHotelDesc")}</p>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${ROUTE_TEMPLATES.map(tpl => `
                 <button type="button" data-tpl="${tpl.id}" class="tpl-btn text-left p-3.5 rounded-2xl border-2 cursor-pointer ${state.templateId===tpl.id ? 'bg-[#EDF6FF] border-[#8CC3F0]' : 'bg-white border-[#E2ECF7]'}">
@@ -1192,8 +1556,8 @@
           <!-- 逐晚酒店列表（Multi-Option + 自訂輸入） -->
           <div class="space-y-2.5 pt-3 border-t-2 border-dashed border-[#DCEBF8]">
             <div class="flex items-center justify-between text-xs font-extrabold text-[#47556F]">
-              <span>🛏️ ${state.lang==="th" ? "โรงแรมแต่ละคืน (กดเปลี่ยนหรือพิมพ์เองได้)" : state.lang==="en" ? "Night-by-Night Hotels (Tap to Pick or Type Custom)" : "逐晚住宿路線（點擊更換或手打自訂酒店）"}</span>
-              <span>${days.length}D ${Math.max(0, days.length - 1)}N</span>
+              <span>🛏️ ${t("hotelPickerTitle")}</span>
+              <span>${days.length}${t("dayWord")} ${Math.max(0, days.length - 1)}${t("nightShort")}</span>
             </div>
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
               ${days.slice(0, Math.max(1, days.length - 1)).map((iso, nIdx) => {
@@ -1202,11 +1566,11 @@
                 return `
                   <div class="p-3 rounded-2xl bg-[#F8FBFF] border-2 border-[#D7E7F8] flex items-center justify-between gap-2 text-xs">
                     <div class="min-w-0">
-                      <div class="font-extrabold text-[#944466]">Night ${nIdx + 1} (${iso.slice(5)}) · 📍 ${loc(hubObj)}</div>
+                      <div class="font-extrabold text-[#944466]">${t("nightWord")} ${nIdx + 1} (${iso.slice(5)}) · 📍 ${loc(hubObj)}</div>
                       <div class="font-extrabold text-[#334059] truncate">${loc(h.name)}</div>
-                      <div class="text-[#6B7994]">${fmtMoney(h.cny)} / night</div>
+                      <div class="text-[#6B7994]">${fmtMoney(h.cny)}${t("perNight")}</div>
                     </div>
-                    <button type="button" data-edithotel="${nIdx}" class="edit-hotel-btn shrink-0 px-2.5 py-1.5 rounded-full bg-white border border-[#C9DFF5] font-extrabold text-[#325A82] cursor-pointer">✏️ 改</button>
+                    <button type="button" data-edithotel="${nIdx}" class="edit-hotel-btn shrink-0 px-2.5 py-1.5 rounded-full bg-white border border-[#C9DFF5] font-extrabold text-[#325A82] cursor-pointer">${t("editShort")}</button>
                   </div>
                 `;
               }).join("")}
@@ -1225,10 +1589,10 @@
             <h2 class="text-lg font-extrabold text-[#334059] mb-3">👨‍👩‍👧‍👦 ${t("step3")}</h2>
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
               ${[
-                { k: "adults", lbl: "🧑 Adults" },
-                { k: "kids", lbl: "🧒 Kids" },
-                { k: "seniors", lbl: "👵 Seniors" },
-                { k: "rooms", lbl: "🛏️ Rooms" }
+                { k: "adults", lbl: t("adultsLbl") },
+                { k: "kids", lbl: t("kidsLbl") },
+                { k: "seniors", lbl: t("seniorsLbl") },
+                { k: "rooms", lbl: t("roomsLbl") }
               ].map(c => `
                 <div class="p-3 rounded-2xl bg-white border-2 border-[#F5D8BC] flex items-center justify-between">
                   <span class="font-extrabold">${c.lbl}</span>
@@ -1244,28 +1608,28 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <label class="p-3.5 rounded-2xl bg-white border-2 border-[#D7E6F7]">
-              <span class="block font-extrabold text-[#325A82] mb-1">🛫 Start Date (2027 Feb–Mar)</span>
+              <span class="block font-extrabold text-[#325A82] mb-1">🛫 ${t("startDateLbl")}</span>
               <input id="startDateInput" type="date" value="${state.startDate}" class="w-full font-extrabold text-sm outline-none" />
             </label>
             <label class="p-3.5 rounded-2xl bg-white border-2 border-[#D7E6F7]">
-              <span class="block font-extrabold text-[#325A82] mb-1">🛬 End Date</span>
+              <span class="block font-extrabold text-[#325A82] mb-1">🛬 ${t("endDateLbl")}</span>
               <input id="endDateInput" type="date" value="${state.endDate}" class="w-full font-extrabold text-sm outline-none" />
             </label>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
             <button type="button" data-tr="car" class="tr-btn p-3.5 rounded-2xl border-2 text-left cursor-pointer ${state.transport==='car' ? 'bg-[#FFF6EC] border-[#F0B989]' : 'bg-white border-[#E4EDF7]'}">
-              <div class="font-extrabold text-sm text-[#8A542B]">🚙 4WD 雪胎當地包車 (Charter)</div>
-              <div class="text-[#697690] mt-0.5">Est. ${fmtRange(180, 300)} / pax / day</div>
+              <div class="font-extrabold text-sm text-[#8A542B]">${t("carTitle")}</div>
+              <div class="text-[#697690] mt-0.5">${t("carDesc")} (${fmtRange(180, 300)} / ${t("paxUnit")} / ${t("dayWord")})</div>
             </button>
             <button type="button" data-tr="rail" class="tr-btn p-3.5 rounded-2xl border-2 text-left cursor-pointer ${state.transport==='rail' ? 'bg-[#EDF6FF] border-[#8CC3F0]' : 'bg-white border-[#E4EDF7]'}">
-              <div class="font-extrabold text-sm text-[#325A82]">🚄 雪都號軟臥＋高鐵 (Rail)</div>
-              <div class="text-[#697690] mt-0.5">Est. ${fmtRange(100, 380)} / leg</div>
+              <div class="font-extrabold text-sm text-[#325A82]">${t("railTitle")}</div>
+              <div class="text-[#697690] mt-0.5">${t("railDesc")} (${fmtRange(100, 380)})</div>
             </button>
           </div>
 
           <label class="block p-3.5 rounded-2xl bg-white border-2 border-[#F5D8BC] text-xs">
-            <span class="block font-extrabold text-[#8A542B] mb-1">🎀 Trip Title</span>
+            <span class="block font-extrabold text-[#8A542B] mb-1">🎀 ${t("tripTitleLbl")}</span>
             <input id="tripNameInput" type="text" value="${state.tripName}" class="w-full font-extrabold text-sm outline-none" />
           </label>
 
@@ -1312,8 +1676,10 @@
       }));
       box.querySelectorAll(".cnt-btn").forEach(b => b.addEventListener("click", () => {
         const k = b.dataset.cnt, d = Number(b.dataset.d);
-        const min = (k === "adults" || k === "rooms") ? 1 : 0;
-        state[k] = Math.max(min, Math.min(12, state[k] + d));
+        const min = (k === "rooms") ? 1 : 0;
+        const cand = Math.max(min, Math.min(12, state[k] + d));
+        if ((k === "adults" && cand + state.seniors < 1) || (k === "seniors" && state.adults + cand < 1)) return;
+        state[k] = cand;
         saveState(); renderPassport();
       }));
       box.querySelectorAll(".tr-btn").forEach(b => b.addEventListener("click", () => { state.transport = b.dataset.tr; saveState(); renderPassport(); }));
@@ -1350,7 +1716,7 @@
               <img src="./og-cover.jpg" alt="Cover" class="w-full sm:w-32 h-28 sm:h-22 object-cover rounded-2xl border-2 border-[#F5CBE0] shrink-0" />
               <div class="space-y-1">
                 <div class="flex flex-wrap items-center gap-1.5 text-xs font-extrabold">
-                  <span class="px-2.5 py-0.5 rounded-full bg-[#FDE8F1] text-[#944466]">${origin.flag} ${origin.code} → URC</span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-[#FDE8F1] text-[#944466]">${od.flag} ${od.code} → URC</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-[#E5F2FC] text-[#325A82]">🏨 ${hotelChain}</span>
                   <span class="px-2.5 py-0.5 rounded-full bg-[#EFE8FA] text-[#5B4188]">📅 ${days.length}D (${state.startDate})</span>
                 </div>
@@ -1377,15 +1743,15 @@
           <!-- 2. 35 景點 Backup 寶庫 -->
           <button data-goto="backupVaultView" class="map-btn pumpkin-blossom p-5 text-left cursor-pointer">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FBD8E7] text-[#8F3E61] text-xs font-extrabold">35 Spots · 19 Backup</span>
-            <h3 class="text-xl font-extrabold text-[#334059] mt-2">🎒 ${state.lang==="th" ? "คลัง 35 ที่เที่ยว Backup" : state.lang==="en" ? "35-Spot Backup Vault" : "35 景點 Backup 寶庫"}</h3>
+            <h3 class="text-xl font-extrabold text-[#334059] mt-2">🎒 ${state.lang==="th" ? `คลัง ${ALL_SPOTS.length} ที่เที่ยว Backup` : state.lang==="en" ? `${ALL_SPOTS.length}-Spot Backup Vault` : `${ALL_SPOTS.length} 景點 Backup 寶庫`}</h3>
             <p class="text-xs text-[#66738C] mt-1">${state.lang==="th" ? "กรองหิมะ/ดอกแอปริคอต/ในร่ม แล้วเลือกใส่ลงช่วงเช้า-บ่าย-ค่ำวันไหนก็ได้" : state.lang==="en" ? "Filter Snow/Blossoms/Indoor & pin directly into any Day's Morning/Afternoon/Evening!" : "按冰雪／杏花／室內備案篩選，一鍵放入任何一日早午晚時段！"}</p>
           </button>
 
           <!-- 3. 5 大菜系本地美食庫 -->
           <button data-goto="foodLibraryView" class="map-btn pumpkin-peach p-5 text-left cursor-pointer">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FFE9D6] text-[#8E5327] text-xs font-extrabold">5 Categories · ${FX[state.lang].sym}</span>
-            <h3 class="text-xl font-extrabold text-[#334059] mt-2">🐪 ${state.lang==="th" ? "ร้านอร่อย 5 หมวดหมู่" : state.lang==="en" ? "5-Category Dining Guide" : "5 大菜系在地美食庫"}</h3>
-            <p class="text-xs text-[#66738C] mt-1">🔥 烤肉 ・ 🍲 鍋物 ・ 🍚 抓飯 ・ 🐟 鮮魚免辣 ・ 🍵 茶館甜品</p>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FFE9D6] text-[#8E5327] text-xs font-extrabold">HALAL · VEG · NO-LAMB · ${RESTAURANTS.length} (${FX[state.lang].sym})</span>
+            <h3 class="text-xl font-extrabold text-[#334059] mt-2">🐪 ${t("foodLibTitle")}</h3>
+            <p class="text-xs text-[#66738C] mt-1">${FOOD_CATS.slice(1).map(c => `${c.icon} ${loc(c)}`).join(" ・ ")}</p>
           </button>
 
           <!-- 4. 💰 家族預算小帳本 -->
@@ -1459,7 +1825,7 @@
               </div>
             </div>
             <div class="px-3 py-1.5 rounded-2xl border-2 text-xs font-extrabold ${loadBg}">
-              ${loadTxt} · 🚗 ${metrics.totalDrive}h (${metrics.taskCount} tasks)
+              ${loadTxt} · ${isFlightHop(startHubObj.id, endHubObj.id) ? `✈️ ~${metrics.totalDrive}h` : `🚗 ${metrics.totalDrive}h`} (${metrics.taskCount} tasks)
             </div>
           </div>
           <div class="text-xs font-bold text-[#68758E] bg-[#F6FAFF] px-3 py-2 rounded-xl border border-[#DCEBF8]">
@@ -1539,6 +1905,7 @@
                               <a href="${mapsUrl(obj.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline">📍 Maps</a>
                             </div>
                             <p class="text-xs text-[#63718A] leading-relaxed">${sub}</p>
+                            ${isSpot ? renderSpotBadges(obj, days[dIdx]) : renderFoodBadges(obj)}
                           </div>
                         </div>
                       `;
@@ -1571,7 +1938,7 @@
               <span>✏️ Day ${dIdx + 1} Diary Note</span>
               <span id="noteSavedBadge" class="text-[#3C7B56] opacity-0 transition">✅ Saved</span>
             </div>
-            <textarea id="dayNoteInput" rows="2" placeholder="寫低家族小備忘、預約時間、長輩／小朋友需要…" class="w-full p-2.5 rounded-2xl bg-[#F8FBFF] border-2 border-[#DCEBF8] text-xs sm:text-sm font-bold outline-none">${dp.note || ""}</textarea>
+            <textarea id="dayNoteInput" rows="2" placeholder="${t("notePh")}" class="w-full p-2.5 rounded-2xl bg-[#F8FBFF] border-2 border-[#DCEBF8] text-xs sm:text-sm font-bold outline-none">${dp.note || ""}</textarea>
           </div>
         </div>
       `;
@@ -1616,6 +1983,8 @@
     function openItemPicker(dayIdx, slotKey, kind, replaceIdx) {
       let activeFilter = "all";
       const dp = state.dayPlans[dayIdx];
+      const days = getTripDays();
+      const dayIso = days[dayIdx] || state.startDate;
       const anchorHub = dp.hotel ? dp.hotel.hub : (dayIdx > 0 && state.dayPlans[dayIdx - 1].hotel ? state.dayPlans[dayIdx - 1].hotel.hub : "urc");
       const { spotUsed, foodUsed } = getUsageMap(dayIdx);
 
@@ -1624,23 +1993,46 @@
         const isSpot = kind === "spot";
         const tabs = isSpot
           ? [
-              { id: "all", lbl: "All (35)" }, { id: "snow", lbl: "❄️ Snow" },
-              { id: "blossom", lbl: "🌸 Mar Blossom" }, { id: "indoor", lbl: "🏛️ Indoor Backup" }, { id: "culture", lbl: "🐪 Culture" }
+              { id: "all", lbl: `${t("filterAll")} (${ALL_SPOTS.length})` },
+              { id: "snow", lbl: t("filterSnow") },
+              { id: "blossom", lbl: t("filterBlossom") },
+              { id: "indoor", lbl: t("filterIndoor") },
+              { id: "culture", lbl: t("filterCulture") },
+              { id: "easy", lbl: t("filterEasy") },
+              { id: "lowalt", lbl: t("filterLowAlt") }
             ]
           : FOOD_CATS.map(c => ({ id: c.id, lbl: `${c.icon} ${loc(c)}` }));
 
         const rawList = isSpot ? ALL_SPOTS : RESTAURANTS;
         const sorted = rawList
-          .filter(x => activeFilter === "all" ? true : x.cat === activeFilter)
+          .filter(x => {
+            if (isSpot) {
+              if (activeFilter === "easy") return !!x.wheelchair || !!x.easyWalk;
+              if (activeFilter === "lowalt") return (x.altM || 0) < 2500;
+              return activeFilter === "all" ? true : x.cat === activeFilter;
+            } else {
+              const catOk = activeFilter === "all" ? true : x.cat === activeFilter;
+              return catOk && matchesDietary(x);
+            }
+          })
           .map(x => ({ x, dist: getDriveHours(anchorHub, x.hub) }))
           .sort((a, b) => a.dist - b.dist);
+
+        const dietKeys = [
+          { k: "halal", lbl: t("dietHalal") },
+          { k: "noLamb", lbl: t("dietNoLamb") },
+          { k: "noBeef", lbl: t("dietNoBeef") },
+          { k: "vegFriendly", lbl: t("dietVeg") },
+          { k: "mild", lbl: t("dietMild") },
+          { k: "nutFreeOption", lbl: t("dietNutFree") }
+        ];
 
         card.innerHTML = `
           <div class="p-4 border-b-2 border-[#DCEBF8] bg-[#F5FAFF] space-y-2.5 shrink-0">
             <div class="flex items-center justify-between gap-2">
               <div>
-                <div class="font-extrabold text-base text-[#334059]">${isSpot ? "🗺️ 精準選擇景點 / Backup（由近到遠）" : "🍽️ 5 大菜系選擇餐廳（由近到遠）"}</div>
-                <div class="text-xs font-bold text-[#6E7C96]">📍 Anchor: ${loc(HUBS[anchorHub])} · Day ${dayIdx + 1} (${slotKey})</div>
+                <div class="font-extrabold text-base text-[#334059]">${isSpot ? t("pickerSpotTitle") : t("pickerFoodTitle")}</div>
+                <div class="text-xs font-bold text-[#6E7C96]">${t("pickerAnchorLbl")} ${loc(HUBS[anchorHub])} · Day ${dayIdx + 1} (${t(slotKey)})</div>
               </div>
               <button id="closePickerBtn" class="w-8 h-8 rounded-full bg-white border border-[#DCEBF8] font-extrabold cursor-pointer">✕</button>
             </div>
@@ -1651,9 +2043,18 @@
                 }">${tb.lbl}</button>
               `).join("")}
             </div>
+            ${!isSpot ? `
+              <div class="flex flex-wrap gap-1 pt-0.5">
+                ${dietKeys.map(dk => {
+                  const on = !!(state.dietaryPrefs && state.dietaryPrefs[dk.k]);
+                  return `<button data-diet="${dk.k}" class="diet-pill px-2.5 py-0.5 rounded-full text-[11px] font-extrabold border cursor-pointer ${on ? 'bg-[#2E7D5B] text-white border-[#226146]' : 'bg-white text-[#4E5E7A] border-[#D4E6F8]'}">${dk.lbl}</button>`;
+                }).join("")}
+              </div>
+            ` : ''}
           </div>
 
           <div class="p-4 overflow-y-auto space-y-2.5 flex-1">
+            ${sorted.length === 0 ? `<div class="p-6 text-center text-xs font-bold text-[#7C89A0]">${t("noMatchMsg")}</div>` : ''}
             ${sorted.map(({ x, dist }) => {
               const usedDay = isSpot ? spotUsed[x.id] : foodUsed[x.id];
               const title = isSpot ? loc(x.title) : loc(x.name);
@@ -1664,7 +2065,7 @@
                 }">
                   <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-extrabold mb-1">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded-full ${dist <= 1.5 ? 'bg-[#E5F4E9] text-[#2B5F40]' : 'bg-[#FFF2E5] text-[#8A542B]'}">${fmtDrive(dist)} · ${loc(HUBS[x.hub])}</span>
+                      <span class="px-2 py-0.5 rounded-full ${dist <= 1.5 ? 'bg-[#E5F4E9] text-[#2B5F40]' : 'bg-[#FFF2E5] text-[#8A542B]'}">${fmtDrive(dist, anchorHub, x.hub)} · ${loc(HUBS[x.hub])}</span>
                       ${isSpot ? `<span class="px-2 py-0.5 rounded-full ${x.core ? 'bg-[#E6F2FC] text-[#325A82]' : 'bg-[#FDE5F0] text-[#944466]'}">${x.core ? '★ Core' : '🎒 Backup'}</span>` : ''}
                       ${usedDay ? `<span class="px-2 py-0.5 rounded-full bg-[#EFE7FA] text-[#5B4188]">${t("alreadyAt")}${usedDay}${t("alreadyEnd")}</span>` : ''}
                     </div>
@@ -1672,6 +2073,7 @@
                   </div>
                   <div class="font-extrabold text-sm text-[#334059]">${title} <span class="text-xs font-bold text-[#7B88A3]">(${x.cn})</span></div>
                   <div class="text-xs text-[#66748E] mt-0.5">${sub}</div>
+                  ${isSpot ? renderSpotBadges(x, dayIso) : renderFoodBadges(x)}
                 </button>
               `;
             }).join("")}
@@ -1680,6 +2082,11 @@
 
         document.getElementById("closePickerBtn").addEventListener("click", closePicker);
         card.querySelectorAll(".pf-tab").forEach(b => b.addEventListener("click", () => { activeFilter = b.dataset.pf; renderModal(); }));
+        card.querySelectorAll(".diet-pill").forEach(b => b.addEventListener("click", () => {
+          const dk = b.dataset.diet;
+          state.dietaryPrefs[dk] = !state.dietaryPrefs[dk];
+          saveState(); renderModal();
+        }));
         card.querySelectorAll(".pick-row").forEach(b => b.addEventListener("click", () => {
           const item = { kind, refId: b.dataset.pickid };
           if (replaceIdx >= 0) dp.slots[slotKey][replaceIdx] = item;
@@ -1702,38 +2109,36 @@
       card.innerHTML = `
         <div class="p-4 border-b-2 border-[#DCEBF8] bg-[#FFF8F1] flex items-center justify-between shrink-0">
           <div>
-            <div class="font-extrabold text-base text-[#334059]">🏨 Night ${nightIdx + 1} 酒店選擇 / 直接輸入自訂酒店</div>
-            <div class="text-xs font-bold text-[#8A542B]">換酒店後系統會自動按新地理位置聯動翌日順路行程！</div>
+            <div class="font-extrabold text-base text-[#334059]">🏨 ${t("nightWord")} ${nightIdx + 1} · ${t("hotelPickerTitle")}</div>
+            <div class="text-xs font-bold text-[#8A542B]">${t("hotelPickerSub")}</div>
           </div>
           <button id="closeHPBtn" class="w-8 h-8 rounded-full bg-white border border-[#F5D6BA] font-extrabold cursor-pointer">✕</button>
         </div>
 
         <div class="p-4 overflow-y-auto space-y-4 flex-1 text-xs">
-          <!-- 直接手打輸入自訂酒店 -->
           <div class="p-3.5 rounded-2xl bg-[#FFF6FA] border-2 border-[#F5CBE0] space-y-2">
-            <div class="font-extrabold text-[#944466]">✏️ 直接輸入自己訂咗嘅酒店（Custom Hotel）</div>
+            <div class="font-extrabold text-[#944466]">${t("custHotelTitle")}</div>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <input id="custHName" type="text" placeholder="輸入酒店名稱（例：禾木某某山莊）" value="${curH.custom ? loc(curH.name) : ''}" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#F2C0D6] font-bold outline-none" />
+              <input id="custHName" type="text" placeholder="${t("custHotelPh")}" value="${curH.custom ? loc(curH.name) : ''}" class="sm:col-span-2 px-3 py-2 rounded-xl bg-white border border-[#F2C0D6] font-bold outline-none" />
               <select id="custHHub" class="px-2.5 py-2 rounded-xl bg-white border border-[#F2C0D6] font-bold">
                 ${Object.values(HUBS).map(hb => `<option value="${hb.id}" ${curH.hub===hb.id ? 'selected' : ''}>📍 ${loc(hb)}</option>`).join("")}
               </select>
             </div>
             <div class="flex flex-wrap items-center justify-between gap-2">
-              <label class="flex items-center gap-1.5 font-bold text-[#6E5663]">每晚參考價 (CNY ¥)：
+              <label class="flex items-center gap-1.5 font-bold text-[#6E5663]">${t("custHotelPriceLbl")}
                 <input id="custHCny" type="number" value="${curH.cny || 650}" class="w-24 px-2.5 py-1 rounded-xl bg-white border border-[#F2C0D6] font-extrabold" />
               </label>
-              <button id="saveCustHBtn" class="px-4 py-1.5 rounded-full bg-[#EA9AC0] text-white font-extrabold cursor-pointer">✓ 套用自訂酒店</button>
+              <button id="saveCustHBtn" class="px-4 py-1.5 rounded-full bg-[#EA9AC0] text-white font-extrabold cursor-pointer">${t("custHotelApply")}</button>
             </div>
           </div>
 
-          <!-- 精選新疆酒店清單 -->
           <div class="space-y-2">
-            <div class="font-extrabold text-[#47556F]">⭐ 或直接揀選精選新疆酒店：</div>
+            <div class="font-extrabold text-[#47556F]">${t("featuredHotelTitle")}</div>
             ${HOTELS.map(h => `
               <button type="button" data-hid="${h.id}" class="pick-h-btn w-full text-left p-3 rounded-2xl border-2 bg-white hover:bg-[#F5FAFF] cursor-pointer ${curH.id===h.id ? 'border-[#8CC3F0] bg-[#F2F8FF]' : 'border-[#DCEBF8]'}">
                 <div class="flex items-center justify-between gap-2">
                   <span class="font-extrabold text-sm text-[#334059]">📍 ${loc(HUBS[h.hub])} · ${loc(h.name)}</span>
-                  <span class="font-extrabold text-[#944466]">${fmtMoney(h.cny)}/晚</span>
+                  <span class="font-extrabold text-[#944466]">${fmtMoney(h.cny)}${t("perNight")}</span>
                 </div>
                 <div class="text-[#6B7994] mt-0.5">${loc(h.desc)} (${h.cn})</div>
               </button>
@@ -1745,7 +2150,7 @@
       document.getElementById("pickerModal").classList.remove("hidden");
       document.getElementById("closeHPBtn").addEventListener("click", closePicker);
       document.getElementById("saveCustHBtn").addEventListener("click", () => {
-        const nm = document.getElementById("custHName").value.trim() || "自訂酒店 Custom Hotel";
+        const nm = document.getElementById("custHName").value.trim() || "Custom Hotel";
         const hub = document.getElementById("custHHub").value;
         const cny = Math.max(100, Number(document.getElementById("custHCny").value) || 650);
         state.dayPlans[nightIdx].hotel = { id: `custom_${Date.now()}`, hub, name: { zh: nm, en: nm, th: nm }, cn: nm, cny, custom: true };
@@ -1759,31 +2164,47 @@
 
     // ---- VIEW 4: 35 景點 Backup 寶庫（可直接指定加入某日嘅早／午／晚！） ----
     function renderBackupVault() {
+      const box = document.getElementById("backupVaultView");
       const days = getTripDays();
       const { spotUsed } = getUsageMap(-1);
-      const filtered = ALL_SPOTS.filter(s => state.vaultFilter === "all" ? true : s.cat === state.vaultFilter);
-      const box = document.getElementById("backupVaultView");
-
+      const vtabs = [
+        { id: "all", lbl: `${t("filterAll")} (${ALL_SPOTS.length})` },
+        { id: "snow", lbl: t("filterSnow") },
+        { id: "blossom", lbl: t("filterBlossom") },
+        { id: "indoor", lbl: t("filterIndoor") },
+        { id: "culture", lbl: t("filterCulture") },
+        { id: "easy", lbl: t("filterEasy") },
+        { id: "lowalt", lbl: t("filterLowAlt") }
+      ];
+      const list = ALL_SPOTS.filter(s => {
+        if (state.vaultFilter === "easy") return !!s.wheelchair || !!s.easyWalk;
+        if (state.vaultFilter === "lowalt") return (s.altM || 0) < 2500;
+        return state.vaultFilter === "all" ? true : s.cat === state.vaultFilter;
+      });
       box.innerHTML = `
         <div class="space-y-3">
-          <h2 class="text-2xl font-extrabold text-[#334059]">🎒 新疆 35 景點 Backup 寶庫</h2>
-          <div class="flex flex-wrap gap-2">
-            ${[["all","All (35)"],["snow","❄️ Snow/Ice"],["blossom","🌸 Mar Blossom"],["indoor","🏛️ Indoor Backup"],["culture","🐪 Culture"]].map(([k,l]) => `
-              <button data-vf="${k}" class="vf-btn px-3.5 py-1.5 rounded-full text-xs font-extrabold border-2 cursor-pointer ${state.vaultFilter===k ? 'bg-[#EA9AC0] text-white border-[#DE85B0]' : 'bg-white border-[#DCEBF8]'}">${l}</button>
+          <div>
+            <h2 class="text-2xl font-extrabold text-[#334059]">${t("vaultTitle")} (${ALL_SPOTS.length})</h2>
+            <p class="text-xs text-[#67758F]">${t("vaultSub")}</p>
+          </div>
+          <div class="flex flex-wrap gap-1.5">
+            ${vtabs.map(f => `
+              <button data-vf="${f.id}" class="vf-btn px-3 py-1.5 rounded-full text-xs font-extrabold border-2 cursor-pointer ${state.vaultFilter===f.id ? 'bg-[#8CC3F0] text-white border-[#6CB2EC]' : 'bg-white border-[#DCEBF8]'}">${f.lbl}</button>
             `).join("")}
           </div>
         </div>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          ${filtered.map(s => `
-            <div class="${s.core ? 'pumpkin-ice' : 'pumpkin-blossom'} p-4 space-y-2 flex flex-col justify-between">
+          ${list.map(s => `
+            <div class="pumpkin-ice p-4 flex flex-col justify-between gap-2.5">
               <div class="space-y-1">
-                <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-extrabold">
+                <div class="flex items-center justify-between gap-2 text-xs font-extrabold">
                   <span class="px-2 py-0.5 rounded-full ${s.core ? 'bg-[#E6F2FC] text-[#325A82]' : 'bg-[#FDE5F0] text-[#944466]'}">${s.core ? '★ Core' : '🎒 Backup'} · 📍 ${loc(HUBS[s.hub])}</span>
                   <span class="text-[#944466]">${s.cny===0 ? 'FREE' : fmtMoney(s.cny)}</span>
                 </div>
                 <div class="font-extrabold text-base text-[#334059]">${loc(s.title)}</div>
                 <div class="text-xs font-bold text-[#6E497A]">${t("driverCn")} ${s.cn} ${spotUsed[s.id] ? `<span class="ml-1 px-2 py-0.5 rounded-full bg-[#EFE7FA] text-[#5B4188]">${t("alreadyAt")}${spotUsed[s.id]}${t("alreadyEnd")}</span>` : ''}</div>
                 <p class="text-xs text-[#63718A]">${loc(s.desc)}</p>
+                ${renderSpotBadges(s, state.startDate)}
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E6EFF8] text-xs">
                 <a href="${mapsUrl(s.cn)}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#4978B0] hover:underline">📍 Maps</a>
@@ -1796,7 +2217,7 @@
                     <option value="afternoon">☀️ PM</option>
                     <option value="evening">🌙 Eve</option>
                   </select>
-                  <button data-pinbtn="${s.id}" class="pin-go px-3 py-1 rounded-full bg-[#EA9AC0] text-white font-extrabold cursor-pointer">➕ 加</button>
+                  <button data-pinbtn="${s.id}" class="pin-go px-3 py-1 rounded-full bg-[#EA9AC0] text-white font-extrabold cursor-pointer">${t("addPinBtn")}</button>
                 </div>
               </div>
             </div>
@@ -1817,19 +2238,34 @@
       }));
     }
 
-    // ---- VIEW 5: 5 大菜系在地美食庫 ----
+    // ---- VIEW 5: 5 大菜系＋飲食禁忌安全美食庫 ----
     function renderFoodLibrary() {
       const box = document.getElementById("foodLibraryView");
-      const list = RESTAURANTS.filter(f => state.foodLibFilter === "all" ? true : f.cat === state.foodLibFilter);
+      const dietKeys = [
+        { k: "halal", lbl: t("dietHalal") },
+        { k: "noLamb", lbl: t("dietNoLamb") },
+        { k: "noBeef", lbl: t("dietNoBeef") },
+        { k: "vegFriendly", lbl: t("dietVeg") },
+        { k: "mild", lbl: t("dietMild") },
+        { k: "nutFreeOption", lbl: t("dietNutFree") }
+      ];
+      const list = RESTAURANTS.filter(f => (state.foodLibFilter === "all" ? true : f.cat === state.foodLibFilter) && matchesDietary(f));
       box.innerHTML = `
         <div class="space-y-3">
-          <h2 class="text-2xl font-extrabold text-[#334059]">🐪 5 大菜系在地美食庫 (${FX[state.lang].sym})</h2>
+          <h2 class="text-2xl font-extrabold text-[#334059]">${t("foodLibTitle")} (${RESTAURANTS.length} · ${FX[state.lang].sym})</h2>
           <div class="flex flex-wrap gap-1.5">
             ${FOOD_CATS.map(c => `
               <button data-flf="${c.id}" class="flf-btn px-3 py-1.5 rounded-full text-xs font-extrabold border-2 cursor-pointer ${state.foodLibFilter===c.id ? 'bg-[#EA9AC0] text-white border-[#DE85B0]' : 'bg-white border-[#DCEBF8]'}">${c.icon} ${loc(c)}</button>
             `).join("")}
           </div>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${dietKeys.map(dk => {
+              const on = !!(state.dietaryPrefs && state.dietaryPrefs[dk.k]);
+              return `<button data-flibdiet="${dk.k}" class="flib-diet px-3 py-1 rounded-full text-xs font-extrabold border-2 cursor-pointer ${on ? 'bg-[#2E7D5B] text-white border-[#226146]' : 'bg-white text-[#4E5E7A] border-[#D4E6F8]'}">${dk.lbl}</button>`;
+            }).join("")}
+          </div>
         </div>
+        ${list.length === 0 ? `<div class="pumpkin-peach p-6 text-center text-sm font-bold text-[#8A542B]">${t("noMatchMsg")}</div>` : ''}
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           ${list.map(f => `
             <div class="pumpkin-peach p-4 space-y-1.5">
@@ -1838,18 +2274,24 @@
                   <span class="text-xs font-extrabold text-[#9A5B2C]">📍 ${loc(HUBS[f.hub])} · ${FOOD_CATS.find(c=>c.id===f.cat)?.icon} ${loc(FOOD_CATS.find(c=>c.id===f.cat))}</span>
                   <h3 class="text-base font-extrabold text-[#334059]">${loc(f.name)}</h3>
                 </div>
-                <span class="px-2.5 py-0.5 rounded-full bg-[#FDE8F1] text-[#944466] text-xs font-extrabold">${fmtMoney(f.cny)}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-[#FDE8F1] text-[#944466] text-xs font-extrabold shrink-0">${fmtMoney(f.cny)}</span>
               </div>
-              <div class="text-xs font-bold text-[#8A542B] bg-[#FFF8F1] px-2.5 py-1 rounded-xl flex justify-between">
+              <div class="text-xs font-bold text-[#8A542B] bg-[#FFF8F1] px-2.5 py-1 rounded-xl flex justify-between gap-2">
                 <span>${t("driverCn")} <strong>${f.cn}</strong></span>
-                <a href="${mapsUrl(f.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline">📍 Maps</a>
+                <a href="${mapsUrl(f.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline shrink-0">📍 Maps</a>
               </div>
               <div class="text-xs text-[#5E6C84]">🍽️ ${loc(f.dish)}</div>
+              ${renderFoodBadges(f)}
             </div>
           `).join("")}
         </div>
       `;
       box.querySelectorAll(".flf-btn").forEach(b => b.addEventListener("click", () => { state.foodLibFilter = b.dataset.flf; renderFoodLibrary(); }));
+      box.querySelectorAll(".flib-diet").forEach(b => b.addEventListener("click", () => {
+        const dk = b.dataset.flibdiet;
+        state.dietaryPrefs[dk] = !state.dietaryPrefs[dk];
+        saveState(); renderFoodLibrary();
+      }));
     }
 
     // ---- VIEW 6: 💰 家族預算小帳本（HK$ / ฿，支援手改實價） ----
@@ -1868,22 +2310,22 @@
             <div class="text-3xl font-extrabold text-[#334059] mt-1">${fmtDirectCurrency(bud.grandTotalCur)}</div>
           </div>
           <div class="text-xs font-extrabold text-[#325A82] bg-white px-4 py-2 rounded-2xl border border-[#DCEBF8]">
-            Per Person ≈ ${fmtDirectCurrency(bud.grandTotalCur / Math.max(1, bud.pax))}
+            ${t("perPersonLbl")} ${fmtDirectCurrency(bud.grandTotalCur / Math.max(1, bud.pax))}
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
           <div class="pumpkin-ice p-4 space-y-2.5">
-            <div class="font-extrabold text-sm text-[#325A82]">✈️ Flights (${bud.pax} Pax)</div>
+            <div class="font-extrabold text-sm text-[#325A82]">${t("flightsBoxTitle")} (${bud.pax} ${t("paxUnit")})</div>
             <div class="flex items-center justify-between">
-              <span>Per Person (${FX[state.lang].sym}):</span>
+              <span>${t("perPersonLbl")} (${FX[state.lang].sym}):</span>
               <input id="editFlightCost" type="number" value="${bud.flightPerPaxCur}" class="w-28 px-2.5 py-1 rounded-xl border-2 border-[#C9E1F6] font-extrabold text-right" />
             </div>
             <div class="font-extrabold text-right text-base text-[#334059]">= ${fmtDirectCurrency(bud.flightTotalCur)}</div>
           </div>
 
           <div class="pumpkin-peach p-4 space-y-2">
-            <div class="font-extrabold text-sm text-[#8A542B]">🏨 Multi-Night Hotels (${state.rooms} Rooms)</div>
+            <div class="font-extrabold text-sm text-[#8A542B]">${t("hotelsBoxTitle")} (${state.rooms} ${t("roomsLbl").replace(/^[^ ]+ /,"")})</div>
             <div class="space-y-1 max-h-32 overflow-y-auto">
               ${state.dayPlans.filter(d => d.hotel).map((d, i) => `
                 <div class="flex justify-between text-[#5E6C84]">
@@ -1897,16 +2339,16 @@
 
           <div class="pumpkin-lav p-4 flex items-center justify-between">
             <div>
-              <div class="font-extrabold text-sm text-[#5B4188]">🚙 / 🚄 Local Transport</div>
-              <div class="text-[#6B7994]">${state.transport === "car" ? "4WD Snow Charter" : "Snow Train + HSR"}</div>
+              <div class="font-extrabold text-sm text-[#5B4188]">${t("transBoxTitle")}</div>
+              <div class="text-[#6B7994]">${state.transport === "car" ? t("carTitle") : t("railTitle")}</div>
             </div>
             <div class="font-extrabold text-lg text-[#334059]">${fmtDirectCurrency(bud.transTotalCur)}</div>
           </div>
 
           <div class="pumpkin-ice p-4 flex items-center justify-between">
             <div>
-              <div class="font-extrabold text-sm text-[#2F6143]">🍜 Dining & 🎫 Tickets</div>
-              <div class="text-[#6B7994]">Based on scheduled tasks across ${state.dayPlans.length} days</div>
+              <div class="font-extrabold text-sm text-[#2F6143]">${t("diningBoxTitle")}</div>
+              <div class="text-[#6B7994]">${t("basedOnDays").replace("{N}", state.dayPlans.length)}</div>
             </div>
             <div class="font-extrabold text-lg text-[#334059]">${fmtDirectCurrency(bud.foodTicketCur)}</div>
           </div>
@@ -1929,10 +2371,10 @@
         { id: "v2_c4", zh: "確認每晚多酒店預訂、冬季雪胎包車司機或雪都號軟臥車票", en: "Confirm multi-night hotel bookings & snow-tire charter / rail tickets", th: "ยืนยันโรงแรมทุกคืน และรถเหมายางหิมะหรือตั๋วรถไฟตู้นอน" }
       ];
       box.innerHTML = `
-        <h2 class="text-2xl font-extrabold text-[#334059]">🦢 交通攻略與出發必備清單</h2>
+        <h2 class="text-2xl font-extrabold text-[#334059]">${t("transportTitle")}</h2>
         <div class="pumpkin-ice p-5 space-y-2 text-xs">
           <div class="font-extrabold text-sm text-[#325A82]">${t("xjOffsetTip")}</div>
-          <p class="text-[#5E6C84]">• <strong>4WD 雪胎當地包車</strong>：最配合 V2.0 多酒店轉場與隨時改去 Backup 景點（人均約 ${fmtRange(180, 300)}/日）。<br/>• <strong>雪都號軟臥＋蘭新高鐵</strong>：烏市⇄阿勒泰夜臥恆溫 22℃、烏市⇄吐魯番高鐵 1 小時（單程約 ${fmtRange(100, 380)}）。</p>
+          <p class="text-[#5E6C84]">${t("transportDetails")}</p>
         </div>
         <div class="pumpkin-lav p-5 space-y-2.5">
           ${checks.map(c => {
@@ -1969,17 +2411,59 @@
       return cy;
     }
 
+    function measureWrapHeight(ctx, text, maxW, lh) {
+      let line = "", lines = 0;
+      for (let i = 0; i < text.length; i++) {
+        const test = line + text[i];
+        if (ctx.measureText(test).width > maxW && i > 0) { lines++; line = text[i]; }
+        else line = test;
+      }
+      if (line) lines++;
+      return Math.max(1, lines) * lh;
+    }
+
     function renderExportCanvas() {
-      const origin = ORIGINS.find(o => o.id === state.originId) || ORIGINS[0];
+      const od = getOriginDisplay();
       const days = getTripDays();
       const bud = computeBudget();
       const canvas = document.getElementById("exportCanvas");
-      const W = 900, cardH = 265, H = 310 + days.length * cardH + 80;
-      canvas.width = W; canvas.height = H;
-      const ctx = canvas.getContext("2d");
+      const W = 900;
       const fnt = state.lang === "th" ? '"Mali", "Sukhumvit Set", sans-serif' : '"Zen Maru Gothic", "PingFang HK", sans-serif';
+      const mCtx = canvas.getContext("2d");
+      mCtx.font = `bold 16px ${fnt}`;
 
-      ctx.fillStyle = "#FAFDFE"; ctx.fillRect(0, 0, W, H);
+      const slotLabel = (dp, sk) => {
+        const items = dp.slots[sk] || [];
+        if (items.length === 0) return state.lang === "th" ? "☕ ช่วงอิสระ" : state.lang === "en" ? "☕ Free / Flight Buffer" : "☕ 自由休息／航班緩衝";
+        return items.map(it => {
+          const o = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
+          return o ? `${it.kind==="spot"?"🎿":"🍜"} ${it.kind==="spot"?loc(o.title):loc(o.name)}` : "";
+        }).join(" + ");
+      };
+
+      const cards = days.map((iso, idx) => {
+        const dp = state.dayPlans[idx];
+        const m = computeDayMetrics(idx);
+        const amTxt = `🌅 AM: ${slotLabel(dp, "morning")}`;
+        const pmTxt = `☀️ PM: ${slotLabel(dp, "afternoon")}`;
+        const evTxt = `🌙 Eve: ${slotLabel(dp, "evening")}`;
+        const hTxt = dp.hotel ? `🏨 ${loc(dp.hotel.name)} (${loc(HUBS[dp.hotel.hub])})` : `✈️ Return Flight (${state.inDepTime})`;
+        const nTxt = dp.note ? `✏️ ${dp.note}` : "";
+        const amH = measureWrapHeight(mCtx, amTxt, W - 144, 22);
+        const pmH = measureWrapHeight(mCtx, pmTxt, W - 144, 22);
+        const evH = measureWrapHeight(mCtx, evTxt, W - 144, 22);
+        const hH = measureWrapHeight(mCtx, hTxt, W - 144, 22);
+        const nH = nTxt ? measureWrapHeight(mCtx, nTxt, W - 144, 20) + 8 : 0;
+        const boxH = Math.max(210, 68 + amH + pmH + evH + hH + nH + 46);
+        return { iso, idx, dp, m, amTxt, pmTxt, evTxt, hTxt, nTxt, amH, pmH, evH, hH, boxH };
+      });
+
+      const totalH = 290 + cards.reduce((sum, c) => sum + c.boxH + 16, 0) + 60;
+      canvas.width = W;
+      canvas.height = totalH;
+      const ctx = canvas.getContext("2d");
+
+      ctx.fillStyle = "#FAFDFE"; ctx.fillRect(0, 0, W, totalH);
       [[70,60,30,"rgba(196,226,250,0.6)"],[125,95,14,"rgba(249,207,224,0.68)"],[825,75,34,"rgba(249,207,224,0.62)"]].forEach(([x,y,r,c])=>{
         ctx.beginPath(); ctx.arc(x,y,r,0,Math.PI*2); ctx.fillStyle=c; ctx.fill();
       });
@@ -1987,44 +2471,77 @@
       drawRR(ctx, 40, 34, W - 80, 224, 30, "#FFFFFF", "#F4C5DA");
       ctx.font = `bold 19px ${fnt}`; ctx.fillStyle = "#944466";
       ctx.fillText(`🌸❄️ ${t("brandTitle")} (${FX[state.lang].code})`, 72, 78);
-      ctx.font = `bold 32px ${fnt}`; ctx.fillStyle = "#334059";
+      ctx.font = `bold 30px ${fnt}`; ctx.fillStyle = "#334059";
       ctx.fillText(state.tripName, 72, 124);
       ctx.font = `bold 18px ${fnt}`; ctx.fillStyle = "#53637E";
-      ctx.fillText(`${origin.flag} ${loc(origin.name)} → URC ｜ ✈️ ${state.outFlightNo} (${state.outArrTime}) ・ ${state.inFlightNo} (${state.inDepTime})`, 72, 166);
+      ctx.fillText(`${od.flag} ${od.label} → URC ｜ ✈️ ${state.outFlightNo} (${state.outArrTime}) ・ ${state.inFlightNo} (${state.inDepTime})`, 72, 166);
       ctx.fillText(`📅 ${state.startDate} ~ ${state.endDate} (${days.length}D) ｜ 👨‍👩‍👧‍👦 ${bud.pax} Pax (${state.rooms} Rooms)`, 72, 198);
       ctx.fillStyle = "#8C4266";
-      ctx.fillText(`💰 Est. Total: ${fmtDirectCurrency(bud.grandTotalCur)} (≈ ${fmtDirectCurrency(bud.grandTotalCur / Math.max(1, bud.pax))} / pax)`, 72, 230);
+      ctx.fillText(`💰 Est. Total: ${fmtDirectCurrency(bud.grandTotalCur)} (${t("perPersonLbl")} ${fmtDirectCurrency(bud.grandTotalCur / Math.max(1, bud.pax))})`, 72, 230);
 
-      days.forEach((iso, idx) => {
-        const dp = state.dayPlans[idx];
-        const m = computeDayMetrics(idx);
-        const top = 282 + idx * cardH;
-        drawRR(ctx, 40, top, W - 80, cardH - 18, 24, "#FFFFFF", idx % 2 === 0 ? "#D4E6F8" : "#F5CBE0");
-        drawRR(ctx, 64, top + 16, 300, 32, 16, idx % 2 === 0 ? "#E4F2FD" : "#FDE8F1", null);
-        ctx.font = `bold 17px ${fnt}`; ctx.fillStyle = idx % 2 === 0 ? "#325A82" : "#944466";
-        ctx.fillText(`Day ${idx + 1} · ${formatDateLoc(iso)} · 🚗 ${m.totalDrive}h`, 78, top + 38);
+      let cursorY = 282;
+      cards.forEach(c => {
+        drawRR(ctx, 40, cursorY, W - 80, c.boxH, 24, "#FFFFFF", c.idx % 2 === 0 ? "#D4E6F8" : "#F5CBE0");
+        drawRR(ctx, 64, cursorY + 16, 330, 32, 16, c.idx % 2 === 0 ? "#E4F2FD" : "#FDE8F1", null);
+        ctx.font = `bold 17px ${fnt}`; ctx.fillStyle = c.idx % 2 === 0 ? "#325A82" : "#944466";
+        ctx.fillText(`Day ${c.idx + 1} · ${formatDateLoc(c.iso)} · 🚗 ${c.m.totalDrive}h`, 78, cursorY + 38);
 
-        const slotStr = (sk) => {
-          const items = dp.slots[sk] || [];
-          if (items.length === 0) return "☕ Free / Flight Buffer";
-          return items.map(it => {
-            const o = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
-            return o ? `${it.kind==="spot"?"🎿":"🍜"} ${it.kind==="spot"?loc(o.title):loc(o.name)}` : "";
-          }).join(" + ");
-        };
-
+        let ly = cursorY + 74;
         ctx.font = `bold 16px ${fnt}`;
-        ctx.fillStyle = "#325A82"; wrapTxt(ctx, `🌅 AM: ${slotStr("morning")}`, 68, top + 80, W - 140, 22);
-        ctx.fillStyle = "#8C5229"; wrapTxt(ctx, `☀️ PM: ${slotStr("afternoon")}`, 68, top + 116, W - 140, 22);
-        ctx.fillStyle = "#5B4188"; wrapTxt(ctx, `🌙 Eve: ${slotStr("evening")}`, 68, top + 152, W - 140, 22);
-        ctx.fillStyle = "#2F6143";
-        const hTxt = dp.hotel ? `🏨 ${loc(dp.hotel.name)} (${loc(HUBS[dp.hotel.hub])})` : `✈️ Return Flight (${state.inDepTime})`;
-        wrapTxt(ctx, hTxt, 68, top + 190, W - 140, 22);
-        if (dp.note) { ctx.fillStyle = "#76839B"; wrapTxt(ctx, `✏️ ${dp.note}`, 68, top + 220, W - 140, 20); }
+        ctx.fillStyle = "#325A82"; ly = wrapTxt(ctx, c.amTxt, 68, ly, W - 144, 22) + 8;
+        ctx.fillStyle = "#8C5229"; ly = wrapTxt(ctx, c.pmTxt, 68, ly, W - 144, 22) + 8;
+        ctx.fillStyle = "#5B4188"; ly = wrapTxt(ctx, c.evTxt, 68, ly, W - 144, 22) + 8;
+        ctx.fillStyle = "#2F6143"; ly = wrapTxt(ctx, c.hTxt, 68, ly, W - 144, 22) + 6;
+        if (c.nTxt) { ctx.fillStyle = "#76839B"; wrapTxt(ctx, c.nTxt, 68, ly, W - 144, 20); }
+
+        cursorY += c.boxH + 16;
       });
 
       ctx.font = `bold 16px ${fnt}`; ctx.fillStyle = "#8C5B76";
-      ctx.fillText("🎀 Xinjiang 2027 V2.0 Multi-Hotel Techo · Blue Ice & Apricot Blossoms", 185, H - 30);
+      ctx.fillText("🎀 Xinjiang 2027 V2.1 Multi-Hotel Techo · Dynamic Full-Trip Edition", 185, totalH - 26);
+    }
+
+    function renderPrintableTrip() {
+      const box = document.getElementById("printAllDaysBox");
+      if (!box) return;
+      const od = getOriginDisplay();
+      const days = getTripDays();
+      const bud = computeBudget();
+      box.innerHTML = `
+        <div style="border-bottom:3px solid #EA9AC0;padding-bottom:12px;margin-bottom:16px;">
+          <h1 style="font-size:22px;font-weight:900;color:#334059;margin:0;">🌸❄️ ${state.tripName}</h1>
+          <div style="font-size:12px;color:#53637E;margin-top:4px;font-weight:700;">
+            ${od.flag} ${od.label} → URC ｜ ${state.startDate} ~ ${state.endDate} (${days.length}D) ｜ ${bud.pax} ${t("paxUnit")} (${state.rooms}R) ｜ 💰 ${fmtDirectCurrency(bud.grandTotalCur)}
+          </div>
+        </div>
+        ${days.map((iso, idx) => {
+          const dp = state.dayPlans[idx];
+          const m = computeDayMetrics(idx);
+          const renderList = (sk) => {
+            const arr = dp.slots[sk] || [];
+            if (!arr.length) return `<span style="color:#7C8AA3;">☕ Free / Buffer</span>`;
+            return arr.map(it => {
+              const obj = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
+              if (!obj) return "";
+              return `<div>• <strong>${it.kind==="spot"?"🎿":"🍜"} ${it.kind==="spot"?loc(obj.title):loc(obj.name)}</strong> <span style="color:#66748E;">(${obj.cn})</span></div>`;
+            }).join("");
+          };
+          return `
+            <div class="print-day-card">
+              <div style="display:flex;justify-content:space-between;font-weight:900;font-size:14px;color:#325A82;margin-bottom:8px;">
+                <span>Day ${idx + 1} · ${formatDateLoc(iso)}</span>
+                <span>🏨 ${dp.hotel ? loc(dp.hotel.name) : t("returnDayHotel")}</span>
+              </div>
+              <div style="font-size:12px;line-height:1.6;">
+                <div style="margin-bottom:4px;"><strong>${t("morning")}:</strong> ${renderList("morning")}</div>
+                <div style="margin-bottom:4px;"><strong>${t("afternoon")}:</strong> ${renderList("afternoon")}</div>
+                <div style="margin-bottom:4px;"><strong>${t("evening")}:</strong> ${renderList("evening")}</div>
+                ${dp.note ? `<div style="margin-top:6px;padding:6px;background:#F8FBFF;border-radius:8px;">✏️ ${dp.note}</div>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
     }
 
     function openExportModal() { document.getElementById("exportModal").classList.remove("hidden"); renderExportCanvas(); }
@@ -2067,7 +2584,15 @@
       generateAllDays();
     }
     document.querySelectorAll(".lang-switch").forEach(btn => btn.addEventListener("click", () => {
-      state.lang = btn.dataset.setlang; state.customFlightPricePerPaxCur = null; saveState(); showView(state.currentView);
+      const oldLang = state.lang;
+      const newLang = btn.dataset.setlang;
+      if (oldLang === newLang) return;
+      if (state.customFlightPricePerPaxCur !== null && state.customFlightPricePerPaxCur > 0) {
+        const cnyVal = state.customFlightPricePerPaxCur / FX[oldLang].rate;
+        state.customFlightPricePerPaxCur = Math.round(cnyVal * FX[newLang].rate);
+      }
+      if (state.tripName === UI[oldLang].defaultTripName) state.tripName = UI[newLang].defaultTripName;
+      state.lang = newLang; saveState(); showView(state.currentView);
     }));
     document.getElementById("brandHomeBtn").addEventListener("click", () => showView(state.configured ? "mapHomeView" : "passportView"));
     document.getElementById("navBackMapBtn").addEventListener("click", () => showView("mapHomeView"));
@@ -2088,7 +2613,7 @@
       a.click();
     });
     document.getElementById("printPdfBtn").addEventListener("click", () => {
-      document.getElementById("exportModal").classList.add("hidden"); showView("itineraryView"); setTimeout(() => window.print(), 250);
+      document.getElementById("exportModal").classList.add("hidden"); renderPrintableTrip(); setTimeout(() => window.print(), 250);
     });
     document.getElementById("toggleBgmFab").addEventListener("click", () => document.getElementById("bgmPanel").classList.toggle("hidden"));
     document.getElementById("closeBgmPanelBtn").addEventListener("click", () => document.getElementById("bgmPanel").classList.add("hidden"));
