@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>雪嶺杏花・新疆 2–3 月三語家族手帳 App V3.0</title>
+  <title>雪嶺杏花・新疆 2–3 月三語家族手帳 App V3.1</title>
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -22,7 +22,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="❄️🌸 雪嶺杏花・新疆 2–3 月三語家族手帳 App V3.0" />
+  <meta name="twitter:title" content="❄️🌸 雪嶺杏花・新疆 2–3 月三語家族手帳 App V3.1" />
   <meta name="twitter:description" content="多酒店順路規劃 × 早午晚 Multi-Task × 中英泰三語 HK$/฿ 自動換算 × 35景點精準選擇器！" />
   <meta name="twitter:image" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/og-cover.jpg" />
 
@@ -191,6 +191,7 @@
       <section id="breakdownView" class="hidden space-y-5"></section>
       <section id="mapHomeView" class="hidden space-y-6"></section>
       <section id="itineraryView" class="hidden space-y-5"></section>
+      <section id="skiHubView" class="hidden space-y-5"></section>
       <section id="backupVaultView" class="hidden space-y-5"></section>
       <section id="foodLibraryView" class="hidden space-y-4"></section>
       <section id="budgetView" class="hidden space-y-5"></section>
@@ -375,7 +376,11 @@
       { id: "h_yining_sixstar", hub: "yining", cny: 540, cn: "伊寧六星街庭院精品民宿", name: { zh: "伊寧六星街暖心庭院民宿", en: "Yining Six-Star Street Boutique Courtyard", th: "บูทีคโฮเทล ถนนหกดาว อีหนิง" }, desc: { zh: "行出門口即食手工雪糕＆俄式烘焙，長輩最鍾意", en: "Walk straight out to artisanal ice cream & accordion street", th: "เดินออกหน้าโรงแรมเจอร้านไอศกรีมและคาเฟ่ทันที" } },
       { id: "h_turpan_oasis", hub: "turpan", cny: 460, cn: "吐魯番火洲希爾頓歡朋酒店", name: { zh: "吐魯番希爾頓歡朋酒店", en: "Hampton by Hilton Turpan", th: "Hampton by Hilton ถูลู่ฟาน" }, desc: { zh: "近高鐵站與杏花園，暖春住得最舒爽", en: "Convenient for Turpan HSR & March Toksun apricot blossoms", th: "ใกล้สถานีรถไฟความเร็วสูงและทุ่งดอกแอปริคอต มี.ค." } },
       { id: "h_kashgar_old", hub: "kashgar", cny: 580, cn: "喀什古城東門景觀民宿", name: { zh: "喀什古城觀景精品民宿", en: "Kashgar Old Town Panorama Boutique Inn", th: "บูทีคอินน์ชมวิวเมืองเก่าคัชการ์" }, desc: { zh: "步行去百年老茶館同阿爾茶抓飯只需 5 分鐘", en: "5-min walk to Century Teahouse & Old Town opening dance", th: "เดิน 5 นาทีถึงโรงน้ำชาร้อยปีและพิธีเปิดประตูเมือง" } },
-      { id: "h_tax_oxygen", hub: "taxkorgan", cny: 690, cn: "塔什庫爾干帕米爾彌散供氧酒店", name: { zh: "塔縣帕米爾全屋供氧酒店", en: "Taxkorgan Pamir Oxygenated Hotel", th: "โรงแรมมีระบบออกซิเจน ทาชเคอร์กัน (ปามีร์)" }, desc: { zh: "🌟 必住全屋彌散供氧房！照顧長輩小朋友防高反", en: "🌟 Oxygen-enriched rooms to keep seniors & kids comfy at 3,100m!", th: "🌟 ห้องพักเติมออกซิเจน ช่วยให้ผู้สูงอายุและเด็กหลับสบายบนที่สูง!" } }
+      { id: "h_tax_oxygen", hub: "taxkorgan", cny: 690, cn: "塔什庫爾干帕米爾彌散供氧酒店", name: { zh: "塔縣帕米爾全屋供氧酒店", en: "Taxkorgan Pamir Oxygenated Hotel", th: "โรงแรมมีระบบออกซิเจน ทาชเคอร์กัน (ปามีร์)" }, desc: { zh: "🌟 必住全屋彌散供氧房！照顧長輩小朋友防高反", en: "🌟 Oxygen-enriched rooms to keep seniors & kids comfy at 3,100m!", th: "🌟 ห้องพักเติมออกซิเจน ช่วยให้ผู้สูงอายุและเด็กหลับสบายบนที่สูง!" } },
+      { id: "h_altay_xuedu", hub: "altay", cny: 720, cn: "阿勒泰將軍山雪都大酒店", name: { zh: "阿勒泰將軍山雪都滑雪酒店", en: "Altay Jiangjunshan Xuedu Ski Hotel", th: "โรงแรมสกีเสวี่ยตู เจียงจวินซาน อัลไต" }, desc: { zh: "🎿 距將軍山雪場 5 分鐘車程，設有雪具烘乾室與免費接駁車", en: "🎿 5 mins to Jiangjunshan slopes with ski-boot dryer room & shuttle", th: "🎿 ห่างลานสกีเจียงจวินซาน 5 นาที มีห้องอบรองเท้าสกีและรถรับส่ง" } },
+      { id: "h_koktokay_mercure", hub: "altay", cny: 780, cn: "阿勒泰富蘊可可托海美居酒店", name: { zh: "可可托海美居滑雪度假酒店", en: "Mercure Koktokay Ski Resort Hotel", th: "Mercure Koktokay สกีรีสอร์ท" }, desc: { zh: "🎿 滑雪發燒友首選！暖氣充足，配雪場專車直達可可托海粉雪道", en: "🎿 Powder-lover favorite with ski shuttle straight to Koktokay resort", th: "🎿 ตัวเลือกยอดนิยมของสายสกี มีรถรับส่งตรงถึงลานสกีเค่อเค่อทัวไห่" } },
+      { id: "h_silkroad_onsen", hub: "urc", cny: 880, cn: "烏魯木齊南山絲綢之路湯泉度假酒店", name: { zh: "絲綢之路滑雪＋湯泉溫泉酒店", en: "Silk Road Ski & Hot Spring Resort Hotel", th: "โรงแรมสกี & ออนเซ็น ซิลค์โรด อุรุมชี" }, desc: { zh: "♨️ 滑完南山暖陽粉雪直接浸溫泉湯泉，親子長輩最歎！", en: "♨️ Ski sunny Nanshan slopes then soak in resort hot springs!", th: "♨️ เล่นสกีรับแดดอุ่นแล้วแช่ออนเซ็นต่อในรีสอร์ทได้เลย!" } },
+      { id: "h_wujiang_onsen", hub: "tianchi", cny: 820, cn: "天山天池五江國際溫泉度假城酒店", name: { zh: "天山天池五江富硒溫泉度假酒店", en: "Tianshan Wujiang Selenium Hot Spring Hotel", th: "โรงแรมออนเซ็นอู่เจียง เทียนฉือ" }, desc: { zh: "♨️ 天池腳下雪景露天富硒溫泉，滑雪後放鬆肌肉一流！", en: "♨️ Outdoor snow-view selenium hot springs 15 mins from Tianchi!", th: "♨️ บ่อออนเซ็นกลางแจ้งชมวิวหิมะ ผ่อนคลายกล้ามเนื้อหลังเล่นสกี!" } }
     ];
 
     // 4 大熱門多酒店轉場範本
@@ -399,6 +404,11 @@
         id: "tpl_south_pamir", emoji: "🐪",
         name: { zh: "南疆喀什古城 × 帕米爾杏花多酒店線（喀什→塔縣供氧房）", en: "Kashgar Old Town × Pamir Blossoms (Kashgar→Taxkorgan)", th: "เมืองเก่าคัชการ์ × ดอกแอปริคอตปามีร์ (คัชการ์→ทาชเคอร์กัน)" },
         nights: ["h_kashgar_old", "h_kashgar_old", "h_tax_oxygen", "h_tax_oxygen", "h_kashgar_old"]
+      },
+      {
+        id: "tpl_ski_powder", emoji: "🎿",
+        name: { zh: "新疆粉雪滑雪 × 溫泉全攻略（絲綢之路→將軍山→吉克普林→五江溫泉）", en: "Xinjiang Powder Ski & Onsen Tour (Silk Road→Jiangjunshan→Jikepulin→Onsen)", th: "ทริปสกีหิมะฟู & ออนเซ็น (ซิลค์โรด→เจียงจวินซาน→จี๋เค่อผู่หลิน→ออนเซ็น)" },
+        nights: ["h_silkroad_onsen", "h_altay_xuedu", "h_hemu_hilton", "h_hemu_cabin", "h_wujiang_onsen", "h_urc_atour"]
       }
     ];
 
@@ -442,7 +452,9 @@
       { id: "f_kashgar_soup", hub: "kashgar", cat: "hotpot", cny: 42, parking: false, mild: true, halal: true, noLamb: false, noBeef: true, vegFriendly: false, nutFreeOption: true, cn: "吾斯塘博依路·清真阿布爺爺缸子肉", name: { zh: "喀什古城清燉缸子肉專門店（清真）", en: "Old Town Mug-Stewed Clear Lamb Soup (Halal)", th: "ซุปแกะตุ๋นแก้วโบราณ คัชการ์ (ฮาลาล)" }, dish: { zh: "清甜無膻缸子羊肉湯・現烤芝麻饢", en: "Clear Sweet Stewed Lamb Mug Soup & Naan", th: "ซุปแกะตุ๋นน้ำใสหวานคล่องคอ & นานงา" } },
       { id: "f_kashgar_veg", hub: "kashgar", cat: "staple", cny: 36, parking: true, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: true, cn: "喀什古城東門·絲路鷹嘴豆燉蔬菜＆熱烤饢鋪", name: { zh: "喀什鷹嘴豆雜蔬＆芝麻花饢小館（純素無牛羊）", en: "Kashgar Chickpea Stew & Warm Sesame Naan (Vegan)", th: "สตูว์ถั่วลูกไก่ผักรวม & ขนมปังนานงา (วีแกน)" }, dish: { zh: "暖心鷹嘴豆番茄雜蔬・玫瑰花瓣烤饢・無肉零羊膻", en: "Warm Spiced Chickpea Veggie Pot & Baked Rose Naan", th: "สตูว์ถั่วลูกไก่มะเขือเทศ & นานอบกลีบกุหลาบ (ไร้เนื้อ)" } },
       { id: "f_kashgar_tea", hub: "kashgar", cat: "tea", cny: 38, parking: false, mild: true, halal: true, noLamb: true, noBeef: true, vegFriendly: true, nutFreeOption: false, allergen: { zh: "果盤含核桃及巴旦木，過敏者請點純玫瑰紅棗茶＋熱饢", en: "Dried fruit tray contains walnuts — request Plain Rose Tea!", th: "ถาดผลไม้แห้งมีวอลนัท แพ้ถั่วให้สั่งเฉพาะชากุหลาบ" }, cn: "喀什百年老茶館（古城中心）", name: { zh: "喀什百年老茶館・玫瑰花茶下午茶", en: "Kashgar 100-Year Teahouse Rose Tea", th: "โรงน้ำชาร้อยปีคัชการ์ (ชากุหลาบ)" }, dish: { zh: "養顏玫瑰紅棗茶・核桃乾果（可另走果盤）・彈唱", en: "Rose Jujube Tea (Nut tray optional) & Live Folk Music", th: "ชากุหลาบพุทราจีน (แยกถาดถั่วได้) & ดนตรีสด" } },
-      { id: "f_tax_yak", hub: "taxkorgan", cat: "hotpot", cny: 110, parking: true, mild: true, halal: true, noLamb: true, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "塔什庫爾干·帕米爾清真高原犛牛肉火鍋", name: { zh: "塔縣帕米爾暖身犛牛肉清湯鍋（無羊）", en: "Taxkorgan Pamir Yak Clear Hotpot (Halal · No Lamb)", th: "หม้อไฟเนื้อจามรีซุปใส ปามีร์ (ฮาลาล ไม่มีแกะ)" }, dish: { zh: "高原犛牛肉（或菌菇素鍋）配塔吉克熱奶茶", en: "Yak Beef or Plateau Mushroom Veg Pot w/ Milk Tea", th: "หม้อไฟเนื้อจามรีหรือเห็ดรวม & ชานมทาจิก" } }
+      { id: "f_tax_yak", hub: "taxkorgan", cat: "hotpot", cny: 110, parking: true, mild: true, halal: true, noLamb: true, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "塔什庫爾干·帕米爾清真高原犛牛肉火鍋", name: { zh: "塔縣帕米爾暖身犛牛肉清湯鍋（無羊）", en: "Taxkorgan Pamir Yak Clear Hotpot (Halal · No Lamb)", th: "หม้อไฟเนื้อจามรีซุปใส ปามีร์ (ฮาลาล ไม่มีแกะ)" }, dish: { zh: "高原犛牛肉（或菌菇素鍋）配塔吉克熱奶茶", en: "Yak Beef or Plateau Mushroom Veg Pot w/ Milk Tea", th: "หม้อไฟเนื้อจามรีหรือเห็ดรวม & ชานมทาจิก" } },
+      { id: "f_altay_wubaili", hub: "altay", cat: "hotpot", cny: 98, parking: true, mild: true, halal: true, noLamb: false, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "阿勒泰五百里風情街·辣八香新疆暖身火鍋", name: { zh: "阿勒泰五百里風情街・雪後暖身火鍋＆手信", en: "Altay Wubaili Street Post-Ski Hotpot & Souvenirs", th: "หม้อไฟอุ่นร่างกาย & ถนนของฝากอู่ไป๋หลี่ อัลไต" }, dish: { zh: "將軍山滑完雪5分鐘即達！可揀清湯番茄／菌菇鍋配即烤饢與沙棘汁", en: "5 mins from Jiangjunshan! Tomato/mushroom pot + sea-buckthorn juice", th: "ห่างลานสกีเจียงจวินซาน 5 นาที หม้อไฟซุปใส/มะเขือเทศ + น้ำซีบัคธอร์น" } },
+      { id: "f_hemu_taoyuan", hub: "hemu", cat: "staple", cny: 88, parking: true, mild: true, halal: true, noLamb: true, noBeef: false, vegFriendly: true, nutFreeOption: true, cn: "禾木桃源風味餐廳（禾木橋窗景）", name: { zh: "禾木桃源風味餐廳・過油肉拌麵＆雪景窗位", en: "Hemu Taoyuan Bridge-View Noodle House (No Lamb)", th: "ร้านบะหมี่วิวสะพานเหอมู่ เถาหยวน (ไม่มีแกะ)" }, dish: { zh: "吉克普林滑雪後必食！過油肉拉條子、椒麻雞（可免辣）配禾木雪橋靚景", en: "Hand-pulled noodles & mild chicken with Hemu snow bridge views", th: "บะหมี่ดึงมือและไก่สูตรไม่เผ็ด พร้อมวิวสะพานหิมะเหอมู่" } }
     ];
 
     // =========================================================
@@ -450,9 +462,9 @@
     // =========================================================
     const ALL_SPOTS = [
       // Altay / Burqin / Hemu / Kanas (11)
-      { id: "a1", hub: "altay", core: true, cat: "snow", cny: 260, altM: 1320, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰將軍山國際滑雪度假區", title: { zh: "將軍山粉雪・夕陽魔毯與纜車", en: "Jiangjunshan Ski Resort & Sunset", th: "ลานสกีเจียงจวินซาน ชมอาทิตย์ตก" }, desc: { zh: "全國唯一市區高山雪場，長輩可搭暖廂纜車上山頂影日落。", en: "Rare urban ski resort with heated gondola views for seniors.", th: "ลานสกีในเมือง มีกระเช้าชมวิวพระอาทิตย์ตกสุดอลังการ" } },
+      { id: "a1", hub: "altay", core: true, cat: "ski", cny: 380, altM: 1320, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰將軍山國際滑雪度假區", title: { zh: "🎿 將軍山國際滑雪度假區（粉雪日夜滑＋夕陽派對）", en: "🎿 Jiangjunshan Ski Resort (Day/Night Ski & Sunset)", th: "🎿 ลานสกีเจียงจวินซาน (สกีกลางวัน/กลางคืน & ชมอาทิตย์ตก)" }, desc: { zh: "全國唯一市區 5S 高山雪場！60+條雪道新手到高手啱晒，黃昏山頂夕陽派對＋夜滑超正，唔滑亦可坐暖廂纜車。", en: "China’s only urban 5S ski resort! 60+ trails, epic sunset party & night ski; non-skiers take heated gondola.", th: "ลานสกี 5S ในเมืองแห่งเดียวในจีน กว่า 60 เส้นทาง มีปาร์ตี้ชมอาทิตย์ตกและไนท์สกี" } },
       { id: "a2", hub: "hemu", core: true, cat: "snow", cny: 100, altM: 1180, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰禾木村哈登觀景平台・晨霧雪屋", title: { zh: "禾木哈登晨霧＆童話雪蘑菇", en: "Hemu Village Snow Cabins & Mist", th: "หมู่บ้านเหอมู่ ชมหมอกเช้าและบ้านหิมะ" }, desc: { zh: "住暖氣木屋早起睇圖瓦村落炊煙晨霧，全村雪屋如奶油蛋糕。", en: "Wake to frosted wooden cabins, morning smoke & snow domes.", th: "หมู่บ้านไม้ท่ามกลางหิมะฟูราวกับเทพนิยายและหมอกยามเช้า" } },
-      { id: "a3", hub: "hemu", core: true, cat: "snow", cny: 320, altM: 1900, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "吉克普林國際滑雪度假區（觀光雲霄纜車）", title: { zh: "吉克普林・雲霄觀光纜車", en: "Jikepulin Cloud-Top Gondola", th: "กระเช้าชมทิวเขาหิมะ จี๋เค่อผู่หลิน" }, desc: { zh: "亞洲頂級雪山雲海，唔滑雪都可坐全封閉纜車上山嘆熱飲！", en: "Take the enclosed scenic gondola straight to snowy peaks & cafe!", th: "ไม่ต้องเล่นสกีก็ขึ้นกระเช้าปิดกระจกชมทะเลหมอกบนยอดเขาได้" } },
+      { id: "a3", hub: "hemu", core: true, cat: "ski", cny: 480, altM: 1900, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰禾木吉克普林國際滑雪度假區", title: { zh: "🎿 吉克普林國際滑雪度假區（亞洲最大粉雪場＋雲霄纜車）", en: "🎿 Jikepulin Ski Resort (Asia’s Largest Powder + Gondola)", th: "🎿 ลานสกีจี๋เค่อผู่หลิน (ลานสกีใหญ่สุดในเอเชีย + กระเช้า)" }, desc: { zh: "亞洲面積最大滑雪場！103條雪道＋1,466m落差，野雪粉雪天堂；唔滑雪家人可坐全封閉雲霄纜車上山飲熱朱古力！", en: "Asia’s largest ski area (103 trails, 1,466m drop) + enclosed scenic gondola & mountain cafe for non-skiers.", th: "ลานสกีใหญ่ที่สุดในเอเชีย 103 เส้นทาง หิมะฟูระดับโลก พร้อมกระเช้าปิดกระจกชมวิว" } },
       { id: "a4", hub: "hemu", core: false, cat: "culture", cny: 80, altM: 1120, easyWalk: true, wheelchair: false, heatedWc: false, permit: false, bestSeason: "snow", cn: "禾木村雪地馬拉爬犁體驗", title: { zh: "禾木雪地馬拉爬犁（古早雪橇）", en: "Hemu Traditional Horse Sleigh", th: "นั่งรถเลื่อนม้าโบราณบนหิมะ เหอมู่" }, desc: { zh: "長輩免走路坐毛毯馬拉木橇穿林海，小朋友興奮到尖叫。", en: "Zero-effort fur-lined horse sleigh ride through snow forest.", th: "นั่งรถเลื่อนหิมะคลุมผ้าห่มอุ่น ชมป่าสนโดยไม่ต้องเดิน" } },
       { id: "a5", hub: "kanas", core: true, cat: "snow", cny: 160, altM: 1375, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "喀納斯景區（三灣雪原・神仙灣晨霧）", title: { zh: "喀納斯三灣冬雪奇觀", en: "Kanas Lake Winter Three Bays", th: "ทะเลสาบคานาสือ ช่วงหิมะขาวโพลน" }, desc: { zh: "景區暖氣區間車直達三灣平緩觀景點，冰藍河灣極清靜。", en: "Heated shuttle drops you right at calm snowy river viewpoints.", th: "รถอุทยานมีฮีตเตอร์ส่งถึงจุดชมวิว 3 อ่าว หิมะสวยสงบ" } },
       { id: "a6", hub: "kanas", core: false, cat: "snow", cny: 40, altM: 1360, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "阿勒泰喀納斯白哈巴村（邊境雪村）", title: { zh: "西北第一雪村・白哈巴", en: "Baihaba Snow Village (Border Gem)", th: "หมู่บ้านหิมะไป๋ฮาปา (ชายแดน)" }, desc: { zh: "比禾木更清靜嘅雪地木屋群，需順道辦簡便邊境通行。", en: "Quiet snowy frontier cabins; peaceful alternative for photographers.", th: "หมู่บ้านไม้เงียบสงบริมชายแดน เหมาะแก่การถ่ายภาพมาก" } },
@@ -493,7 +505,14 @@
       { id: "k7", hub: "taxkorgan", core: false, cat: "snow", cny: 60, altM: 3100, easyWalk: true, wheelchair: true, heatedWc: true, permit: true, bestSeason: "all", cn: "塔什庫爾干石頭城＆金草灘平緩木棧道", title: { zh: "石頭城＆金草灘濕地平路棧道 (3,100m)", en: "Stone Fort & Golden Grasslands Boardwalk (3,100m)", th: "ป้อมหินโบราณ & ทางเดินไม้ทุ่งหญ้าทองคำ" }, desc: { zh: "全平緩寬闊木棧道零爬山壓力，黃昏雪山倒影極治癒（需邊防證）。", en: "Step-free wetland boardwalk facing snowy sunset peaks (Border Pass req).", th: "ทางเดินไม้เรียบไม่มีขั้นบันได ชมเงาภูเขาหิมะยามเย็น" } },
       { id: "k8", hub: "kashgar", core: false, cat: "indoor", cny: 0, altM: 1290, easyWalk: false, wheelchair: false, heatedWc: true, permit: false, bestSeason: "all", cn: "喀什高台民居＆非遺土陶手作坊（含石級巷弄）", title: { zh: "高台民居＆親子土陶拉胚（含台階）", en: "Gaotai Old Quarter & Pottery (Has Steps)", th: "บ้านดินโบราณ & ปั้นดินเผาสำหรับเด็ก (มีขั้นบันได)" }, desc: { zh: "古土屋斜坡台階＋室內親子拉胚製陶（輪椅建議轉去平地絲路館 k10）。", en: "Clay lanes with steps + fun kids pottery indoors (use k10 for wheelchairs).", th: "ซอยบ้านดินโบราณมีขั้นบันได สนุกกับเวิร์กช็อปปั้นดินเผาในร่ม" } },
       { id: "k9", hub: "kashgar", core: false, cat: "indoor", cny: 45, altM: 1290, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "艾提尕爾清真寺廣場＆喀什博物館（無障礙平地）", title: { zh: "艾提尕爾清真寺＆喀什博物館", en: "Id Kah Mosque & Kashgar Museum (Step-Free)", th: "มัสยิดอิดคาห์ & พิพิธภัณฑ์คัชการ์ (พื้นเรียบ)" }, desc: { zh: "唔上高原或輪椅長輩家庭最佳低海拔文化 Backup！全平層無障礙。", en: "Low-altitude step-free cultural backup right inside Kashgar city.", th: "ตัวเลือกสำรองในเมืองระดับต่ำ พื้นเรียบวีลแชร์เข้าสะดวก" } },
-      { id: "k10", hub: "kashgar", core: false, cat: "indoor", cny: 0, altM: 1290, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "喀什絲路恆溫手工藝展覽館（電梯無障礙）", title: { zh: "喀什絲路手工藝無障礙暖館", en: "Kashgar Silk Road Heated Craft Hall (Elevator)", th: "หอศิลป์หัตถกรรมคัชการ์ (มีลิฟต์/อบอุ่น)" }, desc: { zh: "全平地配升降電梯與暖氣洗手間，極適合輪椅長輩與小朋友睇維族花帽織錦。", en: "Flat indoor cultural market with elevators & heated restrooms for elders.", th: "อาคารในร่มมีลิฟต์และห้องน้ำอุ่น ชมงานผ้าไหมและหมวกอุยกูร์สบายๆ" } }
+      { id: "k10", hub: "kashgar", core: false, cat: "indoor", cny: 0, altM: 1290, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "喀什絲路恆溫手工藝展覽館（電梯無障礙）", title: { zh: "喀什絲路手工藝無障礙暖館", en: "Kashgar Silk Road Heated Craft Hall (Elevator)", th: "หอศิลป์หัตถกรรมคัชการ์ (มีลิฟต์/อบอุ่น)" }, desc: { zh: "全平地配升降電梯與暖氣洗手間，極適合輪椅長輩與小朋友睇維族花帽織錦。", en: "Flat indoor cultural market with elevators & heated restrooms for elders.", th: "อาคารในร่มมีลิฟต์และห้องน้ำอุ่น ชมงานผ้าไหมและหมวกอุยกูร์สบายๆ" } },
+      // V3.1 新增：新疆各大滑雪勝地、雪後溫泉與手信市集 (6)
+      { id: "s_koktokay", hub: "altay", core: true, cat: "ski", cny: 460, altM: 2200, easyWalk: false, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "新疆富蘊可可托海國際滑雪度假區", title: { zh: "🎿 可可托海國際滑雪度假區（亞洲最長雪季・9km 寶石大道）", en: "🎿 Koktokay Ski Resort (Asia’s Longest Season · 9km Trail)", th: "🎿 ลานสกีเค่อเค่อทัวไห่ (ฤดูสกียาวสุดในเอเชีย · ลานยาว 9 กม.)" }, desc: { zh: "距阿勒泰約 3–3.5 小時車程，國家隊訓練基地！1,350m 落差＋9km 超長中級道，3月一樣粉雪超靚。", en: "~3–3.5h drive from Altay. National team base with 1,350m vertical drop & famous 9km cruiser run!", th: "ขับรถ ~3–3.5 ชม. จากอัลไต หิมะฟูยาวถึง พ.ค. มีลานสกีความยาว 9 กม." } },
+      { id: "s_silkroad", hub: "urc", core: true, cat: "ski", cny: 320, altM: 1850, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "烏魯木齊南山絲綢之路山地度假區滑雪場", title: { zh: "🎿 絲綢之路山地滑雪度假區＋湯泉溫泉（烏市 1 小時）", en: "🎿 Silk Road Mountain Ski Resort & Hot Springs (1h from URC)", th: "🎿 ลานสกีซิลค์โรด & ออนเซ็น (1 ชม. จากอุรุมชี)" }, desc: { zh: "烏魯木齊南山 1 小時直達！氣溫溫和陽光足（約 -6°C），親子新手最易上手，滑完即刻喺度假區浸湯泉溫泉！", en: "1h from Urumqi! Sunny mild temps (-6°C), super beginner/family-friendly, with on-site hot springs!", th: "1 ชม. จากอุรุมชี แดดอุ่นเล่นง่ายเหมาะมือใหม่/ครอบครัว มีออนเซ็นในรีสอร์ท!" } },
+      { id: "s_baiyun", hub: "urc", core: false, cat: "ski", cny: 190, altM: 1650, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "snow", cn: "烏魯木齊白雲國際滑雪場度假區", title: { zh: "🎿 白雲國際滑雪場（親子新手平緩道＋雪圈玩雪）", en: "🎿 Baiyun Ski Resort (Family Beginner Slopes & Snow Tubing)", th: "🎿 ลานสกีไป๋อวิ๋น (ลานมือใหม่สำหรับเด็กและครอบครัว)" }, desc: { zh: "距烏市約 50 分鐘，超寬平緩魔毯初級道＋親子雪圈滑道，小朋友第一次學滑雪無壓力、性價比最高！", en: "50 mins from Urumqi. Wide gentle magic-carpet slopes & snow tubing — budget-friendly for kids!", th: "50 นาทีจากอุรุมชี ลานกว้างไม่ชัน เหมาะให้เด็กหัดเล่นสกีและเล่นห่วงยางหิมะ" } },
+      { id: "s_nalati", hub: "yining", core: false, cat: "ski", cny: 280, altM: 1800, easyWalk: true, wheelchair: false, heatedWc: true, permit: false, bestSeason: "snow", cn: "伊犁那拉提哈茵賽滑雪度假區", title: { zh: "🎿 那拉提哈茵賽國際滑雪度假區（伊犁林海粉雪）", en: "🎿 Nalati Hayinsai Ski Resort (Yili Alpine Forest Powder)", th: "🎿 ลานสกีนาลาถี ฮายินไซ่ (หิมะฟูกลางป่าสนอีหลี)" }, desc: { zh: "伊寧出發約 3.5 小時，置身天山雲杉林海滑雪，人少清靜雪質鬆軟，2–3月可連玩伊寧六星街同天鵝泉！", en: "~3.5h from Yining. Uncrowded spruce-forest powder runs; pairs well with Yining & Swan Lake.", th: "ขับรถ ~3.5 ชม. จากอีหนิง ลานสกีท่ามกลางป่าสน คนไม่พลุกพล่าน" } },
+      { id: "s_wujiang_onsen", hub: "tianchi", core: true, cat: "indoor", cny: 168, altM: 1150, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "新疆阜康天山天池五江國際溫泉城", title: { zh: "♨️ 天山天池五江富硒溫泉城（雪景露天泡湯）", en: "♨️ Tianshan Wujiang Selenium Hot Spring (Snow-View Onsen)", th: "♨️ ออนเซ็นอู่เจียง เทียนฉือ (แช่น้ำแร่ชมวิวหิมะ)" }, desc: { zh: "天池腳下富硒真溫泉！室外雪景泡池＋室內暖水池，滑完雪浸返個熱湯徹底放鬆雙腳，長輩小朋友至愛。", en: "Natural selenium hot springs near Tianchi! Outdoor snowy pools & warm indoor baths for post-ski recovery.", th: "บ่อน้ำแร่ธรรมชาติริมเขาเทียนซาน มีทั้งบ่อกลางแจ้งชมหิมะและในร่ม" } },
+      { id: "s_wubaili", hub: "altay", core: false, cat: "culture", cny: 0, altM: 920, easyWalk: true, wheelchair: true, heatedWc: true, permit: false, bestSeason: "all", cn: "阿勒泰五百里風情街（美食手信街）", title: { zh: "🎁 阿勒泰五百里風情街・雪後美食與手信市集", en: "🎁 Altay Wubaili Street · Post-Ski Dining & Souvenirs", th: "🎁 ถนนคนเดินอู่ไป๋หลี่ อัลไต (อาหาร & ของฝากหลังเล่นสกี)" }, desc: { zh: "離將軍山僅 5 分鐘！一站式食新疆菜兼買地道手信：阿勒泰駝奶粉、沙棘原漿、古老毛皮滑雪板紀念品、乾果。", en: "5 mins from Jiangjunshan! One-stop street for Xinjiang food, camel milk powder, sea-buckthorn & fur-ski gifts.", th: "ห่างเจียงจวินซาน 5 นาที รวมร้านอาหารและของฝาก นมอูฐ น้ำซีบัคธอร์น ผลไม้แห้ง" } }
     ];
 
     // =========================================================
@@ -561,7 +580,7 @@
     // =========================================================
     const UI = {
       zh: {
-        brandTitle: "雪嶺杏花・新疆家族手帳 V3.0",
+        brandTitle: "雪嶺杏花・新疆家族手帳 V3.1",
         brandSub: "全行程即時順路重構 × 營業時間配合 (HK$ / ≈¥)",
         backMap: "🗺️ 地圖首頁",
         editPass: "✏️ 修改出發地・人數・資料",
@@ -581,6 +600,7 @@
         navDaily: "每日",
         navVault: "景點庫",
         navFood: "美食",
+        navSki: "滑雪",
         navBudget: "預算",
         bdTitle: "📋 全行程互動 Breakdown 總覽",
         bdSub: "一眼睇晒 Day 1 至回程・按新疆北京時間（日照延後約2小時）計算車程與開關門時間，直接換項目即時順路重構！",
@@ -696,6 +716,7 @@
         diningBoxTitle: "🍜 美食預算 ＋ 🎫 景點門票",
         basedOnDays: "已按目前全部 {N} 日行程項目實時加總",
         filterAll: "全部",
+        filterSki: "🎿 滑雪勝地",
         filterSnow: "❄️ 冰雪藍冰",
         filterBlossom: "🌸 3月杏花",
         filterIndoor: "🏛️ 室內/Backup",
@@ -720,7 +741,7 @@
         noMatchMsg: "此篩選條件暫無吻合餐廳，請放寬條件試試～"
       },
       en: {
-        brandTitle: "Snow & Apricot · Xinjiang Techo V3.0",
+        brandTitle: "Snow & Apricot · Xinjiang Techo V3.1",
         brandSub: "Live Route & Opening-Hours Re-Architect (HK$ / ≈¥)",
         backMap: "🗺️ Map Home",
         editPass: "✏️ Edit Origin · Group",
@@ -740,6 +761,7 @@
         navDaily: "Daily",
         navVault: "Spots",
         navFood: "Dining",
+        navSki: "Ski Hub",
         navBudget: "Budget",
         bdTitle: "📋 Interactive Full-Trip Breakdown",
         bdSub: "All days at a glance with Xinjiang solar clock times, driving legs & opening hours. Swap any item to auto-rearchitect!",
@@ -855,6 +877,7 @@
         diningBoxTitle: "🍜 Dining & 🎫 Attractions",
         basedOnDays: "Calculated across all {N} scheduled days",
         filterAll: "All",
+        filterSki: "🎿 Ski Resorts",
         filterSnow: "❄️ Snow & Ice",
         filterBlossom: "🌸 Mar Blossoms",
         filterIndoor: "🏛️ Indoor Backup",
@@ -879,7 +902,7 @@
         noMatchMsg: "No restaurants match all active dietary filters — try unchecking one."
       },
       th: {
-        brandTitle: "หิมะสีฟ้า & แอปริคอต · ซินเจียง V3.0",
+        brandTitle: "หิมะสีฟ้า & แอปริคอต · ซินเจียง V3.1",
         brandSub: "จัดเส้นทาง + เวลาเปิด-ปิดอัตโนมัติ (บาท ฿ / ≈¥)",
         backMap: "🗺️ หน้าแผนที่",
         editPass: "✏️ แก้ไขต้นทาง・สมาชิก",
@@ -899,6 +922,7 @@
         navDaily: "รายวัน",
         navVault: "ที่เที่ยว",
         navFood: "อาหาร",
+        navSki: "สกี",
         navBudget: "งบประมาณ",
         bdTitle: "📋 สรุปแผนการเดินทางทั้งทริป (ปรับแก้สดได้)",
         bdSub: "ดูครบทุกวันพร้อมเวลาจริงในซินเจียง ระยะขับรถ และเวลาเปิด-ปิด กดเปลี่ยนรายการแล้วระบบจะจัดเส้นทางใหม่ทันที!",
@@ -1014,6 +1038,7 @@
         diningBoxTitle: "🍜 อาหาร & 🎫 ค่าเข้าสถานที่",
         basedOnDays: "คำนวณจากแผนจริงทั้งหมด {N} วัน",
         filterAll: "ทั้งหมด",
+        filterSki: "🎿 สกีรีสอร์ท",
         filterSnow: "❄️ หิมะ/น้ำแข็ง",
         filterBlossom: "🌸 ดอกไม้ มี.ค.",
         filterIndoor: "🏛️ ในร่ม/Backup",
@@ -1075,7 +1100,8 @@
       mapProvider: "amap",
       elderMode: false,
       dayPlans: [], // [{ hotel: {...}, locked: false, unlockedBuf: {}, slots: { morning:[], afternoon:[], evening:[] }, note: "" }]
-      checklist: {}
+      checklist: {},
+      skiChecklist: {}
     };
 
     function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
@@ -1304,9 +1330,13 @@
 
       const slots = { morning: [], afternoon: [], evening: [] };
 
-      // Morning
+      // Morning（若 Day 2 住阿勒泰，優先安排將軍山滑雪 a1！）
       if (!getFlightBufferType(dayIdx, "morning", total)) {
-        const sp1 = pickBestSpot(startHub, usedSpots, isMar);
+        let sp1 = null;
+        if (dayIdx === 1 && (endHub === "altay" || startHub === "altay") && !usedSpots.has("a1")) {
+          sp1 = ALL_SPOTS.find(s => s.id === "a1");
+        }
+        if (!sp1) sp1 = pickBestSpot(startHub, usedSpots, isMar);
         usedSpots.add(sp1.id);
         slots.morning.push({ kind: "spot", refId: sp1.id });
       }
@@ -1395,7 +1425,13 @@
       k1:  { openH: 10.0, closeH: 22.0, lastEntryH: 21.0, stayH: 2.0, closedDow: [],  bestSlot: "morning" },   // 喀什古城開城歌舞(10:30)
       k2:  { openH: 10.5, closeH: 22.5, lastEntryH: 21.5, stayH: 1.5, closedDow: [],  bestSlot: "evening" },   // 百年老茶館
       k8:  { openH: 10.0, closeH: 20.5, lastEntryH: 19.5, stayH: 1.5, closedDow: [],  bestSlot: "afternoon" }, // 高台民居
-      k10: { openH: 10.0, closeH: 20.5, lastEntryH: 19.5, stayH: 1.2, closedDow: [],  bestSlot: "evening" }    // 手工藝暖館
+      k10: { openH: 10.0, closeH: 20.5, lastEntryH: 19.5, stayH: 1.2, closedDow: [],  bestSlot: "evening" },   // 手工藝暖館
+      s_koktokay: { openH: 10.0, closeH: 18.0, lastEntryH: 16.0, stayH: 3.5, closedDow: [], bestSlot: "morning" },
+      s_silkroad: { openH: 10.5, closeH: 22.0, lastEntryH: 20.0, stayH: 3.0, closedDow: [], bestSlot: "morning" },
+      s_baiyun:   { openH: 10.5, closeH: 18.5, lastEntryH: 17.0, stayH: 2.5, closedDow: [], bestSlot: "morning" },
+      s_nalati:   { openH: 10.0, closeH: 18.0, lastEntryH: 16.5, stayH: 3.0, closedDow: [], bestSlot: "morning" },
+      s_wujiang_onsen: { openH: 10.0, closeH: 23.0, lastEntryH: 21.5, stayH: 2.0, closedDow: [], bestSlot: "evening" },
+      s_wubaili:  { openH: 10.5, closeH: 23.0, lastEntryH: 22.0, stayH: 1.5, closedDow: [], bestSlot: "evening" }
     };
 
     function getItemHours(kind, obj) {
@@ -1841,7 +1877,7 @@
     // =========================================================
     // 9. 視圖渲染
     // =========================================================
-    const views = ["passportView", "breakdownView", "mapHomeView", "itineraryView", "backupVaultView", "foodLibraryView", "budgetView", "transportView"];
+    const views = ["passportView", "breakdownView", "mapHomeView", "itineraryView", "skiHubView", "backupVaultView", "foodLibraryView", "budgetView", "transportView"];
 
     function updateHeader() {
       document.body.classList.toggle("lang-th", state.lang === "th");
@@ -1906,6 +1942,7 @@
       if (viewId === "breakdownView") renderBreakdownView();
       if (viewId === "mapHomeView") renderMapHome();
       if (viewId === "itineraryView") renderItinerary();
+      if (viewId === "skiHubView") renderSkiHubView();
       if (viewId === "backupVaultView") renderBackupVault();
       if (viewId === "foodLibraryView") renderFoodLibrary();
       if (viewId === "budgetView") renderBudgetView();
@@ -1922,12 +1959,13 @@
       const tabs = [
         { id: "breakdownView", icon: "📋", lbl: t("navBreakdown") },
         { id: "itineraryView", icon: "📅", lbl: t("navDaily") },
+        { id: "skiHubView", icon: "🎿", lbl: t("navSki") },
         { id: "backupVaultView", icon: "🎒", lbl: t("navVault") },
         { id: "foodLibraryView", icon: "🍜", lbl: t("navFood") },
         { id: "budgetView", icon: "💰", lbl: t("navBudget") }
       ];
       nav.innerHTML = `
-        <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1">
+        <div class="max-w-3xl mx-auto grid grid-cols-6 gap-0.5">
           ${tabs.map(tb => {
             const active = state.currentView === tb.id;
             return `
@@ -1959,7 +1997,7 @@
             <div class="space-y-2 text-center sm:text-left">
               <span class="inline-block px-3 py-1 rounded-full bg-[#FDE8F1] text-[#944466] text-xs font-extrabold">🚀 VERSION 3.0・SMART ROUTE &amp; HOURS TECHO</span>
               <h1 class="text-xl sm:text-2xl font-extrabold text-[#334059]">
-                ${state.lang==="th" ? "วางแผนเที่ยวซินเจียง V3.0 ปรับแก้สดทั้งทริป + เรียงเส้นทางและเวลาเปิด-ปิดอัตโนมัติ!" : state.lang==="en" ? "Xinjiang V3.0: Live Full-Trip Breakdown, Opening-Hours & Smooth Routing!" : "新疆 V3.0：一頁睇晒全行程 Breakdown，<span class='diary-wave'>改項目即按順路與營業時間重構</span>！"}
+                ${state.lang==="th" ? "วางแผนเที่ยวซินเจียง V3.1 ปรับแก้สดทั้งทริป + เรียงเส้นทางและเวลาเปิด-ปิดอัตโนมัติ!" : state.lang==="en" ? "Xinjiang V3.0: Live Full-Trip Breakdown, Opening-Hours & Smooth Routing!" : "新疆 V3.0：一頁睇晒全行程 Breakdown，<span class='diary-wave'>改項目即按順路與營業時間重構</span>！"}
               </h1>
               <p class="text-xs text-[#5E6C84]">
                 ${state.lang==="th" ? "สลับ จีน/อังกฤษ(HK$) และไทย(฿) พร้อมราคาอ้างอิง ≈¥ · เลือกวันที่และสมาชิกก่อน แล้วค่อยเลือกโรงแรมแต่ละคืน!" : state.lang==="en" ? "CN/EN (HK$) & Thai (฿) with ≈¥ RMB hints · Set dates & travelers first, then tailor nightly hotels & Amap navigation!" : "支援繁中(HK$) / EN(HK$) / ไทย(฿) 兼顯示 ≈¥ 參考價・先定日期同人數，再揀每晚酒店，改任何景點即時順路重排！"}
@@ -2258,6 +2296,7 @@
             </div>
             <div class="flex flex-wrap items-center gap-2 shrink-0">
               <button id="bdOptimizeAllBtn" class="px-4 py-2 rounded-full text-xs font-extrabold bg-gradient-to-r from-[#87C1EE] via-[#B49AE6] to-[#EE97BD] text-white shadow cursor-pointer">${t("optimizeAllBtn")}</button>
+              <button id="bdGoSkiBtn" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#E8F4FE] border-2 border-[#9ECBF2] text-[#28537D] cursor-pointer">🎿 ${t("navSki")}</button>
               <button id="bdGoMapBtn" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-white border-2 border-[#D4E6F8] text-[#325A82] cursor-pointer">${t("backMap")}</button>
               <button id="bdExportBtn" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#FDE8F1] text-[#944466] border-2 border-[#F5C5DA] cursor-pointer">${t("exportBtn")}</button>
             </div>
@@ -2345,6 +2384,7 @@
       `;
 
       document.getElementById("bdOptimizeAllBtn").addEventListener("click", optimizeWholeTrip);
+      document.getElementById("bdGoSkiBtn").addEventListener("click", () => showView("skiHubView"));
       document.getElementById("bdGoMapBtn").addEventListener("click", () => showView("mapHomeView"));
       document.getElementById("bdExportBtn").addEventListener("click", openExportModal);
 
@@ -2427,7 +2467,14 @@
             </p>
           </button>
 
-          <!-- 2. 35 景點 Backup 寶庫 -->
+          <!-- 1B. V3.1 新疆滑雪勝地・溫泉・租借專區 -->
+          <button data-goto="skiHubView" class="map-btn pumpkin-ice p-5 text-left cursor-pointer bg-gradient-to-br from-[#F2F9FF] to-[#FFF5FA]">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#D8EEFE] text-[#265480] text-xs font-extrabold">★ NEW V3.1 · 5 SKI RESORTS + ONSEN + RENTAL</span>
+            <h3 class="text-xl font-extrabold text-[#334059] mt-2">🎿 ${state.lang==="th" ? "ศูนย์รวมสกีรีสอร์ท ออนเซ็น & เช่าอุปกรณ์" : state.lang==="en" ? "Xinjiang Ski Resorts, Onsen & Gear Rental Hub" : "新疆滑雪勝地・溫泉手信＆租借攻略"}</h3>
+            <p class="text-xs text-[#66738C] mt-1">${state.lang==="th" ? "เจียงจวินซาน จี๋เค่อผู่หลิน เค่อเค่อทัวไห่ ซิลค์โรด พร้อมลิงก์จองและเช็กลิสต์เตรียมอุปกรณ์!" : state.lang==="en" ? "Jiangjunshan, Jikepulin, Koktokay, Silk Road & Nalati — hotels, hot springs, souvenirs, rental prices & prep checklist!" : "將軍山・吉克普林・可可托海・絲綢之路・那拉提全對比＋酒店溫泉手信＋雪具租借清單與預約連結！"}</p>
+          </button>
+
+          <!-- 2. 景點 Backup 寶庫 -->
           <button data-goto="backupVaultView" class="map-btn pumpkin-blossom p-5 text-left cursor-pointer">
             <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FBD8E7] text-[#8F3E61] text-xs font-extrabold">35 Spots · 19 Backup</span>
             <h3 class="text-xl font-extrabold text-[#334059] mt-2">🎒 ${state.lang==="th" ? `คลัง ${ALL_SPOTS.length} ที่เที่ยว Backup` : state.lang==="en" ? `${ALL_SPOTS.length}-Spot Backup Vault` : `${ALL_SPOTS.length} 景點 Backup 寶庫`}</h3>
@@ -2686,6 +2733,7 @@
         const tabs = isSpot
           ? [
               { id: "all", lbl: `${t("filterAll")} (${ALL_SPOTS.length})` },
+              { id: "ski", lbl: t("filterSki") },
               { id: "snow", lbl: t("filterSnow") },
               { id: "blossom", lbl: t("filterBlossom") },
               { id: "indoor", lbl: t("filterIndoor") },
@@ -2856,12 +2904,261 @@
     }
 
     // ---- VIEW 4: 35 景點 Backup 寶庫（可直接指定加入某日嘅早／午／晚！） ----
+
+    // ---- VIEW 3B (V3.1 NEW): 新疆滑雪勝地研究庫・酒店溫泉手信・租借清單與行前準備 ----
+    const SKI_RESORTS_REPO = [
+      {
+        spotId: "a1", defaultDay: 1,
+        badge: { zh: "🏆 首選・市區直達＋夕陽夜滑", en: "🏆 #1 Urban Ski + Sunset & Night Ski", th: "🏆 แนะนำอันดับ 1 ในเมือง + ไนท์สกี" },
+        name: { zh: "阿勒泰・將軍山國際滑雪度假區", en: "Altay · Jiangjunshan International Ski Resort", th: "อัลไต · ลานสกีเจียงจวินซาน" },
+        drive: { zh: "距阿勒泰市區 5–10 分鐘（烏市飛 1h / 雪都號軟臥 9h）", en: "5–10 min from Altay town (1h flight or overnight sleeper from URC)", th: "5–10 นาทีจากตัวเมืองอัลไต (บิน 1 ชม. จากอุรุมชี)" },
+        stats: { zh: "雪道 60+ 條｜海拔 1,320m｜落差 460m｜日場 10:30–18:30・夜場 19:30–22:30", en: "60+ trails · Alt 1,320m · Drop 460m · Day 10:30–18:30 / Night 19:30–22:30", th: "กว่า 60 เส้นทาง · สูง 1,320 ม. · กลางวัน 10:30–18:30 / กลางคืน 19:30–22:30" },
+        level: { zh: "新手・親子・進階・唔滑雪睇日落都啱", en: "Beginners, Families, Intermediate & Sunset Sightseers", th: "มือใหม่ ครอบครัว ขั้นกลาง และคนชมวิวอาทิตย์ตก" },
+        cny: 380,
+        hotelOnsen: { zh: "🏨 阿勒泰將軍山雪都滑雪酒店（5分鐘車程＋雪具烘乾室）｜♨️ 市區汗蒸養生湯泉放鬆", en: "🏨 Xuedu Ski Hotel (5m + boot dryers) · ♨️ Altay town spa/steam recovery", th: "🏨 รร.เสวี่ยตู (5 นาที มีห้องอบรองเท้า) · ♨️ สปาผ่อนคลายในเมือง" },
+        foodSouvenir: { zh: "🍜 五百里風情街暖身火鍋、阿勒泰羊排抓飯｜🎁 駝奶粉、沙棘原漿、毛皮滑雪板紀念品", en: "🍜 Wubaili Street hotpot & pilaf · 🎁 Camel milk powder, sea-buckthorn & fur-ski craft", th: "🍜 หม้อไฟถนนอู่ไป๋หลี่ · 🎁 นมอูฐ น้ำซีบัคธอร์น ของที่ระลึกสกีโบราณ" },
+        tripUrl: "https://hk.trip.com/travel-guide/attraction/altay-city/jiangjunshan-international-ski-resort-56580159",
+        miniProg: "大喀",
+        cn: "阿勒泰將軍山國際滑雪度假區"
+      },
+      {
+        spotId: "a3", defaultDay: 2,
+        badge: { zh: "🏔️ 亞洲最大・103 條野雪粉雪道", en: "🏔️ Asia’s Largest · 103 Powder Trails", th: "🏔️ ใหญ่สุดในเอเชีย · 103 เส้นทาง" },
+        name: { zh: "禾木・吉克普林國際滑雪度假區", en: "Hemu · Jikepulin International Ski Resort", th: "เหอมู่ · ลานสกีจี๋เค่อผู่หลิน" },
+        drive: { zh: "距阿勒泰約 3.5–4 小時車程（布爾津出發約 3 小時）", en: "~3.5–4h drive from Altay (~3h from Burqin)", th: "ขับรถ ~3.5–4 ชม. จากอัลไต (~3 ชม. จากปู้เอ่อร์จิน)" },
+        stats: { zh: "雪道 103 條｜海拔 1,900–2,848m｜落差 1,466m｜營業 10:00–17:30（16:00 停入）", en: "103 trails · Drop 1,466m · Hours 10:00–17:30 (Last entry 16:00)", th: "103 เส้นทาง · ต่างระดับ 1,466 ม. · เปิด 10:00–17:30" },
+        level: { zh: "初中級至粉雪高手＋全封閉雲霄觀光纜車（長輩啱）", en: "All levels + Powder pros + Enclosed gondola for non-skiers", th: "ทุกระดับ + สายพาวเดอร์ + กระเช้าปิดกระจกสำหรับผู้ไม่เล่นสกี" },
+        cny: 480,
+        hotelOnsen: { zh: "🏨 禾木吉克普林希爾頓惠庭 / 24H 地暖雪蘑菇木屋｜♨️ 木屋地暖熱浴＋熱奶茶暖身", en: "🏨 Hilton Home2 Hemu / 24h heated snow cabins", th: "🏨 Hilton Home2 เหอมู่ / บ้านไม้ฮีตเตอร์ 24 ชม." },
+        foodSouvenir: { zh: "🍜 禾木桃源風味過油肉拌麵、雪屋炭燒銅鍋土火鍋｜🎁 圖瓦手工羊毛氈、松子、奶疙瘩", en: "🍜 Hemu Taoyuan noodles & copper-pot hotpot · 🎁 Tuva wool crafts & pine nuts", th: "🍜 บะหมี่เถาหยวน หม้อไฟบ้านหิมะ · 🎁 งานผ้าขนสัตว์และถั่วสน" },
+        tripUrl: "https://hk.trip.com/guide/destination/%E6%96%B0%E7%96%86%E6%BB%91%E9%9B%AA.html",
+        miniProg: "大喀",
+        cn: "阿勒泰禾木吉克普林國際滑雪度假區"
+      },
+      {
+        spotId: "s_koktokay", defaultDay: 2,
+        badge: { zh: "❄️ 亞洲最長雪季・國家隊訓練場", en: "❄️ Longest Season (Oct–May) · Pro Base", th: "❄️ ฤดูสกียาวสุดในเอเชีย · ฐานทีมชาติ" },
+        name: { zh: "富蘊・可可托海國際滑雪度假區", en: "Fuyun · Koktokay International Ski Resort", th: "ฟู่อวิ้น · ลานสกีเค่อเค่อทัวไห่" },
+        drive: { zh: "距阿勒泰約 3–3.5 小時車程（烏市自駕約 6.5 小時）", en: "~3–3.5h drive from Altay (~6.5h from Urumqi)", th: "ขับรถ ~3–3.5 ชม. จากอัลไต (~6.5 ชม. จากอุรุมชี)" },
+        stats: { zh: "9km 寶石大道｜海拔 2,200–3,100m｜落差 1,350m｜營業 10:00–18:00", en: "9km Gem Trail · Drop 1,350m · Hours 10:00–18:00 (Oct–May)", th: "ลานยาว 9 กม. · ต่างระดับ 1,350 ม. · เปิด 10:00–18:00" },
+        level: { zh: "中級至高手粉雪天堂（3 月雪質依然極乾爽）", en: "Intermediate to Advanced powder heaven (great even in March!)", th: "เหมาะระดับกลางถึงโปร (เดือนมีนาคมหิมะยังฟูมาก)" },
+        cny: 460,
+        hotelOnsen: { zh: "🏨 可可托海美居滑雪酒店 / 芳華故事｜♨️ 回烏市順路可停古海溫泉／五江溫泉", en: "🏨 Mercure Koktokay Ski Hotel · ♨️ Pair with Wujiang Hot Spring on return", th: "🏨 Mercure เค่อเค่อทัวไห่ · ♨️ แวะแช่ออนเซ็นขากลับอุรุมชี" },
+        foodSouvenir: { zh: "🍜 額爾齊斯河冷水狗魚、富蘊手抓羊肉｜🎁 可可托海海藍寶／碧璽飾品、黑加侖果乾", en: "🍜 Irtysh cold-water fish & Fuyun lamb · 🎁 Koktokay mineral stones & blackcurrants", th: "🍜 ปลาแม่น้ำเย็นและเนื้อแกะ · 🎁 อัญมณีท้องถิ่นและผลไม้แห้ง" },
+        tripUrl: "https://hk.trip.com/travel-guide/attraction/fuyun/keketuohai-international-ski-resort-79459323",
+        miniProg: "大喀",
+        cn: "新疆富蘊可可托海國際滑雪度假區"
+      },
+      {
+        spotId: "s_silkroad", defaultDay: 1,
+        badge: { zh: "♨️ 滑雪＋溫泉一站式・烏市 1 小時", en: "♨️ Ski + Hot Spring Resort · 1h from URC", th: "♨️ สกี + ออนเซ็นในที่เดียว · 1 ชม. จากอุรุมชี" },
+        name: { zh: "烏魯木齊南山・絲綢之路山地度假區", en: "Urumqi Nanshan · Silk Road Mountain Resort", th: "อุรุมชี · ลานสกีซิลค์โรด & ออนเซ็น" },
+        drive: { zh: "距烏魯木齊市區／機場約 1 小時車程（最唔使長途拉車！）", en: "~1h drive from Urumqi downtown/airport (easiest access!)", th: "ขับรถ ~1 ชม. จากอุรุมชี (เดินทางง่ายสุด!)" },
+        stats: { zh: "暖陽粉雪（約 -6°C）｜海拔 1,850m｜日場 10:30–18:30・夜場至 22:00", en: "Sunny mild (-6°C) · Alt 1,850m · Day + Night Ski till 22:00", th: "แดดอุ่น (-6°C) · เปิด 10:30–22:00 (มีไนท์สกี)" },
+        level: { zh: "親子新手、怕太凍長輩、輕鬆滑雪＋浸溫泉首選", en: "Best for beginners, kids & ski-then-onsen comfort!", th: "เหมาะมือใหม่ เด็ก และสายสกี+แช่ออนเซ็นสบายๆ" },
+        cny: 320,
+        hotelOnsen: { zh: "🏨 絲綢之路湯泉度假酒店｜♨️ 場內即有「絲綢之路湯泉」，另可配 1.5h 外「天池五江富硒溫泉城」", en: "🏨 Silk Road Hot Spring Hotel · ♨️ On-site thermal pools + Wujiang Onsen nearby", th: "🏨 รร.ออนเซ็นซิลค์โรด · ♨️ แช่ออนเซ็นในรีสอร์ทได้ทันที" },
+        foodSouvenir: { zh: "🍜 南山哈薩克土雞鍋、烏市石榴紅了抓飯｜🎁 國際大巴扎葡萄乾、無花果乾、玫瑰饢", en: "🍜 Nanshan chicken pot & Urumqi pilaf · 🎁 Grand Bazaar dried figs, raisins & rose naan", th: "🍜 หม้อไฟไก่หนานซาน · 🎁 ลูกเกดและของฝากตลาดแกรนด์บาซาร์" },
+        tripUrl: "https://hk.trip.com/guide/destination/%E6%96%B0%E7%96%86%E6%BB%91%E9%9B%AA.html",
+        miniProg: "絲綢之路山地度假區",
+        cn: "烏魯木齊南山絲綢之路山地度假區滑雪場"
+      },
+      {
+        spotId: "s_nalati", defaultDay: 3,
+        badge: { zh: "🌲 伊犁林海粉雪・人少清靜", en: "🌲 Yili Forest Powder · Uncrowded", th: "🌲 หิมะฟูกลางป่าสนอีหลี · คนไม่แน่น" },
+        name: { zh: "伊犁・那拉提哈茵賽國際滑雪度假區", en: "Yili · Nalati Hayinsai Ski Resort", th: "อีหลี · ลานสกีนาลาถี ฮายินไซ่" },
+        drive: { zh: "距伊寧約 3.5 小時（適合賽里木湖＋伊犁線加插！）", en: "~3.5h from Yining (pairs with Sayram Blue Ice + Yining route)", th: "ขับรถ ~3.5 ชม. จากอีหนิง (จับคู่ทริปไซ่หลี่มู่ได้ลงตัว)" },
+        stats: { zh: "天山雲杉雪道｜海拔 1,800m｜營業 10:00–18:00", en: "Spruce forest trails · Alt 1,800m · Hours 10:00–18:00", th: "ลานสกีกลางป่าสน · สูง 1,800 ม. · เปิด 10:00–18:00" },
+        level: { zh: "初級至中級家庭旅客，影相極靚唔使排長龍", en: "Beginner to Intermediate families seeking scenic quiet runs", th: "ครอบครัวระดับเริ่มต้น-กลาง วิวสวยถ่ายรูปปัง" },
+        cny: 280,
+        hotelOnsen: { zh: "🏨 那拉提景區暖氣度假酒店 / 伊寧六星街庭院民宿", en: "🏨 Nalati heated resort / Yining Six-Star Street courtyard", th: "🏨 รีสอร์ทนาลาถี / บูทีคโฮเทลถนนหกดาวอีหนิง" },
+        foodSouvenir: { zh: "🍜 伊寧果木烤脆皮雞、六星街手工鮮奶雪糕｜🎁 伊犁天然薰衣草精油、黑蜂蜜、樹上乾杏", en: "🍜 Yining wood-fired chicken & gelato · 🎁 Yili lavender oil, black honey & dried apricots", th: "🍜 ไก่ย่างอีหนิง ไอศกรีมนมสด · 🎁 น้ำมันลาเวนเดอร์ น้ำผึ้งป่า" },
+        tripUrl: "https://hk.trip.com/guide/destination/%E6%96%B0%E7%96%86%E6%BB%91%E9%9B%AA.html",
+        miniProg: "智遊那拉提",
+        cn: "伊犁那拉提哈茵賽滑雪度假區"
+      }
+    ];
+
+    const SKI_PREP_ITEMS = [
+      { id: "sk_doc", zh: "🪪 帶齊有效回鄉證／護照（新疆所有雪場實名購票＋租雪具按金必用）", en: "🪪 Passport / Home Return Permit (mandatory for real-name ski pass & deposit)", th: "🪪 พาสปอร์ต (จำเป็นสำหรับซื้อบัตรสกีและมัดจำอุปกรณ์ทุกแห่ง)" },
+      { id: "sk_app", zh: "📱 預先喺微信搜尋「大喀」（阿勒泰雪場）或「絲綢之路山地度假區」小程式睇雪票／接駁車", en: "📱 Pre-search WeChat Mini Program '大喀' (Altay resorts) or Trip.com for ski passes", th: "📱 เตรียมแอป WeChat ค้นหา '大喀' หรือจองบัตรล่วงหน้าผ่าน Trip.com" },
+      { id: "sk_base", zh: "🧥 自備速乾保暖內衣（切忌純棉，流汗會凍親）＋2–3 對長筒厚滑雪襪", en: "🧥 Pack merino/quick-dry thermal base layer (no cotton!) + 2–3 long ski socks", th: "🧥 เตรียมชุดลองจอนแห้งเร็ว (ห้ามผ้าฝ้าย) + ถุงเท้าสกียาว 2–3 คู่" },
+      { id: "sk_glove", zh: "🧤 自備防水觸屏滑雪手套＋防風護臉面罩（雪場一般唔租衛生貼身件）", en: "🧤 Bring waterproof ski gloves & windproof balaclava/face mask (not rented)", th: "🧤 เตรียมถุงมือกันน้ำและหน้ากากกันลม (ลานสกีไม่ให้เช่าของใช้ส่วนตัว)" },
+      { id: "sk_warm", zh: "🔋 準備暖包（貼手機背防零下 20°C 斷電）＋高倍數防曬霜與潤唇膏", en: "🔋 Pack phone/hand warmers (prevents -20°C battery drop) + SPF50+ sunscreen & lip balm", th: "🔋 แผ่นร้อนแปะมือถือกันแบตดับที่ -20°C + ครีมกันแดด SPF50+ และลิปมัน" },
+      { id: "sk_shop", zh: "💡 慳錢貼士：阿勒泰市區／富蘊縣城雪具店租雪服頭盔護具比雪場內平 20–30% 兼免排隊！", en: "💡 Pro Tip: Renting jackets/helmets/pads in Altay/Fuyun town saves 20–30% & skips lines!", th: "💡 ทริคประหยัด: เช่าชุด/หมวกในร้านตัวเมืองอัลไตถูกกว่าในลานสกี 20–30% และไม่ต้องต่อคิว!" }
+    ];
+
+    function renderSkiHubView() {
+      ensureDayPlans(false);
+      const days = getTripDays();
+      const box = document.getElementById("skiHubView");
+      const zh = state.lang === "zh", th = state.lang === "th";
+
+      const gearIncluded = [
+        { zh: "🎿 雙板／單板滑雪板（含固定器）", en: "🎿 Skis or Snowboard (with bindings)", th: "🎿 สกีหรือสโนว์บอร์ดพร้อมตัวยึด" },
+        { zh: "🥾 滑雪鞋（記得著厚長襪試碼）", en: "🥾 Ski / Snowboard Boots", th: "🥾 รองเท้าสกี/สโนว์บอร์ด" },
+        { zh: "🥢 雙板雪杖（單板無需）", en: "🥢 Ski Poles (for skiing)", th: "🥢 ไม้ค้ำสกี" }
+      ];
+      const gearRentExtra = [
+        { lbl: zh ? "⛑️ 頭盔（坐纜車強制必戴！）" : th ? "⛑️ หมวกกันน็อก (บังคับใส่ขึ้นกระเช้า!)" : "⛑️ Helmet (Mandatory for gondolas!)", cny: 40 },
+        { lbl: zh ? "🥽 防霧滑雪鏡（防雪盲＋擋風）" : th ? "🥽 แว่นตาสกีกันฝ้า (กันแสงสะท้อน)" : "🥽 Anti-Fog Ski Goggles", cny: 40 },
+        { lbl: zh ? "🧥 防水雪服＋雪褲套裝" : th ? "🧥 ชุดสกีกันน้ำ (เสื้อ+กางเกง)" : "🧥 Waterproof Ski Jacket & Pants", cny: 110 },
+        { lbl: zh ? "🐢 護臀／護膝／護腕（新手必租！）" : th ? "🐢 สนับก้น/เข่า/ข้อมือ (มือใหม่ควรเช่า!)" : "🐢 Hip/Knee/Wrist Pads (Beginner must!)", cny: 40 },
+        { lbl: zh ? "🔐 雪場儲物櫃" : th ? "🔐 ล็อกเกอร์เก็บของ" : "🔐 Resort Locker", cny: 30 }
+      ];
+      const gearSelfBring = [
+        { zh: "👕 速乾排汗保暖內衣（忌純棉）", en: "👕 Quick-dry thermal base layers (no cotton)", th: "👕 ชุดลองจอนระบายเหงื่อ (ห้ามผ้าฝ้าย)" },
+        { zh: "🧦 長筒加厚滑雪襪（至少 2–3 對）", en: "🧦 Thick over-the-calf ski socks (2–3 pairs)", th: "🧦 ถุงเท้าสกีหนาแบบยาว (2–3 คู่)" },
+        { zh: "🧤 防水觸屏手套＋防風護臉面罩", en: "🧤 Waterproof gloves & windproof balaclava", th: "🧤 ถุงมือกันน้ำ & หน้ากากกันลม" },
+        { zh: "🧴 SPF50+ 防曬、潤唇膏、手機暖包", en: "🧴 SPF50+ sunscreen, lip balm & phone warmers", th: "🧴 กันแดด SPF50+ ลิปมัน แผ่นร้อนแปะมือถือ" }
+      ];
+
+      box.innerHTML = `
+        <div class="pumpkin-ice p-5 space-y-2 relative">
+          <div class="washi-blossom h-4 w-28 rounded-sm absolute -top-2 left-8 rotate-[-2deg]"></div>
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="inline-block px-3 py-0.5 rounded-full bg-[#D8EEFE] text-[#265480] text-xs font-extrabold">🎿 V3.1 XINJIANG SKI · ONSEN · RENTAL HUB</span>
+              <h2 class="text-xl sm:text-2xl font-extrabold text-[#334059] mt-1">
+                ${th ? "คลังข้อมูลสกีรีสอร์ทซินเจียง ออนเซ็น ของฝาก & การเช่าอุปกรณ์" : zh ? "新疆滑雪勝地研究庫・酒店溫泉手信＆租借全攻略" : "Xinjiang Ski Resorts, Hot Springs, Souvenirs & Gear Rental Hub"}
+              </h2>
+              <p class="text-xs text-[#61708A] mt-0.5">
+                ${th ? "เปรียบเทียบ 5 ลานสกีดัง (ทั้งใกล้เมืองและขับรถไกล) กดเพิ่มเข้า Day 2 หรือวันไหนก็ได้ทันที!" : zh ? "涵蓋將軍山同 4 大遠程粉雪勝地＋配套酒店、雪景溫泉、地道食飯買手信，仲可以一鍵加入 Day 2 或任何一日行程！" : "Compare Jiangjunshan & 4 drive-to powder resorts with hotels, hot springs, souvenirs, rental gear rates & 1-click pin to Day 2!"}
+              </p>
+            </div>
+            <button id="skiBackBdBtn" class="px-4 py-2 rounded-full text-xs font-extrabold bg-[#FDE8F1] text-[#944466] border-2 border-[#F5C5DA] cursor-pointer">📋 ${t("navBreakdown")}</button>
+          </div>
+        </div>
+
+        <!-- 1. 新疆 5 大滑雪勝地對比＋一鍵加入行程 -->
+        <div class="space-y-4">
+          ${SKI_RESORTS_REPO.map(r => {
+            const defIdx = Math.min(r.defaultDay, Math.max(0, days.length - 1));
+            return `
+              <div class="pumpkin-ice p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-start justify-between gap-2">
+                  <div>
+                    <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#FFF0F6] text-[#944466] border border-[#F5C5DA] text-[11px] font-extrabold">${loc(r.badge)}</span>
+                    <h3 class="text-base sm:text-lg font-extrabold text-[#334059] mt-1">${loc(r.name)}</h3>
+                    <div class="text-xs font-bold text-[#4D6380]">🚗 ${loc(r.drive)}</div>
+                  </div>
+                  <div class="text-right">
+                    <div class="text-xs font-extrabold text-[#944466] bg-[#FFF3F8] px-3 py-1 rounded-full border border-[#F4C4D8]">🎟️ ${fmtMoney(r.cny)} / ${t("dayWord")}</div>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+                  <div class="p-3 rounded-2xl bg-[#F4FAFF] border border-[#D4E6F8] space-y-1">
+                    <div class="font-extrabold text-[#28537D]">📊 ${loc(r.stats)}</div>
+                    <div class="text-[#5B6B85] font-bold">👥 ${loc(r.level)}</div>
+                  </div>
+                  <div class="p-3 rounded-2xl bg-[#FFF8F1] border border-[#F5D8BC] space-y-1">
+                    <div class="font-bold text-[#7A4A23]">${loc(r.hotelOnsen)}</div>
+                    <div class="font-bold text-[#6E5640]">${loc(r.foodSouvenir)}</div>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-dashed border-[#DCEBF8] text-xs">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <a href="${r.tripUrl}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-[#EEF6FE] border border-[#C6E0F7] font-extrabold text-[#28537D] hover:underline">🎫 Trip.com ${zh ? "雪票/攻略" : th ? "จองบัตร" : "Tickets"}</a>
+                    <a href="${mapsUrl(r.cn)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-full bg-white border border-[#DCEBF8] font-extrabold text-[#4978B0] hover:underline">${mapBtnLabel()}</a>
+                    <button type="button" data-copymini="${r.miniProg}" class="copy-mini-btn px-3 py-1.5 rounded-full bg-[#ECF9F0] border border-[#BFE6CB] font-extrabold text-[#266842] cursor-pointer">💬 ${zh ? "微信小程式" : th ? "WeChat Mini" : "WeChat"}: ${r.miniProg}</button>
+                  </div>
+                  <div class="flex items-center gap-1.5">
+                    <select data-skiday="${r.spotId}" class="px-2.5 py-1.5 rounded-full bg-[#FFF3F8] border border-[#F2C0D6] font-extrabold text-[#944466]">
+                      ${days.map((_, i) => `<option value="${i}" ${i===defIdx ? 'selected' : ''}>Day ${i + 1}</option>`).join("")}
+                    </select>
+                    <button type="button" data-pinski="${r.spotId}" class="pin-ski-btn px-3.5 py-1.5 rounded-full bg-gradient-to-r from-[#87C1EE] to-[#EA9AC0] text-white font-extrabold shadow cursor-pointer">📌 ${zh ? "加入行程" : th ? "เพิ่มลงแผน" : "Add to Trip"}</button>
+                  </div>
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+
+        <!-- 2. 滑雪裝備租借對照表（包咩 vs 另租價錢 vs 必自備） -->
+        <div class="pumpkin-blossom p-4 sm:p-5 space-y-3">
+          <h3 class="text-base sm:text-lg font-extrabold text-[#334059]">
+            ${th ? "🎒 ตารางเช่าอุปกรณ์สกี (รวมในบัตร vs เช่าเพิ่ม vs ต้องเตรียมเอง)" : zh ? "🎒 滑雪裝備租借全對照（雪票包咩 vs 現場另租參考價 vs 必自備）" : "🎒 Ski Gear Rental Matrix (Included vs Rent Extra vs Must Bring)"}
+          </h3>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3.5 rounded-2xl bg-[#F1FBF4] border-2 border-[#C4E8CE] space-y-2">
+              <div class="font-extrabold text-sm text-[#24663E]">✅ ${zh ? "「含雪具」雪票一般已包" : th ? "รวมในบัตรสกี (แบบรวมอุปกรณ์)" : "Included in Ticket+Gear Pass"}</div>
+              <ul class="space-y-1.5 font-bold text-[#445B4D]">
+                ${gearIncluded.map(g => `<li>${loc(g)}</li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#FFF8F1] border-2 border-[#F5D6BA] space-y-2">
+              <div class="font-extrabold text-sm text-[#8A542B]">🏷️ ${zh ? "需另外租借（每日參考價）" : th ? "เช่าเพิ่มหน้างาน (ราคา/วัน)" : "Rent Separately (Est. / Day)"}</div>
+              <ul class="space-y-1.5 font-bold text-[#6B5038]">
+                ${gearRentExtra.map(g => `<li class="flex justify-between gap-2"><span>${g.lbl}</span><span class="shrink-0 text-[#944466]">${fmtMoney(g.cny)}</span></li>`).join("")}
+              </ul>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-[#FFF3F8] border-2 border-[#F5C5DA] space-y-2">
+              <div class="font-extrabold text-sm text-[#944466]">🎒 ${zh ? "必須預先自備（雪場唔租）" : th ? "ต้องเตรียมไปเอง (ไม่มีให้เช่า)" : "Must Bring Yourself (Not Rented)"}</div>
+              <ul class="space-y-1.5 font-bold text-[#6E495A]">
+                ${gearSelfBring.map(g => `<li>${loc(g)}</li>`).join("")}
+              </ul>
+            </div>
+          </div>
+          <div class="flex flex-wrap items-center gap-2 pt-1 text-xs">
+            <a href="https://hk.trip.com/guide/destination/%E6%96%B0%E7%96%86%E6%BB%91%E9%9B%AA.html" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-[#C6E0F7] font-extrabold text-[#28537D] hover:underline">🔗 Trip.com ${zh ? "港人新疆滑雪完整攻略＆套票" : th ? "คู่มือและแพ็กเกจสกีซินเจียง" : "Xinjiang Ski Guide & Packages"}</a>
+            <a href="https://hk.trip.com/hotels/fukang-hotel-detail-17540941/wujiang-hot-spring-city-holiday-hotel/" target="_blank" rel="noopener noreferrer" class="px-3.5 py-1.5 rounded-full bg-white border-2 border-[#F5D6BA] font-extrabold text-[#8A542B] hover:underline">♨️ Trip.com ${zh ? "天池五江溫泉酒店預訂" : th ? "จองโรงแรมออนเซ็นอู่เจียง" : "Wujiang Hot Spring Hotel"}</a>
+          </div>
+        </div>
+
+        <!-- 3. 互動滑雪行前準備清單（自動儲存打勾！） -->
+        <div class="pumpkin-peach p-4 sm:p-5 space-y-2.5">
+          <h3 class="text-base font-extrabold text-[#8A542B]">
+            ✅ ${zh ? "出發前滑雪準備清單（自動儲存打勾）" : th ? "เช็กลิสต์เตรียมตัวก่อนไปเล่นสกี (บันทึกอัตโนมัติ)" : "Pre-Trip Ski Prep Checklist (Auto-Saved)"}
+          </h3>
+          <div class="space-y-2 text-xs">
+            ${SKI_PREP_ITEMS.map(item => {
+              const checked = !!(state.skiChecklist && state.skiChecklist[item.id]);
+              return `
+                <label class="flex items-start gap-2.5 p-2.5 rounded-2xl bg-white border border-[#F5D8BC] cursor-pointer">
+                  <input type="checkbox" data-skick="${item.id}" ${checked ? 'checked' : ''} class="ski-ck mt-0.5 w-4 h-4 accent-[#EA9AC0]" />
+                  <span class="font-bold ${checked ? 'line-through text-[#9AA5B8]' : 'text-[#334059]'}">${loc(item)}</span>
+                </label>
+              `;
+            }).join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("skiBackBdBtn").addEventListener("click", () => showView("breakdownView"));
+      box.querySelectorAll(".copy-mini-btn").forEach(b => b.addEventListener("click", () => {
+        const name = b.dataset.copymini;
+        if (navigator.clipboard) navigator.clipboard.writeText(name).catch(() => {});
+        showToast(zh ? `💬 已複製微信小程式「${name}」，打開微信搜尋即可預約雪票與接駁車！` : th ? `💬 คัดลอกชื่อ WeChat Mini Program "${name}" แล้ว!` : `💬 Copied WeChat Mini Program "${name}" — search inside WeChat to book passes!`, false);
+      }));
+      box.querySelectorAll(".pin-ski-btn").forEach(b => b.addEventListener("click", () => {
+        const sid = b.dataset.pinski;
+        const dIdx = Number(box.querySelector(`[data-skiday="${sid}"]`).value);
+        pushUndo();
+        const dp = state.dayPlans[dIdx];
+        dp.slots.morning = dp.slots.morning || [];
+        // 避免同日重複加入同一個雪場
+        const exists = ["morning","afternoon","evening"].some(sk => (dp.slots[sk] || []).some(it => it.kind === "spot" && it.refId === sid));
+        if (!exists) dp.slots.morning.unshift({ kind: "spot", refId: sid, pinned: true });
+        rippleUpdateFrom(dIdx);
+        showView("breakdownView");
+      }));
+      box.querySelectorAll(".ski-ck").forEach(cb => cb.addEventListener("change", e => {
+        if (!state.skiChecklist) state.skiChecklist = {};
+        state.skiChecklist[e.target.dataset.skick] = e.target.checked;
+        saveState();
+        renderSkiHubView();
+      }));
+    }
+
     function renderBackupVault() {
       const box = document.getElementById("backupVaultView");
       const days = getTripDays();
       const { spotUsed } = getUsageMap(-1);
       const vtabs = [
         { id: "all", lbl: `${t("filterAll")} (${ALL_SPOTS.length})` },
+        { id: "ski", lbl: t("filterSki") },
         { id: "snow", lbl: t("filterSnow") },
         { id: "blossom", lbl: t("filterBlossom") },
         { id: "indoor", lbl: t("filterIndoor") },
