@@ -278,15 +278,25 @@
     };
     function fmtMoney(cny) {
       const fx = FX[state.lang];
+      if (!cny || cny <= 0) return `${fx.sym}0`;
       const v = cny * fx.rate;
       const r = v >= 1000 ? Math.round(v / 10) * 10 : Math.round(v);
-      return `${fx.sym}${r.toLocaleString()}`;
+      return `${fx.sym}${r.toLocaleString()}<span class="text-[0.78em] opacity-70 font-bold ml-1">(≈¥${Math.round(cny).toLocaleString()})</span>`;
     }
-    function fmtDirectCurrency(valInCur) {
+    function fmtDirectCurrency(valInCur, plain = false) {
       const fx = FX[state.lang];
-      return `${fx.sym}${Math.round(valInCur).toLocaleString()}`;
+      const main = `${fx.sym}${Math.round(valInCur).toLocaleString()}`;
+      const cnyApprox = Math.round(valInCur / fx.rate);
+      if (plain) return `${main} (≈¥${cnyApprox.toLocaleString()})`;
+      return `${main}<span class="text-[0.75em] opacity-70 font-bold ml-1">(≈¥${cnyApprox.toLocaleString()})</span>`;
     }
-    function fmtRange(a, b) { return `${fmtMoney(a)} – ${fmtMoney(b)}`; }
+    function fmtRange(a, b) {
+      const fx = FX[state.lang];
+      const va = a * fx.rate, vb = b * fx.rate;
+      const ra = va >= 1000 ? Math.round(va / 10) * 10 : Math.round(va);
+      const rb = vb >= 1000 ? Math.round(vb / 10) * 10 : Math.round(vb);
+      return `${fx.sym}${ra.toLocaleString()}–${rb.toLocaleString()}<span class="text-[0.78em] opacity-70 font-bold ml-1">(≈¥${Math.round(a).toLocaleString()}–${Math.round(b).toLocaleString()})</span>`;
+    }
 
     // =========================================================
     // 2. 新疆地理樞紐 (Hubs) 與冬季真實車程矩陣（小時）
@@ -549,8 +559,8 @@
     // =========================================================
     const UI = {
       zh: {
-        brandTitle: "雪嶺杏花・新疆家族手帳 V2.1",
-        brandSub: "多酒店轉場 × Multi-Task 早午晚日程 (HK$)",
+        brandTitle: "雪嶺杏花・新疆家族手帳 V2.2",
+        brandSub: "多酒店轉場 × Multi-Task 早午晚日程 (HK$ / ≈¥)",
         backMap: "🗺️ 返回地圖首頁",
         editPass: "✏️ 修改出發地・人數・個人資料",
         resumeLast: "↩️ 返回上次畫面",
@@ -564,7 +574,14 @@
         step3: "3. 人數與日期設定",
         next: "下一步 →",
         prev: "← 上一步",
-        genV2: "✨ 生成／更新 V2.1 順路多酒店手帳！",
+        genV2: "✨ 生成／更新 V2.2 順路多酒店手帳！",
+        mapProviderLbl: "🗺️ 預設地圖導航 App（所有景點／餐廳／酒店連結會跟隨此設定）",
+        mapAmapTitle: "🧭 高德地圖 Amap（新疆實地推薦）",
+        mapAmapDesc: "中國境內免翻牆精準定位、車程同景區入口最準",
+        mapAmapBtn: "🧭 高德地圖",
+        mapGoogleTitle: "📍 Google Maps（行前規劃常用）",
+        mapGoogleDesc: "適合出發前查閱，留意中國境內需漫遊或 VPN",
+        mapGoogleBtn: "📍 Google",
         morning: "🌅 上午時段 (09:30–13:00)",
         afternoon: "☀️ 下午時段 (14:00–18:30)",
         evening: "🌙 晚上時段 (19:00–22:00)",
@@ -680,8 +697,8 @@
         noMatchMsg: "此篩選條件暫無吻合餐廳，請放寬條件試試～"
       },
       en: {
-        brandTitle: "Snow & Apricot · Xinjiang Techo V2.1",
-        brandSub: "Multi-Hotel × Multi-Task Planner (HK$)",
+        brandTitle: "Snow & Apricot · Xinjiang Techo V2.2",
+        brandSub: "Multi-Hotel × Multi-Task Planner (HK$ / ≈¥)",
         backMap: "🗺️ Map Home",
         editPass: "✏️ Edit Origin · Group · Profile",
         resumeLast: "↩️ Resume Last Page",
@@ -695,7 +712,14 @@
         step3: "3. Group & Dates",
         next: "Next Step →",
         prev: "← Back",
-        genV2: "✨ Build / Update Smooth V2.1 Techo!",
+        genV2: "✨ Build / Update Smooth V2.2 Techo!",
+        mapProviderLbl: "🗺️ Default Navigation Map App (applied to all spots, food & hotels)",
+        mapAmapTitle: "🧭 Amap / Gaode (Recommended in China)",
+        mapAmapDesc: "Works inside Xinjiang without VPN with accurate scenic entrances",
+        mapAmapBtn: "🧭 Amap",
+        mapGoogleTitle: "📍 Google Maps (Pre-trip Planning)",
+        mapGoogleDesc: "Familiar worldwide UI; note mainland China requires roaming/VPN",
+        mapGoogleBtn: "📍 Google",
         morning: "🌅 Morning (09:30–13:00)",
         afternoon: "☀️ Afternoon (14:00–18:30)",
         evening: "🌙 Evening (19:00–22:00)",
@@ -811,8 +835,8 @@
         noMatchMsg: "No restaurants match all active dietary filters — try unchecking one."
       },
       th: {
-        brandTitle: "หิมะสีฟ้า & แอปริคอต · ซินเจียง V2.1",
-        brandSub: "เปลี่ยนโรงแรมหลายคืน × Multi-Task (บาท ฿)",
+        brandTitle: "หิมะสีฟ้า & แอปริคอต · ซินเจียง V2.2",
+        brandSub: "เปลี่ยนโรงแรมหลายคืน × Multi-Task (บาท ฿ / ≈¥)",
         backMap: "🗺️ หน้าแผนที่",
         editPass: "✏️ แก้ไขต้นทาง・จำนวนคน・ข้อมูล",
         resumeLast: "↩️ กลับหน้าล่าสุด",
@@ -826,7 +850,14 @@
         step3: "3. สมาชิกและวันเดินทาง",
         next: "ถัดไป →",
         prev: "← ย้อนกลับ",
-        genV2: "✨ สร้างไดอารี่ซินเจียง V2.1 เส้นทางลื่นไหล!",
+        genV2: "✨ สร้างไดอารี่ซินเจียง V2.2 เส้นทางลื่นไหล!",
+        mapProviderLbl: "🗺️ แอปแผนที่นำทางหลัก (ใช้กับทุกที่เที่ยว ร้านอาหาร และโรงแรม)",
+        mapAmapTitle: "🧭 Amap / Gaode (แนะนำในจีน)",
+        mapAmapDesc: "ใช้งานในซินเจียงได้ไม่ต้องใช้ VPN พิกัดทางเข้าแม่นยำ",
+        mapAmapBtn: "🧭 Amap",
+        mapGoogleTitle: "📍 Google Maps (ใช้วางแผนก่อนบิน)",
+        mapGoogleDesc: "คุ้นเคยใช้งานง่าย แต่ในจีนต้องใช้โรมมิ่งหรือ VPN",
+        mapGoogleBtn: "📍 Google",
         morning: "🌅 ช่วงเช้า (09:30–13:00)",
         afternoon: "☀️ ช่วงบ่าย (14:00–18:30)",
         evening: "🌙 ช่วงเย็น/ค่ำ (19:00–22:00)",
@@ -976,6 +1007,7 @@
       vaultFilter: "all",
       foodLibFilter: "all",
       dietaryPrefs: { halal: false, noLamb: false, noBeef: false, vegFriendly: false, mild: false, nutFreeOption: false },
+      mapProvider: "amap",
       elderMode: false,
       dayPlans: [], // [{ hotel: {...}, locked: false, unlockedBuf: {}, slots: { morning:[], afternoon:[], evening:[] }, note: "" }]
       checklist: {}
@@ -1027,7 +1059,15 @@
         : o.code;
       return { flag: o.flag, label: lbl, code, originObj: o };
     }
-    function mapsUrl(q) { return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`; }
+    function mapsUrl(q) {
+      if ((state.mapProvider || "amap") === "amap") {
+        return `https://uri.amap.com/search?keyword=${encodeURIComponent(q)}&city=${encodeURIComponent("新疆")}&src=xinjiang_techo&callnative=1`;
+      }
+      return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}`;
+    }
+    function mapBtnLabel() {
+      return (state.mapProvider || "amap") === "amap" ? t("mapAmapBtn") : t("mapGoogleBtn");
+    }
     function matchesDietary(f) {
       const dp = state.dietaryPrefs || {};
       if (dp.halal && !f.halal) return false;
@@ -1458,9 +1498,9 @@
               <img src="./og-cover.jpg" alt="Xinjiang Cover" class="w-full h-36 object-cover rounded-3xl border-4 border-[#F6D5E4] shadow-md" />
             </div>
             <div class="space-y-2 text-center sm:text-left">
-              <span class="inline-block px-3 py-1 rounded-full bg-[#FDE8F1] text-[#944466] text-xs font-extrabold">🚀 VERSION 2.0・SMART MULTI-HOTEL TECHO</span>
+              <span class="inline-block px-3 py-1 rounded-full bg-[#FDE8F1] text-[#944466] text-xs font-extrabold">🚀 VERSION 2.2・SMART MULTI-HOTEL TECHO</span>
               <h1 class="text-xl sm:text-2xl font-extrabold text-[#334059]">
-                ${state.lang==="th" ? "วางแผนเที่ยวซินเจียง V2.0 เปลี่ยนโรงแรมได้ทุกคืน + เรียงเส้นทางอัตโนมัติ!" : state.lang==="en" ? "Xinjiang V2.0: Multi-Hotel Routing, Multi-Task Slots & Zero-Random Pickers!" : "新疆 V2.0：先揀出發機票同每晚多酒店，<span class='diary-wave'>自動排順路早午晚行程</span>！"}
+                ${state.lang==="th" ? "วางแผนเที่ยวซินเจียง V2.2 เปลี่ยนโรงแรมได้ทุกคืน + เรียงเส้นทางอัตโนมัติ!" : state.lang==="en" ? "Xinjiang V2.2: Multi-Hotel Routing, Amap Nav & Dual-Currency (≈¥)!" : "新疆 V2.2：先揀出發機票同每晚多酒店，<span class='diary-wave'>自動排順路早午晚行程</span>！"}
               </h1>
               <p class="text-xs text-[#5E6C84]">
                 ${state.lang==="th" ? "สลับภาษา จีน/อังกฤษ(HK$) และไทย(฿) ได้ตลอดเวลา · ระบบไม่สุ่มมั่ว เลือกเองได้ทุกที่เที่ยวและร้านอาหาร 5 หมวด!" : state.lang==="en" ? "Switch CN/EN (HK$) & Thai (฿) anytime. Pick every spot & 5-category restaurant yourself with live driving times!" : "支援繁中(HK$) / EN(HK$) / ไทย(฿) 一鍵切換・告別隨機更新，按地理車程同 5 大菜系自己揀，改 Day 1 自動聯動後面日子！"}
@@ -1628,6 +1668,20 @@
             </button>
           </div>
 
+          <div class="p-3.5 rounded-2xl bg-white border-2 border-[#D7E6F7] space-y-2 text-xs">
+            <div class="font-extrabold text-[#325A82]">${t("mapProviderLbl")}</div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button type="button" data-mapprov="amap" class="map-prov-btn p-3 rounded-2xl border-2 text-left cursor-pointer ${(state.mapProvider || 'amap')==='amap' ? 'bg-[#EEF8FF] border-[#7DBBF0]' : 'bg-[#FAFCFF] border-[#E4EDF7]'}">
+                <div class="font-extrabold text-sm text-[#28537D]">${t("mapAmapTitle")}</div>
+                <div class="text-[#697690] mt-0.5">${t("mapAmapDesc")}</div>
+              </button>
+              <button type="button" data-mapprov="google" class="map-prov-btn p-3 rounded-2xl border-2 text-left cursor-pointer ${state.mapProvider==='google' ? 'bg-[#FFF3F8] border-[#EC9BC0]' : 'bg-[#FAFCFF] border-[#E4EDF7]'}">
+                <div class="font-extrabold text-sm text-[#8F3E61]">${t("mapGoogleTitle")}</div>
+                <div class="text-[#697690] mt-0.5">${t("mapGoogleDesc")}</div>
+              </button>
+            </div>
+          </div>
+
           <label class="block p-3.5 rounded-2xl bg-white border-2 border-[#F5D8BC] text-xs">
             <span class="block font-extrabold text-[#8A542B] mb-1">🎀 ${t("tripTitleLbl")}</span>
             <input id="tripNameInput" type="text" value="${state.tripName}" class="w-full font-extrabold text-sm outline-none" />
@@ -1683,6 +1737,7 @@
         saveState(); renderPassport();
       }));
       box.querySelectorAll(".tr-btn").forEach(b => b.addEventListener("click", () => { state.transport = b.dataset.tr; saveState(); renderPassport(); }));
+      box.querySelectorAll(".map-prov-btn").forEach(b => b.addEventListener("click", () => { state.mapProvider = b.dataset.mapprov; saveState(); renderPassport(); }));
       const sd = document.getElementById("startDateInput"), ed = document.getElementById("endDateInput");
       if (sd) sd.addEventListener("change", e => { state.startDate = e.target.value; if (state.endDate < state.startDate) state.endDate = state.startDate; ensureDayPlans(false); saveState(); renderPassport(); });
       if (ed) ed.addEventListener("change", e => { state.endDate = e.target.value; ensureDayPlans(false); saveState(); renderPassport(); });
@@ -1902,7 +1957,7 @@
 
                             <div class="text-xs font-bold text-[#6E497A] bg-[#FAF6FC] px-2.5 py-1 rounded-xl flex flex-wrap items-center justify-between gap-2">
                               <span>${t("driverCn")} <strong>${obj.cn}</strong></span>
-                              <a href="${mapsUrl(obj.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline">📍 Maps</a>
+                              <a href="${mapsUrl(obj.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline">${mapBtnLabel()}</a>
                             </div>
                             <p class="text-xs text-[#63718A] leading-relaxed">${sub}</p>
                             ${isSpot ? renderSpotBadges(obj, days[dIdx]) : renderFoodBadges(obj)}
@@ -1924,7 +1979,10 @@
                   🏨 ${t("stayNight")} 📍 ${loc(HUBS[dp.hotel.hub])} · ${fmtDrive(metrics.toHotelLeg)}
                 </div>
                 <div class="font-extrabold text-base text-[#334059]">${loc(dp.hotel.name)}</div>
-                <div class="text-xs text-[#6B7994] font-bold">${dp.hotel.cn} · ${fmtMoney(dp.hotel.cny)} / night × ${state.rooms}R</div>
+                <div class="text-xs text-[#6B7994] font-bold flex flex-wrap items-center gap-2">
+                  <span>${dp.hotel.cn} · ${fmtMoney(dp.hotel.cny)} / night × ${state.rooms}R</span>
+                  <a href="${mapsUrl(dp.hotel.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline">${mapBtnLabel()}</a>
+                </div>
               </div>
               <button id="changeDayHotelBtn" class="px-4 py-2 rounded-full bg-white border-2 border-[#F2CCA9] text-xs font-extrabold text-[#8A542B] cursor-pointer">${t("changeHotel")}</button>
             ` : `
@@ -2207,7 +2265,7 @@
                 ${renderSpotBadges(s, state.startDate)}
               </div>
               <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#E6EFF8] text-xs">
-                <a href="${mapsUrl(s.cn)}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#4978B0] hover:underline">📍 Maps</a>
+                <a href="${mapsUrl(s.cn)}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#4978B0] hover:underline">${mapBtnLabel()}</a>
                 <div class="flex items-center gap-1">
                   <select data-pinday="${s.id}" class="pin-day px-2 py-1 rounded-full bg-[#FFF3F8] border border-[#F2C0D6] font-extrabold text-[#944466]">
                     ${days.map((_, i) => `<option value="${i}">Day ${i + 1}</option>`).join("")}
@@ -2278,7 +2336,7 @@
               </div>
               <div class="text-xs font-bold text-[#8A542B] bg-[#FFF8F1] px-2.5 py-1 rounded-xl flex justify-between gap-2">
                 <span>${t("driverCn")} <strong>${f.cn}</strong></span>
-                <a href="${mapsUrl(f.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline shrink-0">📍 Maps</a>
+                <a href="${mapsUrl(f.cn)}" target="_blank" rel="noopener noreferrer" class="text-[#4978B0] hover:underline shrink-0">${mapBtnLabel()}</a>
               </div>
               <div class="text-xs text-[#5E6C84]">🍽️ ${loc(f.dish)}</div>
               ${renderFoodBadges(f)}
@@ -2477,7 +2535,7 @@
       ctx.fillText(`${od.flag} ${od.label} → URC ｜ ✈️ ${state.outFlightNo} (${state.outArrTime}) ・ ${state.inFlightNo} (${state.inDepTime})`, 72, 166);
       ctx.fillText(`📅 ${state.startDate} ~ ${state.endDate} (${days.length}D) ｜ 👨‍👩‍👧‍👦 ${bud.pax} Pax (${state.rooms} Rooms)`, 72, 198);
       ctx.fillStyle = "#8C4266";
-      ctx.fillText(`💰 Est. Total: ${fmtDirectCurrency(bud.grandTotalCur)} (${t("perPersonLbl")} ${fmtDirectCurrency(bud.grandTotalCur / Math.max(1, bud.pax))})`, 72, 230);
+      ctx.fillText(`💰 Est. Total: ${fmtDirectCurrency(bud.grandTotalCur, true)} (${t("perPersonLbl")} ${fmtDirectCurrency(bud.grandTotalCur / Math.max(1, bud.pax), true)})`, 72, 230);
 
       let cursorY = 282;
       cards.forEach(c => {
