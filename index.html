@@ -1112,7 +1112,7 @@
       } catch (e) {}
     }
 
-    function t(k) { return UI[state.lang][k] || UI.zh[k] || k; }
+    function t(k) { return (UI[state.lang] && UI[state.lang][k] !== undefined) ? UI[state.lang][k] : (UI.zh[k] !== undefined ? UI.zh[k] : k); }
     function loc(o) { return typeof o === "string" ? o : (o[state.lang] || o.zh); }
     function getOriginDisplay() {
       const o = ORIGINS.find(x => x.id === state.originId) || ORIGINS[0];
