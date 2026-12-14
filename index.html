@@ -1868,23 +1868,21 @@
           nightHubs.push("urc"); // Night 1 落機休整（若揀咗絲綢之路溫泉就住湯泉酒店！）
           let rem = nightsCount - 1;
           // 若超過 4 晚且有遠程雪場，預留最後一晚返烏市／機場附近
-          const reserveReturnUrc = rem >= 3 && coreHubs.length >= 1;
+          const reserveReturnUrc = rem >= coreHubs.length + 1 && coreHubs.length >= 1;
           const allocNights = reserveReturnUrc ? rem - 1 : rem;
-          const totalWeight = coreHubs.reduce((a, h) => a + Math.max(1, (hubBuckets[h] || []).length), 0);
-          let assigned = 0;
-          coreHubs.forEach((h, idx) => {
-            if (assigned >= allocNights) return;
-            const share = idx === coreHubs.length - 1
-              ? Math.max(1, allocNights - assigned)
-              : Math.max(1, Math.round((Math.max(1, (hubBuckets[h] || []).length) / totalWeight) * allocNights));
-            for (let k = 0; k < share && assigned < allocNights; k++) {
-              nightHubs.push(h);
-              assigned++;
-            }
-          });
-          while (nightHubs.length < (reserveReturnUrc ? nightsCount - 1 : nightsCount)) {
-            nightHubs.push(coreHubs[coreHubs.length - 1]);
+          // 先確保每個揀咗活動嘅核心地區至少有 1 晚（避免禾木等地區冇分配到酒店要走回頭車！）
+          const shares = coreHubs.map(() => 0);
+          let left = allocNights;
+          for (let i = 0; i < coreHubs.length && left > 0; i++) { shares[i] = 1; left--; }
+          while (left > 0) {
+            let bestI = 0, bestRatio = -1;
+            coreHubs.forEach((h, i) => {
+              const ratio = Math.max(1, (hubBuckets[h] || []).length) / Math.max(1, shares[i]);
+              if (ratio > bestRatio) { bestRatio = ratio; bestI = i; }
+            });
+            shares[bestI]++; left--;
           }
+          coreHubs.forEach((h, i) => { for (let k = 0; k < shares[i]; k++) nightHubs.push(h); });
           if (reserveReturnUrc) nightHubs.push("urc");
         } else {
           for (let i = 0; i < nightsCount; i++) {
