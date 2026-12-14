@@ -182,8 +182,8 @@
       </div>
     </header>
 
-    <!-- 跨日聯動溫柔通知 Toast -->
-    <div id="rippleToast" class="no-print hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 max-w-lg w-[92vw] px-4 py-3 rounded-2xl bg-[#FFF6FA] border-2 border-[#F2A8C6] shadow-xl text-xs font-extrabold text-[#8B3E60] text-center"></div>
+    <!-- 跨日聯動溫柔通知 Toast（置於底部導航列上方，永唔遮擋頂部按鈕！） -->
+    <div id="rippleToast" class="no-print hidden fixed bottom-20 left-1/2 -translate-x-1/2 z-50 max-w-lg w-[92vw] px-4 py-3 rounded-2xl bg-[#FFF6FA] border-2 border-[#F2A8C6] shadow-xl text-xs font-extrabold text-[#8B3E60] text-center"></div>
 
     <!-- 主內容區 -->
     <main class="p-3.5 sm:p-7 pb-28">
@@ -622,6 +622,7 @@
         lastEntryLbl: "最後入場",
         swapShort: "🔄 換",
         rmShort: "✕",
+        emptySlot: "✈️ 輕鬆自由時間／機場接駁（可按上方 + 景點／+ 餐廳自由加插）",
         mapProviderLbl: "🗺️ 預設地圖導航 App（所有景點／餐廳／酒店連結會跟隨此設定）",
         mapAmapTitle: "🧭 高德地圖 Amap（新疆實地推薦）",
         mapAmapDesc: "中國境內免翻牆精準定位、車程同景區入口最準",
@@ -784,6 +785,7 @@
         lastEntryLbl: "Last entry",
         swapShort: "🔄 Swap",
         rmShort: "✕",
+        emptySlot: "✈️ Return Flight / Free Time (tap + Spot or + Dining to add)",
         mapProviderLbl: "🗺️ Default Navigation Map App (applied to all spots, food & hotels)",
         mapAmapTitle: "🧭 Amap / Gaode (Recommended in China)",
         mapAmapDesc: "Works inside Xinjiang without VPN with accurate scenic entrances",
@@ -946,6 +948,7 @@
         lastEntryLbl: "เข้าชมล่าสุด",
         swapShort: "🔄 เปลี่ยน",
         rmShort: "✕",
+        emptySlot: "✈️ วันเดินทางกลับ / เวลาอิสระ (กด + เพิ่มกิจกรรมได้)",
         mapProviderLbl: "🗺️ แอปแผนที่นำทางหลัก (ใช้กับทุกที่เที่ยว ร้านอาหาร และโรงแรม)",
         mapAmapTitle: "🧭 Amap / Gaode (แนะนำในจีน)",
         mapAmapDesc: "ใช้งานในซินเจียงได้ไม่ต้องใช้ VPN พิกัดทางเข้าแม่นยำ",
@@ -1891,11 +1894,15 @@
         }
       }
 
-      // 建立每日最優化酒店
-      const plannedNights = nightHubs.map(h => ({
-        hub: h,
-        hotel: pickOptimalHotelForHub(h, (hubBuckets[h] || []).map(s => s.id))
-      }));
+      // 建立每日最優化酒店（保留用家於 Step 4 手動修改過嘅酒店！）
+      const prevPlans = state.dayPlans || [];
+      const plannedNights = nightHubs.map((h, i) => {
+        const prevH = prevPlans[i] && prevPlans[i].hotel && prevPlans[i].hotel._userEdited ? prevPlans[i].hotel : null;
+        return {
+          hub: prevH ? prevH.hub : h,
+          hotel: prevH || pickOptimalHotelForHub(h, (hubBuckets[h] || []).map(s => s.id))
+        };
+      });
 
       if (!applyToDays) return { plannedNights, orderedHubs };
 
@@ -1912,9 +1919,8 @@
       const usedFoods = new Set();
       const total = days.length;
 
-      // 先將每個 Wishlist 景點放到最吻合佢 hub 嘅日子
+      // 先將每個 Wishlist 景點放到最吻合佢 hub 嘅日子（首日若晚到，最多只放 1 個夜間營業景點）
       selectedSpots.forEach(sp => {
-        // 搵最吻合 hub 且仲未太滿嘅日子（避開純回程日最後一日若早機）
         let bestDay = 0;
         let bestScore = 999;
         for (let d = 0; d < total; d++) {
@@ -1922,12 +1928,11 @@
           if (allBlocked) continue;
           const dp = state.dayPlans[d];
           const dayHub = dp.hotel ? dp.hotel.hub : (d > 0 && state.dayPlans[d - 1].hotel ? state.dayPlans[d - 1].hotel.hub : "urc");
-          const existingCount = dp.slots.morning.length + dp.slots.afternoon.length + dp.slots.evening.length;
-          // 首日只有晚上時，唔好塞日間雪場入去
+          const existingSpots = dp.slots.morning.length + dp.slots.afternoon.length + dp.slots.evening.length;
           const onlyEve = getFlightBufferType(d, "morning", total) && getFlightBufferType(d, "afternoon", total);
           const hrs = getItemHours("spot", sp);
-          const evePenalty = (onlyEve && hrs.closeH < 20.5) ? 50 : 0;
-          const score = getDriveHours(dayHub, sp.hub) * 3 + existingCount * 2.2 + evePenalty;
+          const evePenalty = onlyEve ? ((hrs.closeH < 20.5 || existingSpots >= 1) ? 80 : 5) : 0;
+          const score = getDriveHours(dayHub, sp.hub) * 3 + existingSpots * 2.5 + evePenalty;
           if (score < bestScore) { bestScore = score; bestDay = d; }
         }
         const dp = state.dayPlans[bestDay];
@@ -1936,15 +1941,18 @@
         usedSpots.add(sp.id);
       });
 
-      // 再將 Wishlist 美食放到同 hub 嘅日子，並補齊每餐與順路重構
+      // 再將 Wishlist 美食放到同 hub 且未排滿餐數嘅日子（避免晚到 Day 1 塞多餐！）
       selectedFoods.forEach(f => {
-        let bestDay = 0, bestDist = 999;
+        let bestDay = 0, bestScore = 999;
         for (let d = 0; d < total; d++) {
           if (getFlightBufferType(d, "afternoon", total) && getFlightBufferType(d, "evening", total)) continue;
           const dp = state.dayPlans[d];
           const dayHub = dp.hotel ? dp.hotel.hub : "urc";
-          const dist = getDriveHours(dayHub, f.hub);
-          if (dist < bestDist) { bestDist = dist; bestDay = d; }
+          const foodCnt = ["morning","afternoon","evening"].reduce((a, sk) => a + dp.slots[sk].filter(it => it.kind === "food").length, 0);
+          const onlyEve = getFlightBufferType(d, "morning", total) && getFlightBufferType(d, "afternoon", total);
+          const capPen = (onlyEve && foodCnt >= 1) ? 50 : foodCnt * 4;
+          const score = getDriveHours(dayHub, f.hub) * 2 + capPen;
+          if (score < bestScore) { bestScore = score; bestDay = d; }
         }
         const slot = !getFlightBufferType(bestDay, "evening", total) ? "evening" : "afternoon";
         state.dayPlans[bestDay].slots[slot].push({ kind: "food", refId: f.id, pinned: true });
@@ -2353,12 +2361,12 @@
               { k: "seniors", lbl: t("seniorsLbl") },
               { k: "rooms", lbl: t("roomsLbl") }
             ].map(c => `
-              <div class="p-3 rounded-2xl bg-white border-2 border-[#F5D8BC] flex items-center justify-between gap-1">
-                <span class="font-extrabold whitespace-nowrap">${c.lbl}</span>
-                <div class="flex items-center gap-1">
-                  <button type="button" data-cnt="${c.k}" data-d="-1" class="cnt-btn w-7 h-7 rounded-full bg-[#FFF7F0] font-extrabold cursor-pointer">−</button>
-                  <span class="font-extrabold text-sm w-4 text-center">${state[c.k]}</span>
-                  <button type="button" data-cnt="${c.k}" data-d="1" class="cnt-btn w-7 h-7 rounded-full bg-[#FFF7F0] font-extrabold cursor-pointer">+</button>
+              <div class="p-3 rounded-2xl bg-white border-2 border-[#F5D8BC] flex flex-col items-center justify-center gap-2 text-center">
+                <span class="font-extrabold text-xs leading-tight">${c.lbl}</span>
+                <div class="flex items-center gap-2">
+                  <button type="button" data-cnt="${c.k}" data-d="-1" class="cnt-btn w-8 h-8 rounded-full bg-[#FFF7F0] border border-[#F2D5B8] font-extrabold cursor-pointer">−</button>
+                  <span class="font-extrabold text-base w-5 text-center">${state[c.k]}</span>
+                  <button type="button" data-cnt="${c.k}" data-d="1" class="cnt-btn w-8 h-8 rounded-full bg-[#FFF7F0] border border-[#F2D5B8] font-extrabold cursor-pointer">+</button>
                 </div>
               </div>
             `).join("")}
@@ -2871,18 +2879,18 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <!-- 1. V3.0 全行程互動 Breakdown 總覽 -->
+          <!-- 1. V4.0 全行程互動 Breakdown 總覽 -->
           <button data-goto="breakdownView" class="map-btn pumpkin-ice p-5 text-left cursor-pointer sm:col-span-2 bg-gradient-to-br from-[#FFFFFF] via-[#F4FAFF] to-[#FFF7FB]">
-            <span class="inline-block px-3 py-1 rounded-full bg-[#DCEFFC] text-[#2F5985] text-xs font-extrabold">★ V3.0 LIVE BREAKDOWN · ROUTE &amp; HOURS</span>
-            <h3 class="text-2xl font-extrabold text-[#334059] mt-2">📋 ${t("bdTitle")}</h3>
+            <span class="inline-block px-3 py-1 rounded-full bg-[#DCEFFC] text-[#2F5985] text-xs font-extrabold">★ V4.0 LIVE BREAKDOWN · ROUTE &amp; HOURS</span>
+            <h3 class="text-2xl font-extrabold text-[#334059] mt-2">${t("bdTitle")}</h3>
             <p class="text-xs sm:text-sm text-[#5F6D87] mt-1 leading-relaxed">
               ${state.lang==="th" ? "เลือกที่เที่ยวและร้านอาหาร 5 หมวดเองได้ไม่สุ่ม! ปรับโรงแรมแต่ละคืนแล้ววันถัดไปจะจัดเส้นทางให้ลื่นไหลอัตโนมัติ" : state.lang==="en" ? "Pick every attraction & 5-category restaurant yourself (zero random!). Edit Day 1 or change hotels & subsequent days ripple smoothly!" : "告別 Random！早午晚自由加減 1–3+ 項活動、逐晚轉酒店、實時顯示車程負荷，改 Day 1 後面日子自動順路聯動去重！"}
             </p>
           </button>
 
-          <!-- 1B. V3.1 新疆滑雪勝地・溫泉・租借專區 -->
+          <!-- 1B. V4.0 新疆滑雪勝地・溫泉・租借專區 -->
           <button data-goto="skiHubView" class="map-btn pumpkin-ice p-5 text-left cursor-pointer bg-gradient-to-br from-[#F2F9FF] to-[#FFF5FA]">
-            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#D8EEFE] text-[#265480] text-xs font-extrabold">★ NEW V3.1 · 5 SKI RESORTS + ONSEN + RENTAL</span>
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-[#D8EEFE] text-[#265480] text-xs font-extrabold">★ V4.0 · 6 SKI RESORTS + ONSEN + RENTAL</span>
             <h3 class="text-xl font-extrabold text-[#334059] mt-2">🎿 ${state.lang==="th" ? "ศูนย์รวมสกีรีสอร์ท ออนเซ็น & เช่าอุปกรณ์" : state.lang==="en" ? "Xinjiang Ski Resorts, Onsen & Gear Rental Hub" : "新疆滑雪勝地・溫泉手信＆租借攻略"}</h3>
             <p class="text-xs text-[#66738C] mt-1">${state.lang==="th" ? "เจียงจวินซาน จี๋เค่อผู่หลิน เค่อเค่อทัวไห่ ซิลค์โรด พร้อมลิงก์จองและเช็กลิสต์เตรียมอุปกรณ์!" : state.lang==="en" ? "Jiangjunshan, Jikepulin, Koktokay, Silk Road & Nalati — hotels, hot springs, souvenirs, rental prices & prep checklist!" : "將軍山・吉克普林・可可托海・絲綢之路・那拉提全對比＋酒店溫泉手信＋雪具租借清單與預約連結！"}</p>
           </button>
