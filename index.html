@@ -1376,6 +1376,7 @@
       const fx = FX[state.lang];
       const pax = state.adults + state.kids + state.seniors;
       const od = getOriginDisplay();
+      const origin = od.originObj;
       const defaultFlightPerPaxCur = Math.round(((origin.estCny[0] + origin.estCny[1]) / 2) * fx.rate);
       const flightPerPaxCur = state.customFlightPricePerPaxCur !== null ? Number(state.customFlightPricePerPaxCur) : defaultFlightPerPaxCur;
       const flightTotalCur = flightPerPaxCur * pax;
@@ -1739,8 +1740,8 @@
       box.querySelectorAll(".tr-btn").forEach(b => b.addEventListener("click", () => { state.transport = b.dataset.tr; saveState(); renderPassport(); }));
       box.querySelectorAll(".map-prov-btn").forEach(b => b.addEventListener("click", () => { state.mapProvider = b.dataset.mapprov; saveState(); renderPassport(); }));
       const sd = document.getElementById("startDateInput"), ed = document.getElementById("endDateInput");
-      if (sd) sd.addEventListener("change", e => { state.startDate = e.target.value; if (state.endDate < state.startDate) state.endDate = state.startDate; ensureDayPlans(false); saveState(); renderPassport(); });
-      if (ed) ed.addEventListener("change", e => { state.endDate = e.target.value; ensureDayPlans(false); saveState(); renderPassport(); });
+      if (sd) sd.addEventListener("change", e => { if (!e.target.value) return; state.startDate = e.target.value; if (state.endDate < state.startDate) state.endDate = state.startDate; ensureDayPlans(false); saveState(); renderPassport(); });
+      if (ed) ed.addEventListener("change", e => { if (!e.target.value) return; state.endDate = e.target.value; if (state.endDate < state.startDate) state.endDate = state.startDate; ensureDayPlans(false); saveState(); renderPassport(); });
       const tn = document.getElementById("tripNameInput"); if (tn) tn.addEventListener("input", e => { state.tripName = e.target.value; saveState(); });
 
       document.getElementById("toStep2Btn").addEventListener("click", () => { state.step = 2; renderPassport(); });
@@ -1757,7 +1758,7 @@
     // ---- VIEW 2: 可愛手繪大按鈕地圖首頁（含預算小帳本大按鈕） ----
     function renderMapHome() {
       ensureDayPlans(false);
-      const origin = ORIGINS.find(o => o.id === state.originId) || ORIGINS[0];
+      const od = getOriginDisplay();
       const days = getTripDays();
       const bud = computeBudget();
       const hotelChain = state.dayPlans.filter(d => d.hotel).map(d => loc(HUBS[d.hotel.hub])).filter((v, i, a) => i === 0 || a[i - 1] !== v).join(" → ");
