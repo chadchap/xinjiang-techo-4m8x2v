@@ -41,25 +41,44 @@
     .lang-th {
       font-family: "Mali", "Zen Maru Gothic", "Sukhumvit Set", "Thonburi", sans-serif;
     }
-    /* 賽湖藍冰 × 托克遜杏花粉馬卡龍手帳紙底（完全零刺眼黑點） */
+    /* 賽湖藍冰 × 托克遜杏花粉馬卡龍手帳紙底（完全零刺眼黑點、絕不格仔重複） */
     .xj-techo-bg {
       background-color: #FAFDFE;
       color: #3D475C;
       background-image:
-        radial-gradient(rgba(166, 212, 245, 0.34) 1.6px, transparent 1.6px),
-        radial-gradient(rgba(247, 198, 216, 0.30) 1.6px, transparent 1.6px);
-      background-size: 26px 26px;
-      background-position: 0 0, 13px 13px;
+        radial-gradient(rgba(166, 212, 245, 0.28) 1.5px, transparent 1.5px),
+        radial-gradient(rgba(247, 198, 216, 0.24) 1.5px, transparent 1.5px);
+      background-size: 28px 28px;
+      background-position: 0 0, 14px 14px;
     }
-    /* 30% 草間彌生 M+ 柔和粉彩波點構圖（絕無深黑點） */
-    .kusama-xj-dots {
+    /* 30% 草間彌生 M+ 柔和粉彩大光暈波點（固定四角不重複，絕無深黑點） */
+    .kusama-xj-dots::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background-repeat: no-repeat;
+      background-size: 100% 100%;
       background-image:
-        radial-gradient(circle at 7% 8%, rgba(196, 226, 250, 0.56) 0 22px, transparent 23px),
-        radial-gradient(circle at 14% 14%, rgba(255, 224, 194, 0.54) 0 10px, transparent 11px),
-        radial-gradient(circle at 92% 10%, rgba(249, 207, 224, 0.58) 0 26px, transparent 27px),
-        radial-gradient(circle at 86% 20%, rgba(223, 210, 245, 0.54) 0 12px, transparent 13px),
-        radial-gradient(circle at 6% 88%, rgba(249, 207, 224, 0.45) 0 18px, transparent 19px),
-        radial-gradient(circle at 93% 88%, rgba(255, 224, 194, 0.54) 0 22px, transparent 23px);
+        radial-gradient(circle at 4% 6%, rgba(196, 226, 250, 0.48) 0 42px, transparent 44px),
+        radial-gradient(circle at 11% 11%, rgba(255, 224, 194, 0.52) 0 18px, transparent 20px),
+        radial-gradient(circle at 95% 7%, rgba(249, 207, 224, 0.52) 0 46px, transparent 48px),
+        radial-gradient(circle at 89% 14%, rgba(223, 210, 245, 0.50) 0 20px, transparent 22px),
+        radial-gradient(circle at 5% 94%, rgba(249, 207, 224, 0.42) 0 36px, transparent 38px),
+        radial-gradient(circle at 94% 93%, rgba(255, 224, 194, 0.46) 0 40px, transparent 42px);
+    }
+    .kusama-xj-dots > * { position: relative; z-index: 1; }
+    .profile-cta-btn {
+      background: linear-gradient(135deg, #F08BB6 0%, #F4A97E 100%);
+      color: #FFFFFF;
+      border: 2.5px solid #FFFFFF;
+      box-shadow: 0 4px 14px rgba(240, 139, 182, 0.42), 0 0 0 2px rgba(240, 139, 182, 0.28);
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .profile-cta-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 6px 18px rgba(240, 139, 182, 0.52), 0 0 0 3px rgba(240, 139, 182, 0.32);
     }
     .pumpkin-ice {
       background: rgba(255, 255, 255, 0.94);
@@ -116,29 +135,48 @@
 
   <div id="appShell" class="max-w-5xl mx-auto xj-techo-bg kusama-xj-dots rounded-[32px] border-4 border-[#DCEBF8] shadow-2xl overflow-hidden relative min-h-[760px]">
 
-    <!-- 頂部功能列：品牌 + 三語貨幣切換 + 導航 -->
-    <header class="no-print sticky top-0 z-30 bg-[#FAFDFE]/94 backdrop-blur-md border-b-2 border-[#DCEBF8] px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
-      <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left cursor-pointer group">
-        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#CBE4F9] via-[#F9CFE0] to-[#FFE0C2] border-2 border-white shadow flex items-center justify-center text-lg group-hover:scale-105 transition">
-          🌸
-        </div>
-        <div>
-          <div id="hdrBrandTitle" class="font-extrabold text-sm sm:text-base text-[#334059] leading-tight">雪嶺杏花・新疆家族手帳 V2.0</div>
-          <div id="hdrBrandSub" class="text-xs font-bold text-[#7A88A6]">多酒店順路 × 早午晚 Multi-Task (HK$)</div>
-        </div>
-      </button>
+    <!-- 頂部功能列：品牌 + 三語貨幣切換 + 超醒目個人資料修改專區 -->
+    <header class="no-print sticky top-0 z-30 bg-[#FAFDFE]/95 backdrop-blur-md border-b-2 border-[#DCEBF8]">
+      <div class="px-3 sm:px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+        <button id="brandHomeBtn" class="flex items-center gap-2.5 text-left cursor-pointer group">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-[#CBE4F9] via-[#F9CFE0] to-[#FFE0C2] border-2 border-white shadow flex items-center justify-center text-lg group-hover:scale-105 transition">
+            🌸
+          </div>
+          <div>
+            <div id="hdrBrandTitle" class="font-extrabold text-sm sm:text-base text-[#334059] leading-tight">雪嶺杏花・新疆家族手帳 V2.0</div>
+            <div id="hdrBrandSub" class="text-xs font-bold text-[#7A88A6]">多酒店順路 × 早午晚 Multi-Task (HK$)</div>
+          </div>
+        </button>
 
-      <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-        <div class="inline-flex rounded-full bg-white border-2 border-[#DCEBF8] p-0.5 text-xs font-extrabold shadow-sm">
-          <button data-setlang="zh" class="lang-switch px-2.5 py-1 rounded-full transition cursor-pointer">繁中 HK$</button>
-          <button data-setlang="en" class="lang-switch px-2.5 py-1 rounded-full transition cursor-pointer">EN HK$</button>
-          <button data-setlang="th" class="lang-switch px-2.5 py-1 rounded-full transition cursor-pointer">ไทย ฿</button>
-        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <!-- 三語＋貨幣切換 -->
+          <div class="inline-flex rounded-full bg-white border-2 border-[#DCEBF8] p-0.5 text-xs font-extrabold shadow-sm">
+            <button data-setlang="zh" class="lang-switch px-2.5 py-1 rounded-full transition cursor-pointer">繁中 HK$</button>
+            <button data-setlang="en" class="lang-switch px-2.5 py-1 rounded-full transition cursor-pointer">EN HK$</button>
+            <button data-setlang="th" class="lang-switch px-2.5 py-1 rounded-full transition cursor-pointer">ไทย ฿</button>
+          </div>
 
-        <button id="navBackMapBtn" class="hidden px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#E6F2FC] text-[#325A82] border-2 border-[#C7E0F6] cursor-pointer">🗺️</button>
-        <button id="editPassportBtn" class="hidden px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#FFF1E4] text-[#8A542B] border-2 border-[#F5D6BA] cursor-pointer">✈️</button>
-        <button id="elderToggleBtn" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-[#54617A] border-2 border-[#DCEBF8] cursor-pointer">A+</button>
-        <button id="openExportBtn" class="hidden px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#FDE8F1] text-[#944466] border-2 border-[#F5C5DA] cursor-pointer">📸</button>
+          <button id="navBackMapBtn" class="hidden px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#E6F2FC] text-[#325A82] border-2 border-[#C7E0F6] cursor-pointer">🗺️</button>
+          <button id="elderToggleBtn" class="px-3 py-1.5 rounded-full text-xs font-extrabold bg-white text-[#54617A] border-2 border-[#DCEBF8] cursor-pointer">A+</button>
+          <button id="openExportBtn" class="hidden px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#EDE5FA] text-[#5B4188] border-2 border-[#D7C7F2] cursor-pointer">📸</button>
+
+          <!-- ★ 右上角超醒目「修改出發地・人數・個人資料」高亮主按鈕 -->
+          <button id="editPassportBtn" class="hidden profile-cta-btn px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold cursor-pointer flex items-center gap-1.5">
+            ✏️ 修改出發地・人數・資料
+          </button>
+          <!-- 若正在設定頁且曾經輸入過，顯示返回上次瀏覽畫面掣 -->
+          <button id="resumeLastViewBtn" class="hidden px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold bg-[#88C2EE] text-white border-2 border-white shadow-md cursor-pointer">
+            ↩️ 返回上次行程畫面
+          </button>
+        </div>
+      </div>
+
+      <!-- 個人化設定快速條（已輸入資料後常駐顯示，一眼睇清出發地＋人數，點一下即改！） -->
+      <div id="quickProfileStrip" class="hidden px-3 sm:px-4 py-2 bg-gradient-to-r from-[#FFF5F9] via-[#F4FAFF] to-[#FFF8F1] border-t border-[#E6EFF8] flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="quickProfileText" class="font-extrabold text-[#495670]"></div>
+        <button id="quickProfileEditBtn" class="px-3 py-1 rounded-full bg-white border-2 border-[#F2A8C6] text-[#9A3E64] font-extrabold hover:bg-[#FFF0F6] cursor-pointer shrink-0">
+          ⚙️ 重設／修改個人資料
+        </button>
       </div>
     </header>
 
@@ -477,7 +515,10 @@
         brandTitle: "雪嶺杏花・新疆家族手帳 V2.0",
         brandSub: "多酒店順路 × 早午晚 Multi-Task (HK$)",
         backMap: "🗺️ 回地圖首頁",
-        editPass: "✈️ 護照/多酒店",
+        editPass: "✏️ 修改出發地・人數・個人資料",
+        resumeLast: "↩️ 返回上次行程畫面",
+        quickEdit: "⚙️ 重新輸入／修改個人資料",
+        restoredMsg: "👋 歡迎返嚟！已即時還原你上次離開前睇緊嘅畫面（右上角隨時可修改出發地與人數）",
         elderOn: "A- 標準",
         elderOff: "A+ 護眼大字",
         exportBtn: "📸 匯出長圖",
@@ -516,7 +557,10 @@
         brandTitle: "Snow & Apricot · Xinjiang V2.0",
         brandSub: "Multi-Hotel Routing × Multi-Task (HK$)",
         backMap: "🗺️ Map Home",
-        editPass: "✈️ Trip & Hotels",
+        editPass: "✏️ Edit Origin · Pax · Profile",
+        resumeLast: "↩️ Back to Last Screen",
+        quickEdit: "⚙️ Edit Personal Setup",
+        restoredMsg: "👋 Welcome back! Resumed right where you left off (tap top-right anytime to edit origin or travelers)",
         elderOn: "A- Normal",
         elderOff: "A+ Large",
         exportBtn: "📸 Export",
@@ -555,7 +599,10 @@
         brandTitle: "หิมะสีฟ้า & แอปริคอต · ซินเจียง V2.0",
         brandSub: "เปลี่ยนโรงแรมหลายคืน × Multi-Task (บาท ฿)",
         backMap: "🗺️ หน้าแผนที่",
-        editPass: "✈️ เที่ยวบิน/โรงแรม",
+        editPass: "✏️ แก้ไขต้นทาง・จำนวนคน・ข้อมูล",
+        resumeLast: "↩️ กลับหน้าล่าสุด",
+        quickEdit: "⚙️ แก้ไขข้อมูลส่วนตัว/ต้นทาง",
+        restoredMsg: "👋 ยินดีต้อนรับกลับ! เปิดหน้าล่าสุดที่คุณดูค้างไว้ให้ทันที (กดปุ่มมุมขวาบนเพื่อแก้ต้นทางหรือจำนวนคนได้ตลอด)",
         elderOn: "A- ปกติ",
         elderOff: "A+ ตัวใหญ่",
         exportBtn: "📸 ภาพยาว",
@@ -620,6 +667,7 @@
       endDate: "2027-02-25",
       tripName: "雪嶺杏花・新疆家族之旅",
       currentView: "passportView",
+      lastActiveView: "mapHomeView",
       selectedDayIdx: 0,
       vaultFilter: "all",
       foodLibFilter: "all",
@@ -632,7 +680,33 @@
     function loadState() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) state = { ...state, ...JSON.parse(raw) };
+        if (raw) {
+          state = { ...state, ...JSON.parse(raw) };
+        } else {
+          // 自動繼承 V1.0 已輸入過嘅出發地、人數、日期與語言，唔使朋友重新打一次！
+          const v1Raw = localStorage.getItem("xj_techo_trilingual_v1");
+          if (v1Raw) {
+            const v1 = JSON.parse(v1Raw);
+            state.lang = v1.lang || state.lang;
+            state.originId = v1.originId || state.originId;
+            state.customOrigin = v1.customOrigin || "";
+            state.adults = v1.adults ?? state.adults;
+            state.kids = v1.kids ?? state.kids;
+            state.seniors = v1.seniors ?? state.seniors;
+            state.startDate = v1.startDate || state.startDate;
+            state.endDate = v1.endDate || state.endDate;
+            state.tripName = v1.tripName || state.tripName;
+            state.outFlightNo = v1.outFlightNo || state.outFlightNo;
+            state.outArrTime = v1.outArrTime || state.outArrTime;
+            state.inFlightNo = v1.inFlightNo || state.inFlightNo;
+            state.inDepTime = v1.inDepTime || state.inDepTime;
+            if (v1.configured) {
+              state.configured = true;
+              state.currentView = "itineraryView";
+              state.lastActiveView = "itineraryView";
+            }
+          }
+        }
       } catch (e) {}
     }
 
@@ -958,8 +1032,22 @@
       document.getElementById("hdrBrandSub").textContent = t("brandSub");
       document.getElementById("navBackMapBtn").textContent = t("backMap");
       document.getElementById("editPassportBtn").textContent = t("editPass");
+      document.getElementById("resumeLastViewBtn").textContent = t("resumeLast");
+      document.getElementById("quickProfileEditBtn").textContent = t("quickEdit");
       document.getElementById("elderToggleBtn").textContent = state.elderMode ? t("elderOn") : t("elderOff");
       document.getElementById("openExportBtn").textContent = t("exportBtn");
+
+      const origin = ORIGINS.find(o => o.id === state.originId) || ORIGINS[0];
+      const oLabel = state.originId === "CUSTOM" && state.customOrigin ? state.customOrigin : `${origin.flag} ${loc(origin.name)}`;
+      const paxTotal = state.adults + state.kids + state.seniors;
+      const daysLen = getTripDays().length;
+      const profileTxt = state.lang === "th"
+        ? `👤 ข้อมูลทริปของคุณ：${oLabel} → อุรุมชี (URC) ｜ ${paxTotal} ท่าน (${state.adults}ผู้ใหญ่ ${state.kids}เด็ก ${state.seniors}ผู้สูงอายุ) ｜ ${daysLen} วัน`
+        : state.lang === "en"
+        ? `👤 Your Profile: ${oLabel} → URC ｜ ${paxTotal} Pax (${state.adults}A ${state.kids}K ${state.seniors}S) ｜ ${daysLen}D (${state.startDate})`
+        : `👤 目前個人設定：${oLabel} → 烏魯木齊 (URC) ｜ 共 ${paxTotal} 人（${state.adults}大 ${state.kids}小 ${state.seniors}長輩）｜ ${daysLen}日${Math.max(0, daysLen - 1)}夜`;
+      document.getElementById("quickProfileText").textContent = profileTxt;
+
       document.querySelectorAll(".lang-switch").forEach(btn => {
         const active = btn.dataset.setlang === state.lang;
         btn.style.backgroundColor = active ? (state.lang === "th" ? "#EE9BBF" : "#8FC3EE") : "transparent";
@@ -968,13 +1056,18 @@
     }
 
     function showView(viewId) {
+      if (!views.includes(viewId)) viewId = state.configured ? "mapHomeView" : "passportView";
       state.currentView = viewId;
+      if (viewId !== "passportView") state.lastActiveView = viewId;
       saveState();
+
       views.forEach(v => document.getElementById(v).classList.toggle("hidden", v !== viewId));
       const inPass = viewId === "passportView";
       const inMap = viewId === "mapHomeView";
       document.getElementById("navBackMapBtn").classList.toggle("hidden", inPass || inMap);
       document.getElementById("editPassportBtn").classList.toggle("hidden", inPass);
+      document.getElementById("resumeLastViewBtn").classList.toggle("hidden", !(inPass && state.configured));
+      document.getElementById("quickProfileStrip").classList.toggle("hidden", inPass || !state.configured);
       document.getElementById("openExportBtn").classList.toggle("hidden", inPass);
       updateHeader();
 
@@ -1969,12 +2062,18 @@
 
     loadState();
     ensureDayPlans(false);
+    // 若剛從 V1.0 自動繼承資料而未排過 V2.0 時段，即時自動排好順路行程！
+    if (state.configured && state.dayPlans.every(dp => (dp.slots.morning.length + dp.slots.afternoon.length + dp.slots.evening.length) === 0)) {
+      generateAllDays();
+    }
     document.querySelectorAll(".lang-switch").forEach(btn => btn.addEventListener("click", () => {
       state.lang = btn.dataset.setlang; state.customFlightPricePerPaxCur = null; saveState(); showView(state.currentView);
     }));
     document.getElementById("brandHomeBtn").addEventListener("click", () => showView(state.configured ? "mapHomeView" : "passportView"));
     document.getElementById("navBackMapBtn").addEventListener("click", () => showView("mapHomeView"));
     document.getElementById("editPassportBtn").addEventListener("click", () => { state.step = 1; showView("passportView"); });
+    document.getElementById("quickProfileEditBtn").addEventListener("click", () => { state.step = 1; showView("passportView"); });
+    document.getElementById("resumeLastViewBtn").addEventListener("click", () => showView(state.lastActiveView || "mapHomeView"));
     document.getElementById("openExportBtn").addEventListener("click", openExportModal);
     document.getElementById("elderToggleBtn").addEventListener("click", () => {
       state.elderMode = !state.elderMode;
@@ -2004,7 +2103,16 @@
     });
 
     if (state.elderMode) document.getElementById("appShell").classList.add("elder-mode");
-    showView(state.configured ? "mapHomeView" : "passportView");
+    // 首次使用者 → 出發地・人數基礎設定頁為首頁；已輸入過並重新打開 → 即時還原上次離開前睇緊嘅畫面！
+    if (state.configured) {
+      const resumeTarget = (state.currentView && state.currentView !== "passportView")
+        ? state.currentView
+        : (state.lastActiveView || "mapHomeView");
+      showView(resumeTarget);
+      showToast(t("restoredMsg"));
+    } else {
+      showView("passportView");
+    }
   </script>
 </body>
 </html>
