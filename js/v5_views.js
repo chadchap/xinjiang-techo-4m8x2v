@@ -669,7 +669,7 @@
       <div class="v5-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
-            <h2 class="text-xl font-extrabold text-[#2B353F]">💰 ${zh ? "V5.0 12 類智能旅行預算計算機" : th ? "เครื่องคำนวณงบประมาณ 12 หมวด V5.0" : "V5.0 12-Category Smart Travel Budget"}</h2>
+            <h2 class="text-xl font-extrabold text-[#2B353F]">💰 ${zh ? "V6.0 12 類智能旅行預算計算機" : th ? "เครื่องคำนวณงบประมาณ 12 หมวด V6.0" : "V6.0 12-Category Smart Travel Budget"}</h2>
             <p class="text-xs text-[#616C75]">${bud.pax} ${t("paxUnit")} · ${bud.daysCount} ${t("dayWord")} · ${bud.rooms}R</p>
           </div>
           <!-- 4 幣種切換（RMB / HKD / THB / USD） -->
@@ -681,9 +681,9 @@
         </div>
 
         <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
-          <div class="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E6DFD3]">
+          <div class="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E6DFD3] min-w-0">
             <div class="font-bold text-[#6B747D]">${zh ? "總預算支出" : "Total Expenditure"}</div>
-            <div class="text-lg font-extrabold text-[#2B353F] mt-0.5">${window.V5_ENGINE.fmtCurV5(bud.totalCny)}</div>
+            <div class="text-base sm:text-lg font-extrabold text-[#2B353F] mt-0.5 break-words leading-snug">${window.V5_ENGINE.fmtCurV5(bud.totalCny)}</div>
           </div>
           <div class="p-3.5 rounded-2xl bg-[#FAF8F4] border border-[#E6DFD3]">
             <div class="font-bold text-[#6B747D]">${t("perPersonLbl")}</div>

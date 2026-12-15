@@ -16,6 +16,7 @@
   const UI_V6 = {
     zh: {
       brandTitle: "雪嶺藍冰・新疆冬春家族手帳 V6.0",
+      v5DashTitle: "❄️💎 雪嶺藍冰・新疆家族手帳 V6.0・30 秒今日總覽",
       brandSub: "2月尾–3月初・極簡家族雙階段手帳 (HK$ / ¥)",
       defaultTripName: "雪嶺藍冰・新疆冬春家族之旅",
       step1: "1. 邊個去・幾時去",
@@ -43,6 +44,7 @@
     },
     en: {
       brandTitle: "Xinjiang Winter-Spring Family Techo V6.0",
+      v5DashTitle: "❄️💎 Xinjiang Family Techo V6.0 · 30s Overview",
       brandSub: "Late Feb – Early Mar · Minimalist Family Techo",
       defaultTripName: "Xinjiang Winter-Spring Family Techo",
       step1: "1. Who & When",
@@ -70,6 +72,7 @@
     },
     th: {
       brandTitle: "คู่มือครอบครัวซินเจียง ฤดูหนาว-ใบไม้ผลิ V6.0",
+      v5DashTitle: "❄️💎 คู่มือครอบครัวซินเจียง V6.0 · ภาพรวมวันนี้",
       brandSub: "ปลาย ก.พ. – ต้น มี.ค. · แพลนครอบครัวแบบมินิมอล (฿ / ¥)",
       defaultTripName: "คู่มือครอบครัวซินเจียง ฤดูหนาว-ใบไม้ผลิ",
       step1: "1. ใครไป & วันเดินทาง",
