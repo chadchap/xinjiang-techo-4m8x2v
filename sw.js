@@ -4,7 +4,7 @@
 // offline in remote Xinjiang areas (Hemu / Kanas / Taxkorgan).
 // =========================================================================
 
-const CACHE_NAME = "xinjiang-techo-v6-0";
+const CACHE_NAME = "xinjiang-techo-v6-1";
 const CORE_ASSETS = [
   "./",
   "./index.html",

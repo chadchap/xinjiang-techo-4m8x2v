@@ -217,14 +217,24 @@
                   <span class="px-2 py-0.5 rounded-full bg-[#FDF4F2] text-[#A84338] text-[11px] font-extrabold">💰 ${window.V5_ENGINE.fmtCurV5(sch.totalSpendCny, false)}</span>
                 </div>
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px] font-extrabold">
-                  <label class="flex items-center gap-1 px-2 py-1 rounded-full bg-[#FAF8F4] border border-[#E2DACE] text-[#4A5560]">
-                    ${t("depTimeLbl")} <input type="time" data-depday="${dIdx}" value="${sch.depStr}" class="dep-time-inp bg-transparent font-extrabold outline-none w-16" />
+                  <label class="flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#FAF8F4] border border-[#E2DACE] text-[#4A5560]">
+                    ⏰ <input type="time" data-depday="${dIdx}" value="${sch.depStr}" class="dep-time-inp bg-transparent font-extrabold outline-none w-[62px]" />
                   </label>
-                  <button data-bdadd="spot" data-bdday="${dIdx}" class="bd-add-btn px-2.5 py-1 rounded-full bg-[#EDF3EF] text-[#355545] border border-[#C6D8CC] cursor-pointer">+ ${zh ? "景點" : th ? "ที่เที่ยว" : "Spot"}</button>
-                  <button data-bdadd="food" data-bdday="${dIdx}" class="bd-add-btn px-2.5 py-1 rounded-full bg-[#F5EFE6] text-[#7A5B3E] border border-[#E2D3BC] cursor-pointer">+ ${zh ? "餐廳" : th ? "อาหาร" : "Food"}</button>
-                  <button data-bdrest="${dIdx}" class="bd-rest-btn px-2.5 py-1 rounded-full bg-white border border-[#DDD5C7] text-[#5C4630] cursor-pointer">${t("addRestBtn")}</button>
-                  <button data-bdlock="${dIdx}" class="bd-lock-btn px-2 py-1 rounded-full bg-white border border-[#DDD5C7] cursor-pointer">${dp.locked ? '🔒' : '🔓'}</button>
-                  <button data-bddetail="${dIdx}" class="bd-detail-btn px-2.5 py-1 rounded-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#355545] cursor-pointer">${t("switchDailyBtn")}</button>
+                  <details class="relative">
+                    <summary class="list-none px-2.5 py-1 rounded-full bg-[#EDF3EF] text-[#2F5241] border border-[#C6D8CC] cursor-pointer select-none">+ ${zh ? "加插項目" : th ? "เพิ่มรายการ" : "Add Item"} ▾</summary>
+                    <div class="absolute right-0 mt-1 w-36 p-1.5 rounded-2xl bg-white border border-[#E5DEC9] shadow-lg z-30 flex flex-col gap-1">
+                      <button data-bdadd="spot" data-bdday="${dIdx}" class="bd-add-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-[#EDF3EF] text-[#2F5241] cursor-pointer">🏔️ ${zh ? "加插景點" : th ? "เพิ่มที่เที่ยว" : "Add Spot"}</button>
+                      <button data-bdadd="food" data-bdday="${dIdx}" class="bd-add-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-[#F5EFE6] text-[#7A5B3E] cursor-pointer">🍜 ${zh ? "加插餐廳" : th ? "เพิ่มร้านอาหาร" : "Add Dining"}</button>
+                      <button data-bdrest="${dIdx}" class="bd-rest-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-[#FAF8F4] text-[#5C4630] cursor-pointer">☕ ${zh ? "休息／用餐" : th ? "พักผ่อน/ทานข้าว" : "Rest / Meal"}</button>
+                    </div>
+                  </details>
+                  <details class="relative">
+                    <summary class="list-none px-2.5 py-1 rounded-full bg-white border border-[#DDD5C7] text-[#4A5560] cursor-pointer select-none">⋯ ${zh ? "更多" : th ? "เพิ่มเติม" : "More"}</summary>
+                    <div class="absolute right-0 mt-1 w-40 p-1.5 rounded-2xl bg-white border border-[#E5DEC9] shadow-lg z-30 flex flex-col gap-1">
+                      <button data-bdlock="${dIdx}" class="bd-lock-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-[#FAF8F4] text-[#2B353F] cursor-pointer">${dp.locked ? '🔒 ' + (zh ? '已鎖定當日' : th ? 'ล็อกวันนี้แล้ว' : 'Unlock Day') : '🔓 ' + (zh ? '鎖定當日行程' : th ? 'ล็อกวันนี้' : 'Lock Day')}</button>
+                      <button data-bddetail="${dIdx}" class="bd-detail-btn w-full text-left px-2.5 py-1.5 rounded-xl hover:bg-[#EDF3EF] text-[#355545] cursor-pointer">${t("switchDailyBtn")}</button>
+                    </div>
+                  </details>
                 </div>
               </div>
 
@@ -886,7 +896,11 @@
     }
 
     if (bounds.length > 0) leafletMap.fitBounds(bounds, { padding: [30, 30], maxZoom: 11 });
-    setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(); }, 180);
+    window.invalidateV5Map = function () {
+      setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(true); }, 150);
+      setTimeout(() => { if (leafletMap) leafletMap.invalidateSize(true); }, 380);
+    };
+    window.invalidateV5Map();
   };
 
   // =========================================================================
