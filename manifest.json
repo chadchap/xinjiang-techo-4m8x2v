@@ -1,0 +1,19 @@
+{
+  "name": "雪嶺藍冰・新疆冬春家族手帳 V6.0",
+  "short_name": "雪嶺藍冰手帳",
+  "description": "Xinjiang Winter-Spring Family Techo V6.0 — Offline-ready trilingual family travel planner for Feb–Mar Xinjiang.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6F3EC",
+  "theme_color": "#4F6F5F",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./og-cover.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg",
+      "purpose": "any"
+    }
+  ]
+}

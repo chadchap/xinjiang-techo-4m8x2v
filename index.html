@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>雪嶺杏花・新疆 2–3 月三語家族手帳 App V5.0</title>
+  <title>雪嶺藍冰・新疆冬春家族手帳 V6.0</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#4F6F5F" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <meta name="robots" content="noindex, nofollow" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -13,7 +18,7 @@
 
   <!-- WhatsApp / Open Graph 分享預覽卡 -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="❄️🌸 雪嶺杏花・新疆 2–3 月三語家族手帳 App V5.0 (CN / EN / ไทย)" />
+  <meta property="og:title" content="❄️💎 雪嶺藍冰・新疆冬春家族手帳 V6.0 (CN / EN / ไทย)" />
   <meta property="og:description" content="V5.0 全面升級！50 景點 100 分標準庫、3 種旅行節奏與冬季緩衝、Leaflet 實景互動地圖、3 酒店並排對比、12 類智能預算與中英泰三語自動換算。" />
   <meta property="og:url" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/" />
   <meta property="og:image" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/og-cover.jpg" />
@@ -22,7 +27,7 @@
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="❄️🌸 雪嶺杏花・新疆 2–3 月三語家族手帳 App V5.0" />
+  <meta name="twitter:title" content="❄️💎 雪嶺藍冰・新疆冬春家族手帳 V6.0" />
   <meta name="twitter:description" content="50 景點 100 分標準庫 × 互動實景地圖 × 3 酒店並排對比 × 12 類智能預算 × 中英泰三語！" />
   <meta name="twitter:image" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/og-cover.jpg" />
 
@@ -162,6 +167,21 @@
       border: 2px solid #FFFFFF !important;
     }
     .leaflet-popup-content { font-family: inherit; font-size: 12px; line-height: 1.5; }
+    /* V6.0 Trilingual Thai Typography Polish */
+    body.lang-th, body.lang-th button, body.lang-th input, body.lang-th select, body.lang-th textarea {
+      font-family: "Noto Sans Thai", "Mali", "Sukhumvit Set", sans-serif !important;
+      line-height: 1.75 !important;
+    }
+    body.lang-th .leading-tight, body.lang-th .leading-none { line-height: 1.45 !important; }
+    /* V6.0 Clean Print / Family Share Export CSS */
+    @media print {
+      .no-print, #bottomNav, #toggleBgmFab, #bgmPanel, #rippleToast, #pickerModal, #exportModal, header {
+        display: none !important;
+      }
+      body { background: #FFFFFF !important; background-image: none !important; color: #1E293B !important; }
+      #printAllDaysBox { display: block !important; max-width: 100% !important; padding: 0 !important; }
+      .print-day-card { break-inside: avoid; border: 1px solid #D8D1C5; border-radius: 12px; padding: 12px; margin-bottom: 12px; }
+    }
   </style>
 </head>
 <body class="antialiased m-0 p-2 sm:p-4">
@@ -219,6 +239,8 @@
       <section id="passportView" class="max-w-3xl mx-auto space-y-5"></section>
       <section id="breakdownView" class="hidden space-y-5"></section>
       <section id="mapHomeView" class="hidden space-y-6"></section>
+      <section id="transitSkiHubView" class="hidden space-y-5"></section>
+      <section id="stayFoodBudgetView" class="hidden space-y-5"></section>
       <section id="mapCanvasView" class="hidden space-y-5"></section>
       <section id="hotelCompareView" class="hidden space-y-5"></section>
       <section id="itineraryView" class="hidden space-y-5"></section>
@@ -2203,7 +2225,7 @@
     // =========================================================
     // 9. 視圖渲染
     // =========================================================
-    const views = ["passportView", "breakdownView", "mapHomeView", "mapCanvasView", "hotelCompareView", "itineraryView", "skiHubView", "backupVaultView", "foodLibraryView", "budgetView", "transportView"];
+    const views = ["passportView", "breakdownView", "mapHomeView", "transitSkiHubView", "stayFoodBudgetView", "mapCanvasView", "hotelCompareView", "itineraryView", "skiHubView", "backupVaultView", "foodLibraryView", "budgetView", "transportView"];
 
     function updateHeader() {
       document.body.classList.toggle("lang-th", state.lang === "th");
@@ -2267,6 +2289,8 @@
       if (viewId === "passportView") window.renderPassport();
       if (viewId === "breakdownView") window.renderBreakdownView();
       if (viewId === "mapHomeView") window.renderMapHome();
+      if (viewId === "transitSkiHubView" && typeof window.renderTransitSkiHubView === "function") window.renderTransitSkiHubView();
+      if (viewId === "stayFoodBudgetView" && typeof window.renderStayFoodBudgetView === "function") window.renderStayFoodBudgetView();
       if (viewId === "mapCanvasView" && typeof window.renderMapCanvasView === "function") window.renderMapCanvasView();
       if (viewId === "hotelCompareView" && typeof window.renderHotelCompareView === "function") window.renderHotelCompareView();
       if (viewId === "itineraryView") window.renderItinerary();
@@ -4012,7 +4036,7 @@
       });
 
       ctx.font = `bold 16px ${fnt}`; ctx.fillStyle = "#8C5B76";
-      ctx.fillText("🎀 Xinjiang 2027 V5.1 Intelligent Family Techo · 100-Pt Sights & 12-Cat Budget", 145, totalH - 26);
+      ctx.fillText("❄️ Xinjiang Winter-Spring Family Techo V6.0 · Offline-Ready Edition", 175, totalH - 26);
     }
 
     function renderPrintableTrip() {
@@ -4137,7 +4161,7 @@
     document.getElementById("closeExportModalBtn").addEventListener("click", () => document.getElementById("exportModal").classList.add("hidden"));
     document.getElementById("downloadPngBtn").addEventListener("click", () => {
       const a = document.createElement("a");
-      a.download = `Xinjiang_V5_Techo_${state.lang}_${state.startDate}.png`;
+      a.download = `Xinjiang_V6_Techo_${state.lang}_${state.startDate}.png`;
       a.href = document.getElementById("exportCanvas").toDataURL("image/png");
       a.click();
     });
@@ -4161,6 +4185,10 @@
   <script src="./js/v5_data.js"></script>
   <script src="./js/v5_engine.js"></script>
   <script src="./js/v5_views.js"></script>
+  <script src="./src/config/affiliate.js"></script>
+  <script src="./src/services/priceProvider.js"></script>
+  <script src="./src/data/xinjiang_winter.js"></script>
+  <script src="./js/v6_app.js"></script>
   <script>
     // Unified V5.1 single startup initialization (supports ?reset=1 for clean onboarding test)
     (function () {
@@ -4168,7 +4196,8 @@
         try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
         state.configured = false; state.step = 1; state.currentView = "passportView";
       }
-      if (window.V5_ENGINE) window.V5_ENGINE.ensureV5State();
+      if (window.V6_APP) window.V6_APP.ensureV6State();
+      else if (window.V5_ENGINE) window.V5_ENGINE.ensureV5State();
       if (typeof updateHeader === "function") updateHeader();
       if (state.configured) {
         const resumeTarget = (state.currentView && state.currentView !== "passportView")
