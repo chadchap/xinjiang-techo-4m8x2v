@@ -224,6 +224,7 @@
                   <button data-bdadd="food" data-bdday="${dIdx}" class="bd-add-btn px-2.5 py-1 rounded-full bg-[#F5EFE6] text-[#7A5B3E] border border-[#E2D3BC] cursor-pointer">+ ${zh ? "餐廳" : th ? "อาหาร" : "Food"}</button>
                   <button data-bdrest="${dIdx}" class="bd-rest-btn px-2.5 py-1 rounded-full bg-white border border-[#DDD5C7] text-[#5C4630] cursor-pointer">${t("addRestBtn")}</button>
                   <button data-bdlock="${dIdx}" class="bd-lock-btn px-2 py-1 rounded-full bg-white border border-[#DDD5C7] cursor-pointer">${dp.locked ? '🔒' : '🔓'}</button>
+                  <button data-bddetail="${dIdx}" class="bd-detail-btn px-2.5 py-1 rounded-full bg-[#FAF8F4] border border-[#DDD5C7] text-[#355545] cursor-pointer">${t("switchDailyBtn")}</button>
                 </div>
               </div>
 
@@ -316,6 +317,11 @@
       state.dayPlans[d].locked = !state.dayPlans[d].locked;
       saveState(); renderBreakdownView();
     }));
+    box.querySelectorAll(".bd-detail-btn").forEach(b => b.addEventListener("click", () => {
+      state.selectedDayIdx = Number(b.dataset.bddetail);
+      saveState();
+      showView("itineraryView");
+    }));
     box.querySelectorAll(".bd-hotel-btn").forEach(b => b.addEventListener("click", () => {
       const d = Number(b.dataset.bdhotel);
       pushUndo();
@@ -387,15 +393,15 @@
 
                 <p class="text-[#495661] leading-relaxed">${loc(s.desc)}</p>
 
-                <!-- 100 分拆解條 -->
+                <!-- 100 分拆解條（完整三語） -->
                 <div class="flex flex-wrap gap-1 text-[10px] font-bold text-[#4A5560]">
-                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">美景 ${s.scores.scenic}/25</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">獨特 ${s.scores.unique}/20</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">攝影 ${s.scores.photo}/15</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">季節 ${s.scores.season}/15</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">文化 ${s.scores.culture}/10</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">無障礙 ${s.scores.access}/10</span>
-                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">親子 ${s.scores.family}/5</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">${zh ? "美景" : th ? "วิว" : "Scenic"} ${s.scores.scenic}/25</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">${zh ? "獨特" : th ? "เอกลักษณ์" : "Unique"} ${s.scores.unique}/20</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">${zh ? "攝影" : th ? "ถ่ายรูป" : "Photo"} ${s.scores.photo}/15</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">${zh ? "季節" : th ? "ฤดูกาล" : "Season"} ${s.scores.season}/15</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">${zh ? "文化" : th ? "วัฒนธรรม" : "Culture"} ${s.scores.culture}/10</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">${zh ? "無障礙" : th ? "เข้าถึงง่าย" : "Access"} ${s.scores.access}/10</span>
+                  <span class="px-1.5 py-0.5 rounded bg-[#F5F2EC]">${zh ? "親子" : th ? "ครอบครัว" : "Family"} ${s.scores.family}/5</span>
                 </div>
 
                 <details class="rounded-xl bg-[#FAF8F4] border border-[#E6DFD3] p-2.5">
@@ -605,7 +611,13 @@
                   <a href="${h.bookingUrl}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#4F6F5F] hover:underline">🔗 Trip.com</a>
                   <a href="${mapsUrl(h.cn)}" target="_blank" rel="noopener noreferrer" class="font-extrabold text-[#5C4630] hover:underline">${mapBtnLabel()}</a>
                 </div>
-                <button data-cmph="${h.id}" class="cmp-h-btn px-3 py-1 rounded-full font-extrabold cursor-pointer ${inCmp ? 'bg-[#4F6F5F] text-white' : 'bg-[#FAF8F4] border border-[#DDD5C7] text-[#355545]'}">${inCmp ? '✓ ' + (zh ? '已加入對比' : 'Comparing') : '+ ' + (zh ? '加入對比 (最多3間)' : 'Compare')}</button>
+                <div class="flex flex-wrap items-center gap-1.5">
+                  <select data-hnight="${h.id}" class="px-2 py-1 rounded-full bg-[#FAF8F4] border border-[#DDD5C7] font-extrabold">
+                    ${Array.from({ length: nights }, (_, i) => `<option value="${i}">${t("nightWord")} ${i + 1}</option>`).join("")}
+                  </select>
+                  <button data-applyh="${h.id}" class="apply-h-btn px-2.5 py-1 rounded-full bg-[#C85A4B] text-white font-extrabold cursor-pointer">📌 ${zh ? "套用入住" : th ? "เลือกพัก" : "Stay"}</button>
+                  <button data-cmph="${h.id}" class="cmp-h-btn px-3 py-1 rounded-full font-extrabold cursor-pointer ${inCmp ? 'bg-[#4F6F5F] text-white' : 'bg-[#FAF8F4] border border-[#DDD5C7] text-[#355545]'}">${inCmp ? '✓ ' + (zh ? '對比中' : th ? 'เทียบอยู่' : 'Comparing') : '+ ' + (zh ? '對比' : th ? 'เทียบ' : 'Compare')}</button>
+                </div>
               </div>
             </div>
           `;
@@ -613,6 +625,20 @@
       </div>
     `;
 
+    box.querySelectorAll(".apply-h-btn").forEach(b => b.addEventListener("click", () => {
+      const hid = b.dataset.applyh;
+      const nIdx = Number(box.querySelector(`[data-hnight="${hid}"]`).value);
+      const picked = hotelFromId(hid);
+      if (!picked) return;
+      picked._userEdited = true;
+      pushUndo();
+      while (state.dayPlans.length <= nIdx) {
+        state.dayPlans.push({ hotel: picked, locked: false, unlockedBuf: {}, slots: { morning: [], afternoon: [], evening: [] }, note: "" });
+      }
+      state.dayPlans[nIdx].hotel = picked;
+      rippleUpdateFrom(nIdx, true);
+      showView("breakdownView");
+    }));
     box.querySelectorAll(".cmp-h-btn").forEach(b => b.addEventListener("click", () => {
       const id = b.dataset.cmph;
       const arr = state.compareHotelIds || [];
@@ -747,10 +773,10 @@
             <p class="text-xs text-[#616C75]">${t("mapSub")}</p>
           </div>
           <div class="flex flex-wrap gap-1.5 text-[11px] font-extrabold">
-            <span class="px-2 py-0.5 rounded-full bg-[#E8F2EC] text-[#2F6248]">🟢 景點</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#FDF4F2] text-[#A84338]">🔴 酒店</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#FEF4DC] text-[#8A6112]">🟠 餐廳</span>
-            <span class="px-2 py-0.5 rounded-full bg-[#EBF3FA] text-[#295580]">🔵 機場/火車站</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#E8F2EC] text-[#2F6248]">🟢 ${zh ? "景點" : th ? "ที่เที่ยว" : "Sights"}</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#FDF4F2] text-[#A84338]">🔴 ${zh ? "酒店" : th ? "โรงแรม" : "Hotels"}</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#FEF4DC] text-[#8A6112]">🟠 ${zh ? "餐廳" : th ? "ร้านอาหาร" : "Dining"}</span>
+            <span class="px-2 py-0.5 rounded-full bg-[#EBF3FA] text-[#295580]">🔵 ${zh ? "機場/火車站" : th ? "สนามบิน/รถไฟ" : "Air & Rail"}</span>
           </div>
         </div>
 
@@ -822,6 +848,8 @@
       });
       document.getElementById("v5MapRouteSummary").textContent = zh
         ? "🗺️ 已顯示全疆 50 景點、16 酒店、26 餐廳、4 機場及 5 火車站。點選上方 Day 1–N 可查看當日行車路線與公里數！"
+        : th
+        ? "🗺️ แสดงครบ 50 ที่เที่ยว 16 โรงแรม 26 ร้านอาหาร สนามบินและสถานีรถไฟ แตะ Day 1–N ด้านบนเพื่อดูเส้นทางรายวัน!"
         : "🗺️ Showing all 50 attractions, 16 hotels, 26 restaurants, 4 airports & 5 rail stations. Tap Day 1–N above for daily routes!";
     } else {
       const dIdx = Number(state.mapSelectedDay);

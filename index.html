@@ -13,8 +13,8 @@
 
   <!-- WhatsApp / Open Graph 分享預覽卡 -->
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="❄️🌸 雪嶺杏花・新疆 2–3 月三語家族手帳 App V2.0 (CN / EN / ไทย)" />
-  <meta property="og:description" content="V2.0 全新升級！早午晚 Multi-Task 順路時間軸、多酒店自訂轉場、跨日自動去重聯動、5 大菜系精準選擇器、35 景點 Backup 庫、家族預算小帳本（HK$/฿）及三語長圖匯出。" />
+  <meta property="og:title" content="❄️🌸 雪嶺杏花・新疆 2–3 月三語家族手帳 App V5.0 (CN / EN / ไทย)" />
+  <meta property="og:description" content="V5.0 全面升級！50 景點 100 分標準庫、3 種旅行節奏與冬季緩衝、Leaflet 實景互動地圖、3 酒店並排對比、12 類智能預算與中英泰三語自動換算。" />
   <meta property="og:url" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/" />
   <meta property="og:image" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/og-cover.jpg" />
   <meta property="og:image:secure_url" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/og-cover.jpg" />
@@ -23,7 +23,7 @@
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="❄️🌸 雪嶺杏花・新疆 2–3 月三語家族手帳 App V5.0" />
-  <meta name="twitter:description" content="多酒店順路規劃 × 早午晚 Multi-Task × 中英泰三語 HK$/฿ 自動換算 × 35景點精準選擇器！" />
+  <meta name="twitter:description" content="50 景點 100 分標準庫 × 互動實景地圖 × 3 酒店並排對比 × 12 類智能預算 × 中英泰三語！" />
   <meta name="twitter:image" content="https://chadchap.github.io/xinjiang-techo-4m8x2v/og-cover.jpg" />
 
   <!-- 日式圓潤粗體（Zen Maru Gothic / M PLUS Rounded 1c）＋ 可愛圓潤泰文字體（Mali） -->
@@ -310,11 +310,17 @@
       en: { code: "HKD", sym: "HK$", rate: 1.17 },
       th: { code: "THB", sym: "฿", rate: 5.08 }
     };
+    function getCurrentFx() {
+      return (window.V5_ENGINE && typeof window.V5_ENGINE.getActiveFx === "function")
+        ? window.V5_ENGINE.getActiveFx()
+        : FX[state.lang];
+    }
     function fmtMoney(cny) {
-      const fx = FX[state.lang];
+      const fx = getCurrentFx();
       if (!cny || cny <= 0) return `${fx.sym}0`;
       const v = cny * fx.rate;
       const r = v >= 1000 ? Math.round(v / 10) * 10 : Math.round(v);
+      if (fx.code === "CNY") return `${fx.sym}${Math.round(cny).toLocaleString()}`;
       return `${fx.sym}${r.toLocaleString()}<span class="text-[0.78em] opacity-70 font-bold ml-1">(≈¥${Math.round(cny).toLocaleString()})</span>`;
     }
     function fmtDirectCurrency(valInCur, plain = false) {
@@ -325,10 +331,11 @@
       return `${main}<span class="text-[0.75em] opacity-70 font-bold ml-1">(≈¥${cnyApprox.toLocaleString()})</span>`;
     }
     function fmtRange(a, b) {
-      const fx = FX[state.lang];
+      const fx = getCurrentFx();
       const va = a * fx.rate, vb = b * fx.rate;
       const ra = va >= 1000 ? Math.round(va / 10) * 10 : Math.round(va);
       const rb = vb >= 1000 ? Math.round(vb / 10) * 10 : Math.round(vb);
+      if (fx.code === "CNY") return `¥${Math.round(a).toLocaleString()}–${Math.round(b).toLocaleString()}`;
       return `${fx.sym}${ra.toLocaleString()}–${rb.toLocaleString()}<span class="text-[0.78em] opacity-70 font-bold ml-1">(≈¥${Math.round(a).toLocaleString()}–${Math.round(b).toLocaleString()})</span>`;
     }
 
@@ -1427,7 +1434,7 @@
       state.dayPlans.forEach((dp, idx) => {
         if (dp.locked) {
           ["morning", "afternoon", "evening"].forEach(sk => {
-            dp.slots[sk].forEach(it => (it.kind === "spot" ? usedSpots : usedFoods).add(it.refId));
+            dp.slots[sk].forEach(it => { if (it.kind === "spot") usedSpots.add(it.refId); else if (it.kind === "food") usedFoods.add(it.refId); });
           });
         }
       });
@@ -1607,6 +1614,7 @@
 
       const spots = all.filter(x => x.kind === "spot");
       const foods = all.filter(x => x.kind === "food");
+      const rests = all.filter(x => x.kind === "rest");
 
       // 按「與起點/終點嘅順路進度」優先排序，同城先考慮早關門優先
       spots.sort((a, b) => {
@@ -1667,6 +1675,10 @@
           else next[lastOpenSlot].push(f);
         });
       }
+      rests.forEach(r => {
+        if (avail.afternoon) next.afternoon.push(r);
+        else next[lastOpenSlot].push(r);
+      });
 
       dp.slots = next;
       return true;
@@ -1710,7 +1722,7 @@
       state.dayPlans.forEach((dp, idx) => {
         if (dp.locked) {
           ["morning", "afternoon", "evening"].forEach(sk => {
-            (dp.slots[sk] || []).forEach(it => (it.kind === "spot" ? usedSpots : usedFoods).add(it.refId));
+            (dp.slots[sk] || []).forEach(it => { if (it.kind === "spot") usedSpots.add(it.refId); else if (it.kind === "food") usedFoods.add(it.refId); });
           });
         }
       });
@@ -1724,6 +1736,7 @@
 
         ["morning", "afternoon", "evening"].forEach(sk => {
           dp.slots[sk] = (dp.slots[sk] || []).map(it => {
+            if (it.kind === "rest") return it;
             const set = it.kind === "spot" ? usedSpots : usedFoods;
             const obj = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
             const hrs = getItemHours(it.kind, obj);
@@ -1813,15 +1826,24 @@
 
     function getTransitBadge(fromHub, toHub) {
       if (!fromHub || !toHub || fromHub === toHub) return "";
+      const hrs = getDriveHours(fromHub, toHub);
+      const mode = state.transport || "hybrid";
+      if (state.lang === "en") {
+        if (hrs >= 5.5 && (mode === "air" || mode === "hybrid")) return `✈️ Domestic Flight (~1.5h) or Overnight Snow Train`;
+        if (hrs >= 5.0 && mode === "rail") return `🚆 Overnight Snow Train / HSR (~${hrs}h road eq.)`;
+        return `🚙 4WD Snow-Tire Charter ~${hrs}h (Depart 09:00–09:30 to avoid traffic)`;
+      }
+      if (state.lang === "th") {
+        if (hrs >= 5.5 && (mode === "air" || mode === "hybrid")) return `✈️ แนะนำบินภายใน (~1.5 ชม.) หรือรถไฟนอน`;
+        if (hrs >= 5.0 && mode === "rail") return `🚆 รถไฟนอน / รถไฟความเร็วสูง`;
+        return `🚙 รถเหมา 4WD ยางหิมะ ~${hrs} ชม. (ออก 09:00–09:30 เลี่ยงรถติด)`;
+      }
       const k1 = `${fromHub}_${toHub}`, k2 = `${toHub}_${fromHub}`;
       const entry = TRANSIT_TIMETABLE[k1] || TRANSIT_TIMETABLE[k2];
-      const mode = state.transport || "hybrid";
-      const hrs = getDriveHours(fromHub, toHub);
       if (entry) {
         if (mode === "rail") return entry.rail;
         if (mode === "air") return entry.air;
         if (mode === "car") return entry.car;
-        // hybrid: > 5h prefers rail/air, <= 5h uses 4WD charter
         return hrs >= 5.5 ? (entry.air.startsWith("✈️") ? entry.air : entry.rail) : entry.car;
       }
       if (hrs >= 6.0 && (mode === "air" || mode === "hybrid")) return `✈️ 建議疆內內陸機 (~1.5h) 或雪都號軟臥`;
@@ -2023,7 +2045,7 @@
       state.dayPlans.forEach((dp, idx) => {
         if (idx <= changedDayIdx || dp.locked) {
           ["morning", "afternoon", "evening"].forEach(sk => {
-            (dp.slots[sk] || []).forEach(it => (it.kind === "spot" ? usedSpots : usedFoods).add(it.refId));
+            (dp.slots[sk] || []).forEach(it => { if (it.kind === "spot") usedSpots.add(it.refId); else if (it.kind === "food") usedFoods.add(it.refId); });
           });
         }
       });
@@ -2040,6 +2062,7 @@
 
         ["morning", "afternoon", "evening"].forEach(sk => {
           dp.slots[sk] = (dp.slots[sk] || []).map(it => {
+            if (it.kind === "rest") return it;
             const set = it.kind === "spot" ? usedSpots : usedFoods;
             const obj = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
             const hrs = getItemHours(it.kind, obj);
@@ -2116,13 +2139,14 @@
       ["morning", "afternoon", "evening"].forEach(sk => {
         const items = dp.slots[sk] || [];
         slotLegs[sk] = items.map(it => {
+          if (it.kind === "rest") return { it, obj: null, leg: 0, isRest: true };
           const obj = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
           const itemHub = obj ? obj.hub : curHub;
           const leg = getDriveHours(curHub, itemHub);
           totalDrive += leg;
           curHub = itemHub;
           taskCount++;
-          return { it, obj, leg };
+          return { it, obj, leg, isRest: false };
         });
       });
 
@@ -2676,6 +2700,12 @@
       box.querySelectorAll(".map-prov-btn").forEach(b => b.addEventListener("click", () => { state.mapProvider = b.dataset.mapprov; saveState(); renderPassport(); }));
       box.querySelectorAll(".edit-hotel-btn").forEach(b => b.addEventListener("click", () => {
         const nIdx = Number(b.dataset.edithotel);
+        while (state.dayPlans.length <= nIdx) {
+          state.dayPlans.push({ hotel: hotelFromId("h_urc_conrad"), locked: false, unlockedBuf: {}, slots: { morning: [], afternoon: [], evening: [] }, note: "" });
+        }
+        if (preview && preview.plannedNights[nIdx] && !(state.dayPlans[nIdx].hotel && state.dayPlans[nIdx].hotel._userEdited)) {
+          state.dayPlans[nIdx].hotel = { ...preview.plannedNights[nIdx].hotel };
+        }
         openHotelPicker(nIdx, () => {
           if (state.dayPlans[nIdx] && state.dayPlans[nIdx].hotel) state.dayPlans[nIdx].hotel._userEdited = true;
           saveState(); renderPassport();
@@ -2999,9 +3029,12 @@
             }).join("")}
           </div>
 
-          <button id="toggleLockDayBtn" class="px-3.5 py-2 rounded-full text-xs font-extrabold border-2 cursor-pointer ${
-            dp.locked ? 'bg-[#FFF3F8] border-[#EC9BC0] text-[#944466]' : 'bg-white border-[#DCEBF8] text-[#54627A]'
-          }">${dp.locked ? t("lockedDay") : t("lockDay")}</button>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button id="itinBackBdBtn" class="px-3.5 py-2 rounded-full text-xs font-extrabold bg-[#4F6F5F] text-white cursor-pointer">← 📋 ${t("navBreakdown")}</button>
+            <button id="toggleLockDayBtn" class="px-3.5 py-2 rounded-full text-xs font-extrabold border-2 cursor-pointer ${
+              dp.locked ? 'bg-[#FFF3F8] border-[#EC9BC0] text-[#944466]' : 'bg-white border-[#DCEBF8] text-[#54627A]'
+            }">${dp.locked ? t("lockedDay") : t("lockDay")}</button>
+          </div>
         </div>
 
         <!-- 當日順路總覽＋車程負荷儀表條＋新疆錯峰貼士 -->
@@ -3055,7 +3088,15 @@
                   </div>
                 ` : `
                   <div class="space-y-2.5">
-                    ${legs.map(({ it, obj, leg }, itemIdx) => {
+                    ${legs.map(({ it, obj, leg, isRest }, itemIdx) => {
+                      if (isRest) {
+                        return `
+                          <div class="p-3.5 rounded-2xl bg-[#FAF8F4] border-2 border-[#E6DFD3] flex items-center justify-between gap-2">
+                            <div class="font-extrabold text-xs sm:text-sm text-[#5C4630]">${loc(it.label || { zh: "☕ 輕鬆休息／茶點時間", en: "☕ Rest & Tea Break", th: "☕ พักผ่อน / จิบชา" })} (${it.stayH || 1}h)</div>
+                            <button data-del="${sk}:${itemIdx}" class="del-item-btn px-2 py-1 rounded-full bg-[#FDF4F2] border border-[#EBC9C3] text-xs font-extrabold text-[#B42318] cursor-pointer">✕</button>
+                          </div>
+                        `;
+                      }
                       if (!obj) return "";
                       const isSpot = it.kind === "spot";
                       const title = isSpot ? loc(obj.title) : loc(obj.name);
@@ -3138,6 +3179,7 @@
 
       // Bind Itinerary Events
       box.querySelectorAll(".day-tab").forEach(b => b.addEventListener("click", () => { state.selectedDayIdx = Number(b.dataset.didx); saveState(); renderItinerary(); }));
+      document.getElementById("itinBackBdBtn").addEventListener("click", () => showView("breakdownView"));
       document.getElementById("toggleLockDayBtn").addEventListener("click", () => { dp.locked = !dp.locked; saveState(); renderItinerary(); });
       box.querySelectorAll(".unlock-buf-btn").forEach(b => b.addEventListener("click", () => {
         dp.unlockedBuf[b.dataset.unlockslot] = true; saveState(); renderItinerary();
@@ -3177,6 +3219,7 @@
 
     function openItemPicker(dayIdx, slotKey, kind, replaceIdx) {
       let activeFilter = "all";
+      let searchKw = "";
       const dp = state.dayPlans[dayIdx];
       const days = getTripDays();
       const dayIso = days[dayIdx] || state.startDate;
@@ -3200,8 +3243,13 @@
           : FOOD_CATS.map(c => ({ id: c.id, lbl: `${c.icon} ${loc(c)}` }));
 
         const rawList = isSpot ? ALL_SPOTS : RESTAURANTS;
+        const kw = searchKw.trim().toLowerCase();
         const sorted = rawList
           .filter(x => {
+            if (kw) {
+              const hay = [x.cn, loc(isSpot ? x.title : x.name), loc(isSpot ? x.desc : x.dish), loc(HUBS[x.hub])].join(" ").toLowerCase();
+              if (!hay.includes(kw)) return false;
+            }
             if (isSpot) {
               if (activeFilter === "easy") return !!x.wheelchair || !!x.easyWalk;
               if (activeFilter === "lowalt") return (x.altM || 0) < 2500;
@@ -3211,8 +3259,14 @@
               return catOk && matchesDietary(x);
             }
           })
-          .map(x => ({ x, dist: getDriveHours(anchorHub, x.hub) }))
-          .sort((a, b) => a.dist - b.dist);
+          .map((x, idx) => {
+            const dist = getDriveHours(anchorHub, x.hub);
+            const km = window.V5_DATA ? window.V5_DATA.getDistKm(anchorHub, x.hub) : Math.round(dist * 70);
+            const score = window.V5_DATA ? (isSpot ? window.V5_DATA.enrichSpotV5(x, idx).scores.total : window.V5_DATA.enrichFoodV5(x, idx).scores.total) : null;
+            const hrs = getItemHours(isSpot ? "spot" : "food", x);
+            return { x, dist, km, score, hrs };
+          })
+          .sort((a, b) => (a.dist - b.dist) || ((b.score || 0) - (a.score || 0)));
 
         const dietKeys = [
           { k: "halal", lbl: t("dietHalal") },
@@ -3232,6 +3286,7 @@
               </div>
               <button id="closePickerBtn" class="w-8 h-8 rounded-full bg-white border border-[#DCEBF8] font-extrabold cursor-pointer">✕</button>
             </div>
+            <input id="pickerSearchInp" type="search" value="${searchKw.replace(/"/g, '&quot;')}" placeholder="${state.lang==='th' ? '🔍 ค้นหาชื่อสถานที่ / เมือง / เมนู...' : state.lang==='en' ? '🔍 Search name, city, dish or keyword...' : '🔍 輸入關鍵字快速搜尋（如：將軍山、溫泉、手抓飯、喀什…）'}" class="w-full px-3.5 py-2 rounded-xl bg-white border border-[#DCEBF8] text-xs font-bold outline-none" />
             <div class="flex gap-1.5 overflow-x-auto pb-1">
               ${tabs.map(tb => `
                 <button data-pf="${tb.id}" class="pf-tab shrink-0 px-3 py-1 rounded-full text-xs font-extrabold border-2 cursor-pointer ${
@@ -3251,7 +3306,7 @@
 
           <div class="p-4 overflow-y-auto space-y-2.5 flex-1">
             ${sorted.length === 0 ? `<div class="p-6 text-center text-xs font-bold text-[#7C89A0]">${t("noMatchMsg")}</div>` : ''}
-            ${sorted.map(({ x, dist }) => {
+            ${sorted.map(({ x, dist, km, score, hrs }) => {
               const usedDay = isSpot ? spotUsed[x.id] : foodUsed[x.id];
               const title = isSpot ? loc(x.title) : loc(x.name);
               const sub = isSpot ? loc(x.desc) : loc(x.dish);
@@ -3261,7 +3316,9 @@
                 }">
                   <div class="flex flex-wrap items-center justify-between gap-1 text-xs font-extrabold mb-1">
                     <div class="flex flex-wrap items-center gap-1.5">
-                      <span class="px-2 py-0.5 rounded-full ${dist <= 1.5 ? 'bg-[#E5F4E9] text-[#2B5F40]' : 'bg-[#FFF2E5] text-[#8A542B]'}">${fmtDrive(dist, anchorHub, x.hub)} · ${loc(HUBS[x.hub])}</span>
+                      <span class="px-2 py-0.5 rounded-full ${dist <= 1.5 ? 'bg-[#E5F4E9] text-[#2B5F40]' : 'bg-[#FFF2E5] text-[#8A542B]'}">🚗 ${km}km (${fmtDrive(dist, anchorHub, x.hub)}) · ${loc(HUBS[x.hub])}</span>
+                      ${score ? `<span class="px-2 py-0.5 rounded-full bg-[#2B353F] text-white">${score}/100</span>` : ''}
+                      <span class="px-2 py-0.5 rounded-full bg-[#F5EFE6] text-[#5C4630]">🕒 ${fmtClock(hrs.openH)}–${fmtClock(hrs.closeH)}</span>
                       ${isSpot ? `<span class="px-2 py-0.5 rounded-full ${x.core ? 'bg-[#E6F2FC] text-[#325A82]' : 'bg-[#FDE5F0] text-[#944466]'}">${x.core ? '★ Core' : '🎒 Backup'}</span>` : ''}
                       ${usedDay ? `<span class="px-2 py-0.5 rounded-full bg-[#EFE7FA] text-[#5B4188]">${t("alreadyAt")}${usedDay}${t("alreadyEnd")}</span>` : ''}
                     </div>
@@ -3277,6 +3334,16 @@
         `;
 
         document.getElementById("closePickerBtn").addEventListener("click", closePicker);
+        const ps = document.getElementById("pickerSearchInp");
+        if (ps) {
+          ps.addEventListener("input", e => {
+            searchKw = e.target.value;
+            const pos = e.target.selectionStart;
+            renderModal();
+            const np = document.getElementById("pickerSearchInp");
+            if (np) { np.focus(); try { np.setSelectionRange(pos, pos); } catch (_) {} }
+          });
+        }
         card.querySelectorAll(".pf-tab").forEach(b => b.addEventListener("click", () => { activeFilter = b.dataset.pf; renderModal(); }));
         card.querySelectorAll(".diet-pill").forEach(b => b.addEventListener("click", () => {
           const dk = b.dataset.diet;
@@ -3882,9 +3949,10 @@
         const items = dp.slots[sk] || [];
         if (items.length === 0) return state.lang === "th" ? "☕ ช่วงอิสระ" : state.lang === "en" ? "☕ Free / Flight Buffer" : "☕ 自由休息／航班緩衝";
         return items.map(it => {
+          if (it.kind === "rest") return `☕ ${loc(it.label || { zh: "休息", en: "Rest", th: "พักผ่อน" })}`;
           const o = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
           return o ? `${it.kind==="spot"?"🎿":"🍜"} ${it.kind==="spot"?loc(o.title):loc(o.name)}` : "";
-        }).join(" + ");
+        }).filter(Boolean).join(" + ");
       };
 
       const cards = days.map((iso, idx) => {
@@ -3944,7 +4012,7 @@
       });
 
       ctx.font = `bold 16px ${fnt}`; ctx.fillStyle = "#8C5B76";
-      ctx.fillText("🎀 Xinjiang 2027 V2.1 Multi-Hotel Techo · Dynamic Full-Trip Edition", 185, totalH - 26);
+      ctx.fillText("🎀 Xinjiang 2027 V5.1 Intelligent Family Techo · 100-Pt Sights & 12-Cat Budget", 145, totalH - 26);
     }
 
     function renderPrintableTrip() {
@@ -3953,11 +4021,13 @@
       const od = getOriginDisplay();
       const days = getTripDays();
       const bud = computeBudget();
+      const b5 = window.V5_ENGINE ? window.V5_ENGINE.computeBudgetV5() : null;
+      const printTotal = b5 ? window.V5_ENGINE.fmtCurV5(b5.totalCny) : fmtDirectCurrency(bud.grandTotalCur);
       box.innerHTML = `
-        <div style="border-bottom:3px solid #EA9AC0;padding-bottom:12px;margin-bottom:16px;">
-          <h1 style="font-size:22px;font-weight:900;color:#334059;margin:0;">🌸❄️ ${state.tripName}</h1>
-          <div style="font-size:12px;color:#53637E;margin-top:4px;font-weight:700;">
-            ${od.flag} ${od.label} → URC ｜ ${state.startDate} ~ ${state.endDate} (${days.length}D) ｜ ${bud.pax} ${t("paxUnit")} (${state.rooms}R) ｜ 💰 ${fmtDirectCurrency(bud.grandTotalCur)}
+        <div style="border-bottom:3px solid #4F6F5F;padding-bottom:12px;margin-bottom:16px;">
+          <h1 style="font-size:22px;font-weight:900;color:#2B353F;margin:0;">🌸❄️ ${state.tripName} (V5.0)</h1>
+          <div style="font-size:12px;color:#495661;margin-top:4px;font-weight:700;">
+            ${od.flag} ${od.label} → URC ｜ ${state.startDate} ~ ${state.endDate} (${days.length}D) ｜ ${bud.pax} ${t("paxUnit")} (${state.rooms}R) ｜ 💰 ${printTotal}
           </div>
         </div>
         ${days.map((iso, idx) => {
@@ -3967,6 +4037,7 @@
             const arr = dp.slots[sk] || [];
             if (!arr.length) return `<span style="color:#7C8AA3;">☕ Free / Buffer</span>`;
             return arr.map(it => {
+              if (it.kind === "rest") return `<div>• <strong>${loc(it.label || { zh: "☕ 輕鬆休息", en: "☕ Rest Break", th: "☕ พักผ่อน" })}</strong></div>`;
               const obj = it.kind === "spot" ? ALL_SPOTS.find(s => s.id === it.refId) : RESTAURANTS.find(f => f.id === it.refId);
               if (!obj) return "";
               return `<div>• <strong>${it.kind==="spot"?"🎿":"🍜"} ${it.kind==="spot"?loc(obj.title):loc(obj.name)}</strong> <span style="color:#66748E;">(${obj.cn})</span></div>`;
@@ -4000,11 +4071,21 @@
     const bgmStatus = document.getElementById("bgmStatusText");
     const volSlider = document.getElementById("bgmVolume");
 
+    function setBgmActiveVisual(playing) {
+      const fab = document.getElementById("toggleBgmFab");
+      if (fab) {
+        fab.classList.toggle("ring-4", playing);
+        fab.classList.toggle("ring-[#4F6F5F]", playing);
+      }
+      const lbl = fab ? fab.querySelector("span:last-child") : null;
+      if (lbl) lbl.textContent = playing ? "♪ ON" : "BGM";
+    }
     function stopAllBgm() {
       if (musicLoop) { clearInterval(musicLoop); musicLoop = null; }
       const lp = document.getElementById("localAudioPlayer");
       if (!lp.paused) lp.pause();
-      fabIcon.classList.remove("vinyl-spinning"); bgmStatus.textContent = "Paused";
+      fabIcon.classList.remove("vinyl-spinning"); bgmStatus.textContent = t("bgmPaused");
+      setBgmActiveVisual(false);
     }
     function playTone(f, dur, d = 0, w = "sine") {
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
@@ -4018,7 +4099,7 @@
       stopAllBgm();
       if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       if (audioCtx.state === "suspended") audioCtx.resume();
-      let i = 0; fabIcon.classList.add("vinyl-spinning"); bgmStatus.textContent = `▶ ${lbl}`;
+      let i = 0; fabIcon.classList.add("vinyl-spinning"); bgmStatus.textContent = `▶ ${lbl}`; setBgmActiveVisual(true);
       const tick = () => { const [m, b] = seq[i++ % seq.length]; playTone(m, 1.4, 0, "sine"); if (b) playTone(b, 1.9, 0.06, "triangle"); };
       tick(); musicLoop = setInterval(tick, ms);
     }
@@ -4038,6 +4119,8 @@
         state.customFlightPricePerPaxCur = Math.round(cnyVal * FX[newLang].rate);
       }
       if (state.tripName === UI[oldLang].defaultTripName) state.tripName = UI[newLang].defaultTripName;
+      if (newLang === "th") state.budgetCurrency = "THB";
+      else if (oldLang === "th" && state.budgetCurrency === "THB") state.budgetCurrency = "HKD";
       state.lang = newLang; saveState(); showView(state.currentView);
     }));
     document.getElementById("brandHomeBtn").addEventListener("click", () => showView(state.configured ? "mapHomeView" : "passportView"));
@@ -4070,32 +4153,30 @@
       const f = e.target.files && e.target.files[0]; if (!f) return;
       stopAllBgm(); const lp = document.getElementById("localAudioPlayer");
       lp.src = URL.createObjectURL(f); lp.loop = true; lp.classList.remove("hidden"); lp.play().catch(()=>{});
-      fabIcon.classList.add("vinyl-spinning"); bgmStatus.textContent = `▶ ${f.name}`;
+      fabIcon.classList.add("vinyl-spinning"); bgmStatus.textContent = `▶ ${f.name}`; setBgmActiveVisual(true);
     });
 
     if (state.elderMode) document.getElementById("appShell").classList.add("elder-mode");
-    // 首次使用者 → 出發地・人數基礎設定頁為首頁；已輸入過並重新打開 → 即時還原上次離開前睇緊嘅畫面！
-    if (state.configured) {
-      const resumeTarget = (state.currentView && state.currentView !== "passportView")
-        ? state.currentView
-        : (state.lastActiveView || "mapHomeView");
-      showView(resumeTarget);
-      showToast(t("restoredMsg"));
-    } else {
-      showView("passportView");
-    }
   </script>
   <script src="./js/v5_data.js"></script>
   <script src="./js/v5_engine.js"></script>
   <script src="./js/v5_views.js"></script>
   <script>
-    // Re-sync V5.0 trilingual headers and active view after V5 modules load
+    // Unified V5.1 single startup initialization (supports ?reset=1 for clean onboarding test)
     (function () {
+      if (location.search.includes("reset=1")) {
+        try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+        state.configured = false; state.step = 1; state.currentView = "passportView";
+      }
       if (window.V5_ENGINE) window.V5_ENGINE.ensureV5State();
       if (typeof updateHeader === "function") updateHeader();
-      if (typeof showView === "function" && typeof state !== "undefined") {
-        // Default configured landing to V5.0 30-second Home Dashboard or current active view
-        showView(state.configured ? (state.currentView || "mapHomeView") : "passportView");
+      if (state.configured) {
+        const resumeTarget = (state.currentView && state.currentView !== "passportView")
+          ? state.currentView
+          : (state.lastActiveView || "mapHomeView");
+        showView(resumeTarget);
+      } else {
+        showView("passportView");
       }
     })();
   </script>
