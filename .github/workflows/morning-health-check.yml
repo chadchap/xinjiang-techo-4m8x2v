@@ -1,0 +1,31 @@
+name: Morning Health Check (07:00 BKK)
+
+on:
+  schedule:
+    # 00:00 UTC = 07:00 Bangkok (UTC+7)
+    - cron: '0 0 * * *'
+  workflow_dispatch:
+
+jobs:
+  health-check:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check Techo GitHub Pages
+        run: |
+          echo "## ☀️ 07:00 BKK Techo 站點健檢" >> "$GITHUB_STEP_SUMMARY"
+          echo "| 專案 | 網址 | HTTP 狀態 |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| :--- | :--- | :--- |" >> "$GITHUB_STEP_SUMMARY"
+          FAILED=0
+          for entry in \
+            "xinjiang-techo-4m8x2v|https://chadchap.github.io/xinjiang-techo-4m8x2v/" \
+            "japan-ski-techo-9k3p6w|https://chadchap.github.io/japan-ski-techo-9k3p6w/" \
+            "paris-techo-7x4m9q|https://chadchap.github.io/paris-techo-7x4m9q/"; do
+            NAME="${entry%%|*}"
+            URL="${entry##*|}"
+            CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "$URL" || echo "000")
+            echo "| \`$NAME\` | $URL | $CODE |" >> "$GITHUB_STEP_SUMMARY"
+            if [ "$CODE" != "200" ]; then
+              FAILED=1
+            fi
+          done
+          exit "$FAILED"
