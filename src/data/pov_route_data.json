@@ -1,0 +1,246 @@
+{
+  "schemaVersion": "6.0-pov",
+  "techoPalette": {
+    "washi": "#FCF9F2",
+    "oat": "#F4EFE6",
+    "hairline": "#E6DFD3",
+    "ink": "#2C302E",
+    "muted": "#6E736F",
+    "pine": "#3A5F4B",
+    "moss": "#4E7E5F",
+    "mustard": "#C88D32",
+    "terracotta": "#C45B4D",
+    "mistBlue": "#5B7A94"
+  },
+  "travelerRoles": [
+    {
+      "id": "family_elders",
+      "icon": "👨‍👩‍👧‍👦",
+      "label": {
+        "zh": "家庭老幼慢活",
+        "en": "Family & Elders Pace",
+        "th": "ครอบครัว & ผู้สูงอายุ"
+      },
+      "tagline": {
+        "zh": "2大1小2長輩・自動開啟老幼安全過濾・零急趕",
+        "en": "2 Adults, 1 Kid, 2 Seniors · Safety Filter ON",
+        "th": "ผู้ใหญ่ 2 เด็ก 1 ผู้สูงอายุ 2 · กรองความปลอดภัยอัตโนมัติ"
+      },
+      "preset": {
+        "originId": "HKG",
+        "adults": 2,
+        "kids": 1,
+        "seniors": 2,
+        "rooms": 2,
+        "passportTypes": ["hk_permit"],
+        "familySafetyFilter": true,
+        "transport": "hybrid",
+        "activeThemePkg": "pkg_north_family",
+        "selectedRegions": ["urc", "altay", "hemu"],
+        "wishlistSpots": ["a1", "s_jiangjun_party", "a2", "a3", "s_wujiang_onsen", "s_wubaili"],
+        "wishlistFoods": ["f_altay_wubaili", "f_hemu_hotpot"]
+      }
+    },
+    {
+      "id": "couple_honeymoon",
+      "icon": "💑",
+      "label": {
+        "zh": "情侶蜜月脫俗線",
+        "en": "Couple Honeymoon",
+        "th": "คู่รักฮันนีมูนสุดไพรเวท"
+      },
+      "tagline": {
+        "zh": "2人同行・喀納斯三灣＋禾木晨霧＋將軍山夕陽",
+        "en": "2 Adults · Kanas Mist + Hemu Cabin + Sunset Ski",
+        "th": "2 ท่าน · คานาสือ + หมู่บ้านเหอมู่ + สกีพระอาทิตย์ตก"
+      },
+      "preset": {
+        "originId": "BKK",
+        "adults": 2,
+        "kids": 0,
+        "seniors": 0,
+        "rooms": 1,
+        "passportTypes": ["hk_permit", "foreign_passport"],
+        "familySafetyFilter": false,
+        "transport": "hybrid",
+        "activeThemePkg": "pkg_north_family",
+        "selectedRegions": ["urc", "altay", "hemu"],
+        "wishlistSpots": ["a1", "s_jiangjun_party", "a5", "a2", "a4", "a11"],
+        "wishlistFoods": ["f_altay_wubaili", "f_hemu_hotpot"]
+      }
+    },
+    {
+      "id": "ski_pro",
+      "icon": "🎿",
+      "label": {
+        "zh": "粉雪滑雪專線",
+        "en": "Powder Ski Line",
+        "th": "สายสกีหิมะฟูจัดเต็ม"
+      },
+      "tagline": {
+        "zh": "將軍山＋可可托海＋吉克普林三大雪場連滑",
+        "en": "Jiangjunshan + Koktokay + Jikepulin 3-Resort Loop",
+        "th": "เล่นสกี 3 ลานระดับโลก เจียงจวินซาน + เค่อเค่อทัวไห่ + จี๋เค่อผู่หลิน"
+      },
+      "preset": {
+        "originId": "HKG",
+        "adults": 2,
+        "kids": 0,
+        "seniors": 0,
+        "rooms": 1,
+        "passportTypes": ["hk_permit"],
+        "familySafetyFilter": false,
+        "transport": "car",
+        "activeThemePkg": "pkg_ski_pro",
+        "selectedRegions": ["altay", "hemu"],
+        "wishlistSpots": ["a1", "s_koktokay", "a3", "s_jiangjun_party", "s_wubaili"],
+        "wishlistFoods": ["f_altay_wubaili", "f_hemu_taoyuan"]
+      }
+    }
+  ],
+  "timeBands": [
+    {
+      "id": "morning",
+      "icon": "🌅",
+      "startH": 6,
+      "endH": 12,
+      "color": "#5B7A94",
+      "bg": "#EFF4F7",
+      "label": { "zh": "朝早晨光", "en": "Morning", "th": "ช่วงเช้า" }
+    },
+    {
+      "id": "afternoon",
+      "icon": "☀️",
+      "startH": 12,
+      "endH": 17,
+      "color": "#3A5F4B",
+      "bg": "#EDF3EF",
+      "label": { "zh": "午後慢行", "en": "Afternoon", "th": "ช่วงบ่าย" }
+    },
+    {
+      "id": "sunset",
+      "icon": "🌇",
+      "startH": 17,
+      "endH": 19.5,
+      "color": "#C88D32",
+      "bg": "#FAF3E4",
+      "label": { "zh": "傍晚藍調", "en": "Sunset", "th": "ช่วงเย็น/พระอาทิตย์ตก" }
+    },
+    {
+      "id": "evening",
+      "icon": "🌙",
+      "startH": 19.5,
+      "endH": 24,
+      "color": "#C45B4D",
+      "bg": "#FBF0EE",
+      "label": { "zh": "夜晚暖居", "en": "Night", "th": "ช่วงค่ำ" }
+    }
+  ],
+  "povMedia": {
+    "spots": {
+      "a1": {
+        "imgUrl": "https://images.unsplash.com/photo-1551524559-8af4e6624178?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 將軍山粉雪道", "en": "Eye-Level POV · Jiangjunshan Powder", "th": "มุมมองสายตา POV · ลานสกีเจียงจวินซาน" },
+        "povCaption": { "zh": "踏出雪具大廳平視雪道，遠方阿勒泰城景與粉雪坡一覽無遺", "en": "Stepping onto groomed powder slopes with Altay city right below", "th": "ก้าวออกจากโถงสกีมองตรงสู่ลานหิมะฟูและวิวเมืองอัลไต" },
+        "fallbackIcon": "🎿",
+        "fallbackGradient": ["#3A5F4B", "#5B7A94"]
+      },
+      "s_jiangjun_party": {
+        "imgUrl": "https://images.unsplash.com/photo-1517299321609-52687d1bc55a?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 18:30 山頂夕陽派對", "en": "Eye-Level POV · 18:30 Summit Sunset", "th": "มุมมองสายตา POV · พระอาทิตย์ตกยอดเขา" },
+        "povCaption": { "zh": "企喺海拔 1,325m 山頂平視粉紫日落，耳邊係現場暖場節拍", "en": "Standing at 1,325m facing magenta alpine sunset across the ridge", "th": "ยืนบนยอดเขา 1,325 ม. ชมแสงสีชมพูทองทอดยาวทั่วทิวเขา" },
+        "fallbackIcon": "🌇",
+        "fallbackGradient": ["#C88D32", "#C45B4D"]
+      },
+      "a2": {
+        "imgUrl": "https://images.unsplash.com/photo-1483921020237-2ff51e8e4b22?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 禾木木屋晨霧", "en": "Eye-Level POV · Hemu Morning Mist", "th": "มุมมองสายตา POV · หมอกเช้าเหอมู่" },
+        "povCaption": { "zh": "清晨推開原木門平視積雪小徑，白煙緩緩升向白樺林山谷", "en": "Opening the cabin door to untouched snow paths and gentle woodsmoke", "th": "เปิดประตูบ้านไม้ยามเช้าพบทางเดินหิมะขาวและควันไฟลอยอ้อยอิ่ง" },
+        "fallbackIcon": "🏡",
+        "fallbackGradient": ["#5B7A94", "#3A5F4B"]
+      },
+      "a3": {
+        "imgUrl": "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 吉克普林雲霄纜車", "en": "Eye-Level POV · Jikepulin Gondola", "th": "มุมมองสายตา POV · กระเช้าจี๋เค่อผู่หลิน" },
+        "povCaption": { "zh": "坐喺暖氣纜車箱內平視雲海與雪杉，唔識滑雪都睇到神級雪景", "en": "Gliding inside a heated gondola eye-level with frosted alpine pines", "th": "นั่งกระเช้าอุ่นๆ ชมทะเลหมอกและป่าสนหิมะแบบพาโนรามา" },
+        "fallbackIcon": "🚡",
+        "fallbackGradient": ["#4E7E5F", "#5B7A94"]
+      },
+      "a4": {
+        "imgUrl": "https://images.unsplash.com/photo-1548777123-e216912df7d8?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 雪地馬拉爬犁", "en": "Eye-Level POV · Horse-Drawn Sleigh", "th": "มุมมองสายตา POV · รถม้าลากเลื่อนหิมะ" },
+        "povCaption": { "zh": "披住毛毯坐上木爬犁，平視前方駿馬踏開厚雪進入靜謐林徑", "en": "Wrapped in a wool blanket watching horses pull along a quiet snow trail", "th": "ห่มผ้าอุ่นๆ นั่งรถม้าลากเลื่อนลัดเลาะเส้นทางป่าหิมะอันเงียบสงบ" },
+        "fallbackIcon": "🐎",
+        "fallbackGradient": ["#8A6B49", "#5B7A94"]
+      },
+      "a5": {
+        "imgUrl": "https://images.unsplash.com/photo-1477601263568-180e2c6d046e?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 喀納斯三灣雪蘑菇", "en": "Eye-Level POV · Kanas Three Bays", "th": "มุมมองสายตา POV · สามอ่าวคานาสือ" },
+        "povCaption": { "zh": "沿河畔木棧道平視翡翠藍不凍河與圓滾滾雪蘑菇，靜得聽到雪聲", "en": "Walking the riverside boardwalk past emerald water and snow mushrooms", "th": "เดินบนสะพานไม้ริมแม่น้ำสีมรกตและก้อนเห็ดหิมะกลางความเงียบสงบ" },
+        "fallbackIcon": "❄️",
+        "fallbackGradient": ["#3A5F4B", "#4F8396"]
+      },
+      "s_wujiang_onsen": {
+        "imgUrl": "https://images.unsplash.com/photo-1540555700478-4be289fbecef?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 五江雪景露天溫泉", "en": "Eye-Level POV · Snow-View Onsen", "th": "มุมมองสายตา POV · ออนเซ็นกลางหิมะ" },
+        "povCaption": { "zh": "浸喺 40°C 富硒暖泉平視池畔白雪與水氣，徹底放鬆滑雪雙腿", "en": "Soaking in steaming mineral water at eye-level with snowy pines", "th": "แช่น้ำแร่ร้อนอุ่นสบายมองวิวหิมะขาวและไอน้ำลอยละมุน" },
+        "fallbackIcon": "♨️",
+        "fallbackGradient": ["#C45B4D", "#C88D32"]
+      },
+      "s_wubaili": {
+        "imgUrl": "https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 阿勒泰暖爐美食街", "en": "Eye-Level POV · Altay Warm Food Street", "th": "มุมมองสายตา POV · ถนนอาหารอัลไต" },
+        "povCaption": { "zh": "推門入暖屋平視炭火銅鍋與熱奶茶，驅走零下十度寒氣", "en": "Stepping inside to steaming copper hotpot and fresh baked naan", "th": "ก้าวเข้าสู่ร้านอุ่นๆ พบหม้อไฟทองแดงและอาหารพื้นเมืองหอมกรุ่น" },
+        "fallbackIcon": "🍲",
+        "fallbackGradient": ["#C88D32", "#8E4B3A"]
+      },
+      "s_koktokay": {
+        "imgUrl": "https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 可可托海峽谷粉雪", "en": "Eye-Level POV · Koktokay Alpine Valley", "th": "มุมมองสายตา POV · หุบเขาเค่อเค่อทัวไห่" },
+        "povCaption": { "zh": "平視綿延 9 公里寶石大道雪道與阿爾泰花崗岩雪峰", "en": "Eye-level down the 9km alpine valley run framed by granite peaks", "th": "มองทอดยาวไปตามลานสกีหุบเขาและยอดเขาหิมะอัลไต" },
+        "fallbackIcon": "🏔️",
+        "fallbackGradient": ["#3A5F4B", "#2C302E"]
+      },
+      "s_silkroad": {
+        "imgUrl": "https://images.unsplash.com/photo-1482867996988-29ec3a0f1aac?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 絲綢之路暖陽雪場", "en": "Eye-Level POV · Silk Road Sunny Slopes", "th": "มุมมองสายตา POV · ลานสกีซิลค์โรด" },
+        "povCaption": { "zh": "烏市出發 1 小時即達，平視南山陽光松林與寬闊初級道", "en": "1 hour from Urumqi — wide sunlit pine slopes for relaxed skiing", "th": "เดินทางเพียง 1 ชม. จากอุรุมชี สนุกกับลานสกีแดดอุ่นกลางป่าสน" },
+        "fallbackIcon": "☀️",
+        "fallbackGradient": ["#5B7A94", "#C88D32"]
+      },
+      "u1": {
+        "imgUrl": "https://images.unsplash.com/photo-1566127444979-b3d2b654e3d7?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 新疆博物館絲路展廳", "en": "Eye-Level POV · Xinjiang Museum Gallery", "th": "มุมมองสายตา POV · พิพิธภัณฑ์ซินเจียง" },
+        "povCaption": { "zh": "室內恆溫暖氣，平視千年絲路錦緞與西域歷史文物", "en": "Warm indoor gallery viewing millennia-old Silk Road artifacts", "th": "เดินชมโบราณวัตถุเส้นทางสายไหมนับพันปีในห้องแอร์อุ่นสบาย" },
+        "fallbackIcon": "🏛️",
+        "fallbackGradient": ["#5B7A94", "#3A5F4B"]
+      },
+      "u2": {
+        "imgUrl": "https://images.unsplash.com/photo-1519817650390-64a93db51149?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 國際大巴扎夜市燈火", "en": "Eye-Level POV · Grand Bazaar Lanterns", "th": "มุมมองสายตา POV · ตลาดแกรนด์บาซาร์" },
+        "povCaption": { "zh": "入夜燈光亮起，平視絲路拱廊、現烤饢餅與香料乾果攤", "en": "Evening lantern glow along bazaar arches, fresh naan & dried fruits", "th": "แสงไฟยามค่ำคืนกับซุ้มประตูสไตล์เส้นทางสายไหมและของฝากท้องถิ่น" },
+        "fallbackIcon": "🕌",
+        "fallbackGradient": ["#C88D32", "#C45B4D"]
+      },
+      "u3": {
+        "imgUrl": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80",
+        "eyeLevelTag": { "zh": "第一身平視 POV · 天山天池瑤池冰湖", "en": "Eye-Level POV · Tianshan Tianchi Lake", "th": "มุมมองสายตา POV · ทะเลสาบเทียนฉือ" },
+        "povCaption": { "zh": "企喺湖畔步道平視冰封碧湖倒映博格達雪峰", "en": "Standing lakeside facing the frozen mirror lake and Bogda Peak", "th": "ยืนริมทะเลสาบน้ำแข็งมองสะท้อนยอดเขาหิมะบ็อกดา" },
+        "fallbackIcon": "💎",
+        "fallbackGradient": ["#5B7A94", "#3A5F4B"]
+      }
+    },
+    "hubFallbacks": {
+      "altay": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "🎿", "fallbackGradient": ["#3A5F4B", "#5B7A94"], "eyeLevelTag": { "zh": "第一身平視 POV · 阿勒泰雪都", "en": "Eye-Level POV · Altay Snow Capital", "th": "POV · เมืองหิมะอัลไต" } },
+      "hemu": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "🏡", "fallbackGradient": ["#5B7A94", "#3A5F4B"], "eyeLevelTag": { "zh": "第一身平視 POV · 禾木童話雪村", "en": "Eye-Level POV · Hemu Snow Village", "th": "POV · หมู่บ้านหิมะเหอมู่" } },
+      "kanas": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "❄️", "fallbackGradient": ["#3A5F4B", "#4F8396"], "eyeLevelTag": { "zh": "第一身平視 POV · 喀納斯秘境", "en": "Eye-Level POV · Kanas Reserve", "th": "POV · คานาสือ" } },
+      "burqin": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "🐟", "fallbackGradient": ["#5B7A94", "#C88D32"], "eyeLevelTag": { "zh": "第一身平視 POV · 布爾津河畔", "en": "Eye-Level POV · Burqin Riverside", "th": "POV · เมืองริมน้ำปู้เอ่อร์จิน" } },
+      "urc": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "🏙️", "fallbackGradient": ["#3A5F4B", "#C88D32"], "eyeLevelTag": { "zh": "第一身平視 POV · 烏魯木齊", "en": "Eye-Level POV · Urumqi", "th": "POV · อุรุมชี" } },
+      "tianchi": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "♨️", "fallbackGradient": ["#5B7A94", "#C45B4D"], "eyeLevelTag": { "zh": "第一身平視 POV · 天池溫泉區", "en": "Eye-Level POV · Tianchi Onsen", "th": "POV · เทียนฉือ & ออนเซ็น" } },
+      "sayram": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "💎", "fallbackGradient": ["#4A7694", "#3A5F4B"], "eyeLevelTag": { "zh": "第一身平視 POV · 賽里木湖藍冰", "en": "Eye-Level POV · Sayram Blue Ice", "th": "POV · ทะเลสาบไซ่หลี่มู่" } },
+      "yining": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "🦢", "fallbackGradient": ["#5B7A94", "#4E7E5F"], "eyeLevelTag": { "zh": "第一身平視 POV · 伊寧漫遊", "en": "Eye-Level POV · Yining", "th": "POV · อีหนิง" } },
+      "turpan": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "🌸", "fallbackGradient": ["#C88D32", "#C45B4D"], "eyeLevelTag": { "zh": "第一身平視 POV · 吐魯番暖春", "en": "Eye-Level POV · Turpan Oasis", "th": "POV · ถูลู่ฟาน" } },
+      "kashgar": { "imgUrl": "./og-cover.jpg", "fallbackIcon": "🐪", "fallbackGradient": ["#C88D32", "#8E4B3A"], "eyeLevelTag": { "zh": "第一身平視 POV · 喀什古城", "en": "Eye-Level POV · Kashgar Old Town", "th": "POV · เมืองเก่าคัชการ์" } }
+    }
+  }
+}

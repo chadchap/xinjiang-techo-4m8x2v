@@ -4,7 +4,7 @@
 // offline in remote Xinjiang areas (Hemu / Kanas / Taxkorgan).
 // =========================================================================
 
-const CACHE_NAME = "xinjiang-techo-v6-1";
+const CACHE_NAME = "xinjiang-techo-v6-2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -16,7 +16,10 @@ const CORE_ASSETS = [
   "./src/config/affiliate.js",
   "./src/services/priceProvider.js",
   "./src/data/xinjiang_winter.js",
-  "./js/v6_app.js"
+  "./src/data/pov_route_data.json",
+  "./src/data/pov_loader.js",
+  "./js/v6_app.js",
+  "./js/v6_pov_upgrade.js"
 ];
 
 self.addEventListener("install", (event) => {
