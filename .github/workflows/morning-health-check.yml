@@ -17,9 +17,13 @@ jobs:
           echo "| :--- | :--- | :--- |" >> "$GITHUB_STEP_SUMMARY"
           FAILED=0
           for entry in \
+            "dandan-xinjiang-techo|https://chadchap.github.io/dandan-xinjiang-techo/?id=dandan_01" \
             "xinjiang-techo-4m8x2v|https://chadchap.github.io/xinjiang-techo-4m8x2v/" \
+            "niseko-2026-techo-7p9v3r|https://chadchap.github.io/niseko-2026-techo-7p9v3r/" \
+            "bangkok-outlaw-techo-6r9k4m|https://chadchap.github.io/bangkok-outlaw-techo-6r9k4m/" \
             "japan-ski-techo-9k3p6w|https://chadchap.github.io/japan-ski-techo-9k3p6w/" \
-            "paris-techo-7x4m9q|https://chadchap.github.io/paris-techo-7x4m9q/"; do
+            "paris-techo-7x4m9q|https://chadchap.github.io/paris-techo-7x4m9q/" \
+            "paris-techo-ship|https://chadchap.github.io/paris-techo-7x4m9q/ship/"; do
             NAME="${entry%%|*}"
             URL="${entry##*|}"
             CODE=$(curl -s -o /dev/null -w "%{http_code}" --max-time 15 "$URL" || echo "000")
